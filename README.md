@@ -1,2 +1,0 @@
-# Absen-Guru
-Absen Guru
