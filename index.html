@@ -63,7 +63,7 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .kartu{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:18px;margin-bottom:16px}
 #ag .kepala{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;margin-bottom:14px}
 #ag .aksi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#ag .aksi input,#ag .aksi select{width:auto;max-width:100%}
+#ag .kepala>*{min-width:0;max-width:100%} #ag .aksi input,#ag .aksi select{width:auto;max-width:100%}
 #ag .jamkartu{background:var(--laut);color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}
 #ag .jamkartu .besar{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
 #ag .jamkartu .besar small{font-size:17px;letter-spacing:0;font-weight:600;color:#bfdce4;margin-left:8px}
@@ -96,6 +96,7 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .kb span{font-weight:700;font-size:14px;display:block;line-height:1.3} #ag .kb small{font-size:11px;font-weight:600;display:block;line-height:1.2;overflow:hidden;white-space:nowrap}
 #ag .wrn{flex:none;width:64px;text-align:center;padding:5px 2px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid var(--garis);white-space:nowrap;overflow:hidden}
 #ag .kt12{table-layout:fixed;width:1180px;font-size:11px} #ag .kt12 th,#ag .kt12 td{padding:5px 1px;text-align:center;border:1px solid var(--garis);overflow:hidden;font-size:11px} #ag .kt12 th:first-child{width:30px} #ag .kt12 th:nth-child(2){width:122px} #ag .kt12 th:last-child{width:42px} #ag .kt12 .bn{text-align:left;padding-left:6px} #ag .kt12 .mg{color:var(--merah);font-weight:700} #ag .kt12 .x{background:#e3e8ea}
+#ag details{border-top:1px solid var(--garis)} #ag summary{padding:12px 0;font-weight:600;cursor:pointer;min-height:44px} #ag .daftar{max-height:300px;overflow:auto;border:1px solid var(--garis);border-radius:14px;padding:0 12px} #ag label.baris{cursor:pointer}
 /* dialog */
 #ag .tirai{position:absolute;top:0;left:0;right:0;bottom:0;z-index:20;background:rgba(9,40,50,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 #ag .dialog{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:20px}
@@ -172,6 +173,180 @@ const PERAN = { guru: "Guru", kepsek: "Kepala Sekolah", pengawas: "Pengawas", ad
 const urutNama = (a, b) => String(a.nama).localeCompare(String(b.nama), "id");
 const jadwalBawaan = () => Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map(h => [String(h), { aktif: h < 7, masuk: "07:15", pulang: "14:00" }]));
 const KECAMATAN = ["Banggae", "Banggae Timur", "Malunda", "Pamboang", "Sendana", "Tammerodo Sendana", "Tubo Sendana", "Ulumanda"];
+// SD di Kab. Majene dari referensi.data.kemendikdasmen.go.id. Hanya masuk Firestore bila admin memilih dan menyimpannya.
+const TGL_DATA_SD = "2026-12-24";
+const DATA_SD = [
+  ["40601166","SD NEGERI 5 PANGALI ALI","Pangali Ali","Pangali-Ali",0,-3.5465,118.9621,0],
+  ["40601167","SD NEGERI NO 48 TULLU BULAN","Tullu Bulan","TALLO BANUA UTARA",4,-3.279,118.8615,0],
+  ["40601168","SD NEGERI NO 4 TANJUNG BATU","Jln. Jenderal Sudirman No. 78 Tanjung Batu","Labuang",1,-3.5448,118.9729,0],
+  ["40601169","SD NEGERI NO 39 MANYAMBA","Manyamba","MANYAMBA",5,-3.231,118.8655,0],
+  ["40601170","SD NEGERI NO 29 TOTOLISI","Pundau","Pundau",4,-3.3213,118.8579,0],
+  ["40601171","SD NEGERI NO 5 TAPPAGALUNG","Tappagalung","LALATEDOANG",4,-3.3637,118.8464,0],
+  ["40601172","SD NEGERI NO 7 BINANGA","Binanga","BINANGA",4,-3.3448,118.8545,0],
+  ["40601174","SD NEGERI 8 BUTTU SAMANG","Jl. Sultan hasanuddin No.1 Lutang","TANDE TIMUR",1,-3.5278,119.001,0],
+  ["40601175","SD NEGERI NO 9 BANUA","Banua","Banua Sendana",4,-3.3033,118.8597,0],
+  ["40601176","SD NEGERI 9 TANDE","Jl. Korban 40.000 Jiwa Kel. Tande","Tande",1,-3.5093,118.9751,0],
+  ["40601178","SD NEGERI 2 KAMPUNG BARU","JL. A.P. PETTARANI NO. 02 KAMPUNG BARU","LABUANG UTARA",1,-3.544,118.9729,0],
+  ["40601179","SD NEGERI NO 2 APOANG","Apoang","BUKIT SAWANG",4,-3.3993,118.8593,0],
+  ["40601180","SD NEGERI NO 19 TAMMERIMBI","Tammerimbi","Kabiraan",7,-3.038,118.8934,0],
+  ["40601181","SD NEGERI 10 GALUNG","Jl. K.H.ABD.Rahim, Galung Barat","GALUNG",0,-3.5238,118.9671,0],
+  ["40601182","SD NEGERI 11 BAURUNG","Baurung","Baurung",1,-3.5547,118.9946,0],
+  ["40601183","SD NEGERI NO 11 KAREMA","Karondongan","TAMMIRODO",5,-3.2737,118.8445,0],
+  ["40601184","SD NEGERI 12 PANGALE","Pangale","Baurung",1,-3.5578,118.9903,0],
+  ["40601185","SD NEGERI NO 12 PELATTOANG","Pelattoang","TAMMIRODO",5,-3.257,118.8419,0],
+  ["40601186","SD NEGERI NO 13 ULIDANG","Ulidang","Ulidang",5,-3.2151,118.8396,0],
+  ["40601187","SD NEGERI 14 BARUGA","Baruga","Baruga",1,-3.5178,118.9598,0],
+  ["40601188","SD NEGERI NO 14 SUMAKUYU","Sumakuyu","Onang",6,-3.1666,118.8297,0],
+  ["40601190","SD NEGERI NO 15 BELALANG","Belalang","Onang Utara",6,-3.1456,118.8041,0],
+  ["40601191","SD NEGERI 16 GAROGO","Jl. Emmi Saelan Garogo","Baru",0,-3.5491,118.9544,0],
+  ["40601192","SD NEGERI 1 SALEPPA","Jl. Gatot Subroto No. 17","Banggae",0,-3.5434,118.9663,0],
+  ["40601354","SD NEGERI NO 22 INPRES PELATTOANG","Pelattoang","TAMMIRODO",5,-3.26,118.8416,0],
+  ["40601355","SD NEGERI NO 25 APOANG","Passau","BUKIT SAWANG",4,-3.3929,118.8685,0],
+  ["40601357","SD NEGERI NO 30 INPRES ULIDANG","Tippulu","AWO",5,-3.2134,118.849,0],
+  ["40601358","SD NEGERI NO 36 SOMBA","Somba","Mosso",4,-3.3782,118.8458,0],
+  ["40601360","SD NEGERI NO 43 INP. KULASI","Kulasi","Tubo",6,-3.0836,118.8104,0],
+  ["40601375","SD NEGERI NO 45 PARASSANGAN","Parassangan","TALLO BANUA UTARA",4,-3.2783,118.8479,0],
+  ["40601387","SD NEGERI NO 1 MOSSO","Apoleang","MOSSO DHUA",4,-3.4129,118.8675,0],
+  ["40601388","SD NEGERI NO 10 RATTE","Kappung Ratte","BANUA ADOLANG",3,-3.4534,118.9085,0],
+  ["40601389","SD NEGERI NO 10 SALUTAMBUNG","Dusun Liba","SALUTAMBUNG",7,-3.0855,118.8364,0],
+  ["40601390","SD NEGERI NO 11 GALUNG","Galung","Betteng",3,-3.4739,118.9136,0],
+  ["40601391","SD NEGERI NO 11 INPRES MALIAYA","Poros Majene-Mamuju","Maliaya",2,-2.9253,118.8776,0],
+  ["40601392","SD NEGERI NO 12 INPRES PETTABEANG","Pettabeang","Malunda",2,-3.0028,118.8712,0],
+  ["40601393","SD NEGERI NO 12 TIMBOGADING","Timbogading","Betteng",3,-3.4801,118.9222,0],
+  ["40601394","SD NEGERI NO 13 KABIRAAN","Sulai","SULAI",7,-3.0702,118.8473,0],
+  ["40601395","SD NEGERI NO 13 PALLARANGAN","Pallarangan","Simbang",3,-3.4952,118.9388,0],
+  ["40601396","SD NEGERI NO 14 SIMBANG","Lamaru","Simbang",3,-3.4905,118.9209,0],
+  ["40601397","SD NEGERI NO 15 PARALLITANG","Parallitang","BUTTU PAMBOANG",3,-3.5004,118.9206,0],
+  ["40601398","SD NEGERI 15 SEGERI","Segeri","Baruga Dua",1,-3.4976,118.9595,0],
+  ["40601399","SD NEGERI NO 16 BATURORO","Baturoro","Tubo Selatan",6,-3.0905,118.7788,0],
+  ["40601400","SD NEGERI NO 18 PUTTADA","Puttada","Puttada",4,-3.3589,118.8662,0],
+  ["40601401","SD NEGERI NO 2 BABABULO","Bababulo","BABABULU UTARA",3,-3.5086,118.9011,0],
+  ["40601402","SD NEGERI NO 2 DEKING","Deking","Lombong",2,-2.9891,118.8569,0],
+  ["40601403","SD NEGERI 20 RANGAS","Rangas Timur","RANGAS",0,-3.5678,118.942,0],
+  ["40601404","SD NEGERI NO 20 SAMBABO","Dusun Sambabo","Sambabo",7,-3.0806,118.8521,0],
+  ["40601405","SD NEGERI NO 23 SEPPONG","Seppong","Seppong",5,-3.2348,118.8501,0],
+  ["40601406","SD NEGERI NO 24 BATUTAKU","Batutaku","Onang",6,-3.1576,118.8172,0],
+  ["40601407","SD NEGERI NO 25 LOMBANG","LOMBANG","LOMBNG",2,-3.0013,118.888,0],
+  ["40601408","SD NEGERI 26 PAKKOLA","Jl. Manunggal No. 2 Pakkola","Banggae",0,-3.5352,118.9698,0],
+  ["40601411","SD NEGERI NO 27 TATIBAJO","Dusun Tatibajo","SALUTAMBUNG",7,null,null,1],
+  ["40601412","SD NEGERI 28 TAMO","Tamo","Baurung",1,-3.5616,118.9987,0],
+  ["40601413","SD NEGERI NO 29 KALAUSU","Kalausu","Ulumanda",7,null,null,1],
+  ["40601414","SD NEGERI 29 PURRAU","Purrau","Tande",1,-3.5073,118.9699,0],
+  ["40601416","SD NEGERI NO 3 MOSSO","Mosso","LOMBONG TIMUR",2,-2.9905,118.8652,0],
+  ["40601417","SD NEGERI NO 3 SOMBA","Somba","Mosso",4,-3.3776,118.8569,0],
+  ["40601418","SD NEGERI NO 3 TINAMBUNG","TINAMBUNG","TINAMBUNG",3,-3.495,118.8963,0],
+  ["40601419","SD NEGERI NO 30 BABA SONDONG","Babasondong","Kabiraan",7,-3.0448,118.8849,0],
+  ["40601420","SD NEGERI NO 30 INPRES KAIDA","JLN. ABD HAE DUSUN LATTIGI","TINAMBUNG",3,-3.4944,118.9026,0],
+  ["40601422","SD NEGERI NO 31 RATTEPUNAGA","Rattepunaga","Bambangan",2,null,null,1],
+  ["40601423","SD NEGERI NO 32 KAYUANGIN","Kayuangin","Malunda",2,-2.9928,118.8782,0],
+  ["40601424","SD NEGERI NO 33 BUTTU TALA","Dusun Buttu Tala","LOMBNG",2,-3.0158,118.875,0],
+  ["40601425","SDN 33 RAWANG RAWANG","Camba Raya","BONDE-BONDE",6,null,null,1],
+  ["40601426","SD NEGERI 34 DETENG DETENG","Jln. Deteng - Deteng","Totoli",0,-3.5505,118.9481,0],
+  ["40601427","SD NEGERI NO 34 RAWANG","Rawang","Adolang",3,-3.441,118.9051,0],
+  ["40601428","SD NEGERI NO 34 INPRES TARAWEKI","Taraweki","Tubo",6,-3.0871,118.8164,0],
+  ["40601429","SD NEGERI 35 PANGGALO","Panggalo, Kel.Pangali - ali, Kec.Banggae, Kab.Majene, Prov.Sulawesi Barat","Pangali-Ali",0,-3.5369,118.9565,0],
+  ["40601430","SD NEGERI 36 BARUGA","Baruga","Baruga",1,-3.511,118.9477,0],
+  ["40601431","SD NEGERI 38 KOTA","Jl. Sumur Tiga Kota","Banggae",0,-3.5299,118.9664,0],
+  ["40601432","SD NEGERI NO 38 PANGALEROANG","Pangaleroang","Tallambalao",5,-3.2471,118.8531,0],
+  ["40601433","SD NEGERI 39 CILALLANG","Jl. Andi Tenno Haera No. 19","Pangali-Ali",0,-3.4952,118.9386,1],
+  ["40601434","SD NEGERI NO 4 GALUNG GALUNG","JL. AMMANA PATTOLAWALI","Lalampanua",3,-3.4902,118.8976,0],
+  ["40601435","SD NEGERI NO 4 LAKKADING","Lakkading","LIMBUA",4,-3.3721,118.8494,0],
+  ["40601436","SD Negeri No 4 Mekkatta","Mekkatta","Mekkatta",2,-2.9545,118.871,0],
+  ["40601437","SD NEGERI 40 PAPPOTA","Jln. Abu Salam Pappota, Kab. Majene","LABUANG UTARA",1,-3.5449,118.9779,0],
+  ["40601438","SD NEGERI NO 44 LEBA-LEBA","Leba-leba","TAMMIRODO UTARA",5,-3.233,118.8334,0],
+  ["40601439","SD NEGERI NO 47 LABUANG","Labuang","Mosso",4,-3.3856,118.8523,0],
+  ["40601441","SD NEGERI NO 50 TALONGGA","TALONGGA","Seppong",5,-3.2132,118.8694,0],
+  ["40601442","SD NEGERI NO 6 KABIRAAN","Kabiraan","Kabiraan",7,-3.0513,118.8764,0],
+  ["40601443","SD NEGERI 6 KAMPUNG BARU","Banggae Timur","Labuang",1,-3.5417,118.9726,0],
+  ["40601445","SD NEGERI NO 6 TINGGAS","Tinggas","LIMBUA",4,-3.3773,118.8569,1],
+  ["40601446","SD NEGERI NO 7 ULU BALOMBONG","BALOMBONG","BALOMBONG",3,-3.4484,118.8808,0],
+  ["40601448","SD NEGERI NO 8 SIRINDU","Sirindu","Sirindu",3,-3.4329,118.8754,0],
+  ["40601449","SD NEGERI NO 8 TOTOLISI","Totolisi","Totolisi Sendana",4,-3.3272,118.8433,0],
+  ["40601450","SD NEGERI NO 9 PESAPOANG","Pesapoang","ADOLANG DHUA",3,-3.4308,118.8904,0],
+  ["40601451","SD NEGERI NO 14 BAMBANGAN","panappo","LOMBNG TIMUR",2,-3.0139,118.8989,0],
+  ["40601452","SD NEGERI NO 16 TANISI","Tanisi","MEKKATTA SELATAN",2,-2.9728,118.86,0],
+  ["40601453","SD NEGERI NO 18 BABABULO","Bababulo","BABABULU",3,-3.507,118.899,0],
+  ["40601454","SD NEGERI NO. 19 INPRES LUAOR","Luaor","Bonde",3,-3.5334,118.9134,0],
+  ["40601455","SD NEGERI NO 20 AMBAWE","Ambawe","Sirindu",3,-3.4232,118.8717,0],
+  ["40601457","SD NEGERI NO 20 SOMBA","Somba","Mosso",4,-3.3755,118.8488,0],
+  ["40601459","SD NEGERI NO 21 TOTOLISI","Totolisi","Sendana",4,-3.3224,118.8447,0],
+  ["40601460","SD NEGERI NO 22 RURA","Rura","Sambabo",7,null,null,1],
+  ["40601461","SD NEGERI NO 23 TAMAJANNANG","Seppong","Ulumanda",7,-3.0497,118.9785,0],
+  ["40601462","SD NEGERI NO 24 LUAOR","Luaor","Bonde",3,-3.5372,118.9159,0],
+  ["40601463","SD NEGERI 24 SALEPPA","Jl. Mayjen Azis Bustam No. 22","Banggae",0,-3.5408,118.9681,0],
+  ["40601465","SD NEGERI NO 26 INPRES ADOLANG","Pesapoang Tengah","Adolang",3,-3.4342,118.8923,0],
+  ["40601466","SD NEGERI NO 28 PUTTADA","Binanga","BINANGA",4,-3.3418,118.8535,0],
+  ["40601468","SD NEGERI 30 LEMBANG","Lembang","Baruga Dua",1,-3.5115,118.961,0],
+  ["40601469","SD NEGERI NO 31 RATTE PADANG","Ratte Padang","AWO",5,-3.1943,118.881,0],
+  ["40601470","SD NEGERI 31 TEPPO","Jl. Labora Teppo","Baru",0,-3.5412,118.9443,0],
+  ["40601471","SD NEGERI 32 BARANE","Jln. Andi Parengrengi Barane","Baurung",1,-3.5421,118.9971,0],
+  ["40601472","SD NEGERI NO 32 INPRES MONGEARE","Mongeare","ADOLANG DHUA",3,-3.4243,118.8789,0],
+  ["40601474","SD NEGERI 37 PUAWANG","Puawang","Baruga Dua",1,-3.4863,118.9611,0],
+  ["40601475","SD NEGERI NO 41 PAMINGGALANG","Paminggalang","PAMENGALAN",4,-3.3587,118.917,0],
+  ["40601477","SD NEGERI NO 42 PALIPI","Palipi","Sendana",4,-3.3162,118.8502,0],
+  ["40601478","SD NEGERI NO 46 TUBO","Tubo Masigi","TUBO POANG",6,-3.0953,118.8314,0],
+  ["40601480","SD NEGERI 52 PALIPI","Jalan Ammana Tima","PALIPI SOREANG",0,-3.5538,118.9278,0],
+  ["40601481","SD NEGERI 55 DETENG-DETENG","JL. BLK Passarang","Totoli",0,-3.5576,118.9429,0],
+  ["40601482","SD NEGERI 56 KAMPUNG BARU","Jl. A.p.pettarani","Labuang",1,-3.54,118.9742,0],
+  ["40601483","SD NEGERI 58 PANGALE","Jl. Lettu M. Yamin No. 38 Leppe","Baurung",1,-3.5556,118.9855,0],
+  ["40601484","SD NEGERI 62 SALABOSE","Jln. Syekh Abdul Mannan Salabose","Pangali-Ali",0,-3.5406,118.9634,0],
+  ["40601485","SD NEGERI NO 9 SASENDE","Malunda","Malunda",2,-3.0098,118.8569,0],
+  ["40601487","SD NEGERI NO 10 PALLA PALLANG","Palla Pallang","TALLO BANUA UTARA",4,-3.2874,118.8549,0],
+  ["40601494","SD NEGERI NO 5 BAMBANGAN","TABOLO","Bambangan",2,-2.9793,118.8845,0],
+  ["40601498","SD NEGERI NO 49 INPRES RATTETARRING","Dusun Manyamba Timur","MANYAMBA",5,-3.228,118.8944,0],
+  ["40601499","SD NEGERI 50 INPRES KONJA","Jl.ASSYIFA DUSUN KONJA","PAMBOBORANG",0,-3.5389,118.9374,0],
+  ["40601500","SD NEGERI 57 TANGNGA-TANGNGA","Jl. Muh. Yamin No. 7","Labuang",1,-3.5479,118.9778,0],
+  ["40601501","SD NEGERI 65 GALUNG","Jl. Manunggal","GALUNG",0,-3.5325,118.9697,0],
+  ["40602078","SD NEGERI NO 15 ULUMANDA","Urekang","Ulumanda",7,-3.0201,119.0104,0],
+  ["40602079","SD NEGERI NO 16 PUARE","Dusun Puare Timur","BUTTU PAMBOANG",3,-3.5094,118.9139,0],
+  ["40602081","SD NEGERI NO 17 GALUNG-GALUNG","Galung Galung","Lalampanua",3,-3.4866,118.8974,0],
+  ["40602082","SD NEGERI NO 17 KOLEHALANG","Kolehalang","PANGGALO",7,-3.1203,118.9128,0],
+  ["40602084","SD NEGERI NO 18 BANUA","Banua","Malunda",2,-2.9991,118.8566,0],
+  ["40602085","SD NEGERI NO 19 LIMBORO","Limboro Induk","Limboro Rambu-Rambu",4,-3.2803,118.9004,0],
+  ["40602087","SD NEGERI NO 1 LUAOR","JL.POROS MAJENE-MAMUJU KM.09","BUNDE UTARA",3,-3.529179,118.911186,0],
+  ["40602088","SD NEGERI NO 1 SASENDE","Lingkungan Kalorang","LAMUNGAN BATU",2,-3.0152,118.8585,0],
+  ["40602089","SD NEGERI NO 21 SALUTAHONGAN","Salutahongan","SALUTAHONGAN",2,-2.9973,118.9134,0],
+  ["40602093","SD NEGERI NO 23 SIRINDU","Sirindu","Sirindu",3,-3.4333,118.8752,0],
+  ["40602095","SD NEGERI NO 24 PAKU","Paku","Tandeallo",7,-3.0485,118.9246,0],
+  ["40602096","SD NEGERI NO 26 PANGGALO","Panggalo","PANGGALO",7,-3.16,118.8753,0],
+  ["40602097","SD NEGERI NO 28 AHOLEANG","Aholeang","Mekkatta",2,-2.9507,118.8734,0],
+  ["40602098","SD NEGERI NO 28 LUAOR","Jln Poros Majene-Mamuju Km.9 Desa Bonde Utara","BUNDE UTARA",3,-3.5293,118.9111,0],
+  ["40602099","SD NEGERI NO 35 PUMBALLAR","Pumballar","MOSSO DHUA",4,-3.4049,118.8872,0],
+  ["40602112","SD NEGERI NO 6 BALOMBONG","BALOMBONG","BALOMBONG",3,-3.4553,118.8802,0],
+  ["40602113","SD NEGERI NO 7 TAUKONG","Taukong","Tandeallo",7,-3.0741,118.9109,0],
+  ["40602114","SD NEGERI NO 8 SEPPONG","Lemo - Lemo","Ulumanda",7,-3.0012,118.888,1],
+  ["40602115","SD NEGERI NO. 34 UDUNG LEMO","Udung Lemo","PANGGALO",7,-3.1138,118.8942,0],
+  ["40602563","SD NEGERI 17 CAMBA","Jl. Jenderal Ahmad Yani No. 13 Camba","Baru",0,-3.5479,118.9507,0],
+  ["40602564","SD NEGERI 18 DETENG-DETENG","Jl. Jend. Ahmad Yani KM. 3 Lingkungan Deteng-Deteng Kelurahan Totoli","Totoli",0,-3.5506,118.9482,0],
+  ["40602565","SD NEGERI 19 RANGAS","Jl. Tomalakka Rangas Pa'besoang","RANGAS",0,-3.568992,118.93751,0],
+  ["40602566","SD NEGERI NO. 21 PAMBOBORANG","Pamboborang","PAMBOBORANG",0,-3.5362,118.9425,0],
+  ["40602568","SD NEGERI 22 SOREANG","Soreang Palipi","PALIPI SOREANG",0,-3.5481,118.9275,0],
+  ["40602569","SD NEGERI 23 MANGGE","Jln. Lagama Mangge","Totoli",0,-3.53,118.932,0],
+  ["40602570","SD NEGERI 41 RANGAS","Rangas Pabesoang","RANGAS",0,-3.5691,118.9378,0],
+  ["40602571","SDN NO. 43 INP. BUTTU SAMANG","Jl. Puang Monda Lingkungan Lutang","TANDE TIMUR",1,-3.5311,118.9975,0],
+  ["40602572","SD NEGERI NO. 44 INP. BUTTU","Jln. NEDAN BUTTU","Tande",1,-3.5136,118.9819,0],
+  ["40602573","SD NEGERI 48 GALUNG","Pakkola","Banggae",0,-3.5365,118.9677,0],
+  ["40602574","SD NEGERI NO.49 INPRES PASANGGRAHAN","Jln. R.a.kartini No. 125 Pasanggrahan","Pangali-Ali",0,-3.5455,118.9588,0],
+  ["40602575","SD NEGERI 51 GALUNG PAARA","Galung Paara","PAMBOBORANG",0,-3.5199,118.9338,0],
+  ["40602576","SD NEGERI 54 INPRES RANGAS","Jl. Masjid No. 2 Rangas Timur","RANGAS",0,-3.5676,118.9418,0],
+  ["40602577","SD NEGERI NO.59 LIMBORO TIMUR","Limboro Barat","Tande",1,-3.5063,118.9809,0],
+  ["40602578","SD NEGERI 60 LEMBANG","Jl. Jend. Sudirman No. 211","LEMBANG",1,-3.5393,118.9869,0],
+  ["40602579","SD NEGERI 61 COPALA","Copala","Banggae",0,-3.5335,118.9631,0],
+  ["40602580","SD NEGERI 63 DETENG-DETENG","Deteng - Deteng","Totoli",0,-3.5466,118.9455,0],
+  ["40604538","SDN No. 35 JOLENGMEA","Joleng Mea","Maliaya",2,null,null,1],
+  ["40604556","SD NEGERI 36 POPENGA","Dusun Popenga Desa Ulumanda","POPENGA",7,-3.0315,118.9931,0],
+  ["40604726","SD NEGERI NO 35 COCI","Kappung Coci","BANUA ADOLANG",3,-3.4332,118.936,0],
+  ["40604782","SD NEGERI 37 PELEDOANG","Peledoang","PANGGALO",7,-3.1804,118.8853,0],
+  ["40605162","SD NEGERI No. 36 BELIA","Pamboang","BANUA ADOLANG",3,-3.4624,118.891,0],
+  ["69760558","SD NEGERI 66 SIBUNOANG","Sibunoang","BUTTU BARUGA",1,-3.4945,118.9488,0],
+  ["69760559","SD NEGERI 39 BATUSUSUN","Batususun","Bambangan",2,-2.9891,118.9038,0],
+  ["69962418","SD ISLAM DARUL HIKMAH","PONIANG","TALLO BANUA",4,-3.2928,118.8586,0],
+  ["69972940","SD NEGERI 51 BUSSU","BUSSU","MANYAMBA",5,-3.207,118.8922,0],
+  ["69972942","SDN NO. 52 PARABAYA","PARABAYA","Onang",6,-3.1533,118.8148,0],
+  ["69989074","SD ISLAM TERPADU TAHFIDZUL QUR AN","RT 01 Lembang dhua","LEMBANG",1,-3.5457,118.9808,0],
+  ["70028612","SDIT AT TAUHID MAJENE","LINGK. TALUMUNG","LEMBANG",1,-3.5364,118.9871,0],
+  ["70061719","SD MUHAMMADIYAH 1 MAJENE","Jl.KH. Muh. Shaleh, Labuang Utara, Kec. Banggae Timur, Kabupaten Majene","LABUANG UTARA",1,-3.541715,118.974109,0]
+].map(([npsn, nama, alamat, desa, k, lat, lng, cek]) => ({ npsn, nama, alamat, desa, kecamatan: KECAMATAN[k], lat, lng, cek }));
 const setelanBawaan = () => ({ namaGugus: "Gugus SD", kabupaten: "Kabupaten Majene", toleransi: 10, jadwal: jadwalBawaan(), libur: [], kalender: [], hapusRekap: {} });
 
 const IK = {
@@ -334,8 +509,11 @@ const namaGugus = g => g ? `${g.nama}, Kec. ${g.kecamatan}` : "Belum masuk gugus
 const binaanDari = (gugusIds, sekolah) => sekolah.filter(s => s.gugusId && (gugusIds || []).includes(s.gugusId)).map(s => s.id).sort();
 // Admin melihat semua sekolah, pengawas hanya sekolah binaannya
 const sekolahku = () => S.user.peran === "pengawas" ? S.sekolah.filter(s => (S.user.binaan || []).includes(s.id)) : S.sekolah;
-const kelompok = daftar => [...S.gugus, null].map(g => ({ g, sek: daftar.filter(s => g ? s.gugusId === g.id : !gugusOf(s.gugusId)) })).filter(k => k.sek.length);
-const opsiSekolah = (daftar, pilih) => kelompok(daftar).map(k => `<optgroup label="${esc(namaGugus(k.g))}">${k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === pilih ? "selected" : ""}>${esc(s.nama)}</option>`).join("")}</optgroup>`).join("");
+const kelompok = daftar => {
+  const lepas = daftar.filter(s => !gugusOf(s.gugusId));
+  return [...S.gugus.map(g => ({ g, nama: namaGugus(g), sek: daftar.filter(s => s.gugusId === g.id) })), ...[...new Set(lepas.map(s => s.kecamatan || ""))].sort().map(k => ({ g: null, nama: `Belum masuk gugus${k ? ", Kec. " + k : ""}`, sek: lepas.filter(s => (s.kecamatan || "") === k) }))].filter(k => k.sek.length);
+};
+const opsiSekolah = (daftar, pilih) => kelompok(daftar).map(k => `<optgroup label="${esc(k.nama)}">${k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === pilih ? "selected" : ""}>${esc(s.nama)}</option>`).join("")}</optgroup>`).join("");
 const opsiGugus = (pilih, daftar) => (daftar || S.gugus).map(g => `<option value="${esc(g.id)}" ${g.id === pilih ? "selected" : ""}>${esc(namaGugus(g))}</option>`).join("");
 const labelGugus = () => { const u = S.user, ids = u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId], n = ids.map(gugusOf).filter(Boolean).map(g => g.nama); return n.length ? n.join(", ") : S.setelan.namaGugus; };
 const TANPA_BINAAN = `<div class="kartu kosong">Anda belum punya sekolah binaan. Minta admin menentukan gugus binaan di menu Pengguna.</div>`;
@@ -413,12 +591,26 @@ function mulaiSesi(u) {
   $("[data-keluar]").onclick = async () => { if (await yakin("Keluar dari aplikasi?", "Anda perlu memasukkan ID dan password lagi untuk absen berikutnya.", "Keluar")) keluar(); };
   const segar = () => { const g = $("[data-gugus]"); if (g) g.textContent = `${labelGugus()}, ${S.setelan.kabupaten}`; if (S.gambar) S.gambar(); };
   subsTetap = [
-    db.dengarDok("pengaturan", "umum", d => { S.adaSetelan = !!d; S.setelan = { ...setelanBawaan(), ...(d || {}) }; segar(); }),
-    db.dengar("gugus", {}, r => { S.gugus = r.sort((a, b) => String(a.kecamatan).localeCompare(String(b.kecamatan), "id") || String(a.nama).localeCompare(String(b.nama), "id", { numeric: true })); segar(); }),
-    db.dengar("sekolah", {}, r => { S.sekolah = r.sort(urutNama); segar(); })
+    db.dengarDok("pengaturan", "umum", d => { S.adaSetelan = !!d; S.setelan = { ...setelanBawaan(), ...(d || {}) }; segar(); })
   ];
+  const urutGugus = (a, b) => String(a.kecamatan).localeCompare(String(b.kecamatan), "id") || String(a.nama).localeCompare(String(b.nama), "id", { numeric: true });
+  // Admin membaca semua sekolah. Peran lain hanya membaca sekolah dan gugusnya sendiri agar hemat kuota Firestore.
+  let ikuti = () => {};
+  if (u.peran === "admin") subsTetap.push(db.dengar("gugus", {}, r => { S.gugus = r.sort(urutGugus); segar(); }), db.dengar("sekolah", {}, r => { S.sekolah = r.sort(urutNama); segar(); }));
+  else {
+    const lepas = { sekolah: {}, gugus: {} }, isi = { sekolah: {}, gugus: {} };
+    const atur = (k, ids) => {
+      const mau = new Set(ids.filter(Boolean)); let buang = false;
+      Object.keys(lepas[k]).forEach(id => { if (!mau.has(id)) { lepas[k][id](); delete lepas[k][id]; delete isi[k][id]; buang = true; } });
+      mau.forEach(id => { if (!lepas[k][id]) lepas[k][id] = db.dengarDok(k, id, d => { if (d) isi[k][id] = d; else delete isi[k][id]; susun(k); }); });
+      if (buang) susun(k);
+    };
+    const susun = k => { S[k] = Object.values(isi[k]).sort(k === "gugus" ? urutGugus : urutNama); if (k === "sekolah") atur("gugus", [...(S.user ? S.user.gugusIds || [] : []), ...S.sekolah.map(s => s.gugusId)]); segar(); };
+    ikuti = d => { atur("sekolah", d.peran === "pengawas" ? d.binaan || [] : [d.sekolahId]); atur("gugus", [...(d.gugusIds || []), ...S.sekolah.map(s => s.gugusId)]); };
+    subsTetap.push(() => ["sekolah", "gugus"].forEach(k => Object.values(lepas[k]).forEach(f => f()))); ikuti(u);
+  }
   if (u.peran !== "admin") subsTetap.push(db.dengarDok("pengguna", u.id, d => { // gugus binaan yang diubah admin langsung berlaku
-    if (!d || !S.user) return; const lama = JSON.stringify(S.user.binaan || []); S.user = d; if (JSON.stringify(d.binaan || []) !== lama) buka(S.view); segar();
+    if (!d || !S.user) return; const lama = JSON.stringify(S.user.binaan || []); S.user = d; ikuti(d); if (JSON.stringify(d.binaan || []) !== lama) buka(S.view); segar();
   }));
   buka(m[0][0]);
 }
@@ -728,7 +920,7 @@ V.gugus = el => {
     const dalam = us.filter(x => sek.some(s => s.id === x.sekolahId)), tunggu = iz.filter(z => z.peran === "kepsek" && z.status === "menunggu" && !(admin && pws.some(p => (p.binaan || []).includes(z.sekolahId)))); // admin hanya menangani sekolah yang belum punya pengawas
     $("#hs").innerHTML = (admin && !S.adaSetelan ? `<div class="pita">Jam kerja belum disimpan. Buka menu Jadwal lalu simpan agar guru bisa absen.</div>` : "") + ketLibur(tgl) + kotakStat(hitung(dalam, tgl, ab, iz), tgl) +
       (tunggu.length ? `<section class="kartu"><h2>Izin kepala sekolah menunggu</h2>${admin ? `<p class="kecil redup">Sekolah ini belum punya pengawas binaan, jadi diputuskan oleh admin.</p>` : ""}${tunggu.map(barisPutusan).join("")}</section>` : "") +
-      (kelompok(sek).map(k => { const hg = hitung(us.filter(x => k.sek.some(s => s.id === x.sekolahId)), tgl, ab, iz); return `<section class="kartu"><h2>${esc(namaGugus(k.g))}</h2><p class="kecil redup" style="margin-bottom:6px">${k.sek.length} SD, ${hg.hadir} dari ${hg.total} pegawai hadir</p>${k.sek.map(s => { const h = hitung(us.filter(x => x.sekolahId === s.id), tgl, ab, iz); return `<button class="baris" data-sk="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="kecil redup">${h.hadir} dari ${h.total} hadir, ${h.telat} terlambat, ${h.izin} izin/sakit/dinas, ${h.belum} ${tgl < hariIni() ? "alpa" : "belum absen"}</span><div class="rel"><i style="width:${h.total ? h.hadir / h.total * 100 : 0}%"></i></div></div>${ik("panah")}</button>`; }).join("")}</section>`; }).join("") || `<div class="kartu kosong">Belum ada data sekolah</div>`);
+      (kelompok(sek.filter(s => gugusOf(s.gugusId) || us.some(x => x.sekolahId === s.id))).map(k => { const hg = hitung(us.filter(x => k.sek.some(s => s.id === x.sekolahId)), tgl, ab, iz); return `<section class="kartu"><h2>${esc(k.nama)}</h2><p class="kecil redup" style="margin-bottom:6px">${k.sek.length} SD, ${hg.hadir} dari ${hg.total} pegawai hadir</p>${k.sek.map(s => { const h = hitung(us.filter(x => x.sekolahId === s.id), tgl, ab, iz); return `<button class="baris" data-sk="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="kecil redup">${h.hadir} dari ${h.total} hadir, ${h.telat} terlambat, ${h.izin} izin/sakit/dinas, ${h.belum} ${tgl < hariIni() ? "alpa" : "belum absen"}</span><div class="rel"><i style="width:${h.total ? h.hadir / h.total * 100 : 0}%"></i></div></div>${ik("panah")}</button>`; }).join("")}</section>`; }).join("") || `<div class="kartu kosong">Belum ada data sekolah</div>`);
     pasangPutusan(el); el.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => buka("pantauan", { sid: b.dataset.sk, tgl }));
   };
   $("#tg").onchange = e => { if (e.target.value) { tgl = e.target.value; muat(); } }; $("#pg").onchange = e => { gid = e.target.value; g(); }; g(); muat();
@@ -809,7 +1001,7 @@ function htmlDaftarHadir(sek, bulan, pws) {
   const halaman = ({ s, d }) => {
     const g = gugusOf(s.gugusId), kep = d.find(x => x.u.peran === "kepsek"), pw = pws.find(p => (p.binaan || []).includes(s.id)), nss = String(s.nss || "").padEnd(12, " ").slice(0, 12);
     const ttd = (atas, jab, o) => `<div>${atas}<br>${jab}<div class="ruang"></div><b><u>${o ? esc(o.nama) : "................................"}</u></b><br>${o ? nomorInduk(o.id) : "NIP. ............................"}</div>`;
-    return `<section><h1>DAFTAR HADIR GURU/PEGAWAI</h1><div class="kop"><table class="id"><tr><td colspan="2">FORMAT PEG 17.a</td></tr>${[["NAMA SEKOLAH", s.nama], ["ALAMAT", s.alamat], ["DESA/KELURAHAN", s.desa], ["KECAMATAN", g && g.kecamatan], ["KABUPATEN", kab]].map(x => `<tr><td>${x[0]}</td><td>: ${esc(String(x[1] || "").toUpperCase())}</td></tr>`).join("")}</table><div class="bln">BULAN ${namaBulan(bulan).toUpperCase()}<br>TAHUN AJARAN ${ajar}</div><div class="nss">NOMOR STATISTIK SEKOLAH<div>${[...nss].map(c => `<i>${esc(c.trim())}</i>`).join("")}</div></div></div>
+    return `<section><h1>DAFTAR HADIR GURU/PEGAWAI</h1><div class="kop"><table class="id"><tr><td colspan="2">FORMAT PEG 17.a</td></tr>${[["NAMA SEKOLAH", s.nama], ["ALAMAT", s.alamat], ["DESA/KELURAHAN", s.desa], ["KECAMATAN", (g && g.kecamatan) || s.kecamatan], ["KABUPATEN", kab]].map(x => `<tr><td>${x[0]}</td><td>: ${esc(String(x[1] || "").toUpperCase())}</td></tr>`).join("")}</table><div class="bln">BULAN ${namaBulan(bulan).toUpperCase()}<br>TAHUN AJARAN ${ajar}</div><div class="nss">NOMOR STATISTIK SEKOLAH<div>${[...nss].map(c => `<i>${esc(c.trim())}</i>`).join("")}</div></div></div>
     <table class="dh"><colgroup><col class="c1"><col class="c2"><col class="c3">${hari.map(() => "<col>").join("")}${"<col class=c4>".repeat(5)}<col class="c5"></colgroup><thead><tr><th rowspan="2">NO</th><th rowspan="2">NAMA GURU/PEGAWAI DAN NIP</th><th rowspan="2">JAM/<br>PARAF</th><th colspan="${hari.length}">TANGGAL</th><th colspan="5">ABSEN</th><th rowspan="2">KET/<br>ALAMAT</th></tr><tr>${hari.map(t => `<th class="${merah(t)}">${t.slice(8)}</th>`).join("")}<th>H</th><th>S</th><th>I</th><th>T</th><th>JML</th></tr></thead>
     ${d.map(({ u, r }, i) => { const sel = f => r.rinci.map(x => x.a ? `<td class="${merah(x.t)}">${f(x.a)}</td>` : null), awal = r.rinci.map(x => x.a ? null : `<td rowspan="4" class="k ${x.kode === "libur" ? "l" : ""}">${KODE[x.kode] || ""}</td>`), jm = v => `<span class="j">${v ? jam(v) : ""}</span>`, b1 = sel(a => jm(a.hadir));
       return `<tbody><tr><td rowspan="4" class="t">${i + 1}</td><td rowspan="4" class="nm"><b>${esc(u.nama)}</b><br>${nomorInduk(u.id)}</td><td>Hadir</td>${b1.map((c, k) => c || awal[k]).join("")}${[r.hadir, r.sakit, r.izin, r.alpa, r.hadir + r.sakit + r.izin + r.alpa].map(n => `<td rowspan="4" class="t">${n || "-"}</td>`).join("")}<td rowspan="4" class="t">${esc(u.alamat || "")}${r.dinas ? `${u.alamat ? "<br>" : ""}Dinas ${r.dinas}` : ""}</td></tr><tr><td>Paraf</td>${sel(a => parafCetak(a.ttdHadir)).join("")}</tr><tr><td>Pulang</td>${sel(a => jm(a.pulang)).join("")}</tr><tr><td>Paraf</td>${sel(a => parafCetak(a.ttdPulang)).join("")}</tr></tbody>`; }).join("")}</table>
@@ -904,16 +1096,42 @@ V.profil = el => {
 
 /* ---- admin ---- */
 const opsBinaan = async sekolahBaru => (await db.list("pengguna", { peran: "pengawas" })).map(p => ({ p, b: binaanDari(p.gugusIds, sekolahBaru) })).filter(x => JSON.stringify(x.b) !== JSON.stringify(x.p.binaan || [])).map(x => ({ k: "pengguna", id: x.p.id, gabung: true, data: { binaan: x.b } }));
+// Cocokkan sekolah yang sudah diinput admin: lewat NPSN, atau lewat nama bila NPSN-nya kosong
+const namaBaku = n => String(n).toUpperCase().replace(/\bSD\s*NEGERI\b|\bSD\s*N\b|\bSDN(?=\d)/g, "SDN ").replace(/\bNO(MOR)?\b\.?|\bINP(RES)?\b\.?/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
+const cariSekolah = x => S.sekolah.find(s => s.npsn === x.npsn) || S.sekolah.find(s => !s.npsn && namaBaku(s.nama) === namaBaku(x.nama) && (!s.kecamatan || s.kecamatan === x.kecamatan) && (!gugusOf(s.gugusId) || gugusOf(s.gugusId).kecamatan === x.kecamatan));
 V.sekolah = el => {
-  let pw = [];
-  const baris = s => `<button class="baris" data-e="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="redup kecil">NPSN ${esc(s.npsn || "-")}, ${esc(s.alamat || "-")}</span><div class="cips">${s.aktif ? "" : `<span class="cip m">Nonaktif</span>`}${typeof s.lat === "number" && typeof s.lng === "number" ? `<span class="cip h">Radius ${esc(s.radius)} m</span>` : `<span class="cip k">Titik lokasi belum diatur</span>`}</div></div>${ik("panah")}</button>`;
+  let pw = []; const terbuka = new Set();
+  const baris = s => `<button class="baris" data-e="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="redup kecil">NPSN ${esc(s.npsn || "-")}, ${esc(s.alamat || "-")}</span><div class="cips">${s.aktif ? "" : `<span class="cip m">Nonaktif</span>`}${typeof s.lat === "number" && typeof s.lng === "number" ? `<span class="cip h">Radius ${esc(s.radius)} m</span>${s.cekLokasi ? `<span class="cip k">Titik perlu dicek</span>` : ""}` : `<span class="cip k">Titik lokasi belum diatur</span>`}</div></div>${ik("panah")}</button>`;
   const g = S.gambar = () => {
     const lepas = S.sekolah.filter(s => !gugusOf(s.gugusId));
     el.innerHTML = `<div class="kepala"><div><h2>${S.gugus.length} gugus, ${S.sekolah.length} SD</h2><p class="kecil redup">${esc(S.setelan.kabupaten)}, khusus jenjang SD</p></div><div class="aksi"><button class="btn" id="tg2">Tambah gugus</button><button class="btn utama" id="tb">Tambah sekolah</button></div></div>
-      ${lepas.length ? `<section class="kartu"><h2>Belum masuk gugus</h2><p class="kecil redup" style="margin:4px 0">Buka tiap sekolah lalu pilih gugusnya agar terlihat oleh pengawas.</p>${lepas.map(baris).join("")}</section>` : ""}
+      <section class="kartu"><div class="kepala" style="margin-bottom:6px"><h2>Data SD Kab. Majene</h2><button class="btn mini utama" id="ref">Pilih dari data referensi</button></div><p class="kecil redup">${DATA_SD.length} SD beserta alamat dan titik koordinat dari Data Referensi Kemendikdasmen, diambil ${tglPendek(TGL_DATA_SD)}.</p></section>
+      ${lepas.length ? `<section class="kartu"><h2>Belum masuk gugus (${lepas.length})</h2><p class="kecil redup" style="margin:4px 0 8px">Masukkan ke gugus lewat tombol Pilih dari data referensi, atau buka sekolahnya satu per satu.</p>${kelompok(lepas).map(k => `<details data-kc="${esc(k.nama)}" ${terbuka.has(k.nama) ? "open" : ""}><summary>${esc(k.nama.replace("Belum masuk gugus, ", ""))} <span class="redup">${k.sek.length} SD</span></summary>${k.sek.map(baris).join("")}</details>`).join("")}</section>` : ""}
       ${S.gugus.map(x => { const sk = S.sekolah.filter(s => s.gugusId === x.id), p = pw.filter(q => q.aktif && (q.gugusIds || []).includes(x.id)).map(q => q.nama); return `<section class="kartu"><div class="kepala" style="flex-wrap:nowrap;align-items:flex-start"><div><h2>${esc(namaGugus(x))}</h2><p class="kecil redup">${sk.length} SD. Pengawas: ${esc(p.join(", ") || "belum ditentukan")}</p></div><button class="btn mini" data-gg="${esc(x.id)}">Ubah</button></div>${sk.map(baris).join("") || `<div class="kosong">Belum ada sekolah di gugus ini</div>`}</section>`; }).join("") || `<div class="kartu kosong">Belum ada gugus. Tambahkan gugus lebih dulu, lalu masukkan sekolahnya.</div>`}`;
+    $("#ref").onclick = pilihReferensi; el.querySelectorAll("[data-kc]").forEach(d => d.ontoggle = () => d.open ? terbuka.add(d.dataset.kc) : terbuka.delete(d.dataset.kc));
     $("#tb").onclick = () => S.gugus.length ? form() : roti("Tambahkan gugus lebih dulu.", true); $("#tg2").onclick = () => formGugus();
     el.querySelectorAll("[data-e]").forEach(b => b.onclick = () => form(sekolahOf(b.dataset.e))); el.querySelectorAll("[data-gg]").forEach(b => b.onclick = () => formGugus(gugusOf(b.dataset.gg)));
+  };
+  const pilihReferensi = () => {
+    let gid = "", kec = "", cari = ""; const pilih = new Set(), sudah = new Map(DATA_SD.map(x => [x.npsn, cariSekolah(x)]));
+    const d = dialog("Pilih SD dari data referensi", `<div class="dua"><label class="f"><span>Masukkan ke gugus</span><select id="rg"><option value="">Tanpa gugus dulu</option>${opsiGugus("")}</select></label><label class="f"><span>Kecamatan</span><select id="rk"><option value="">Semua kecamatan</option>${KECAMATAN.map(k => `<option>${k}</option>`).join("")}</select></label></div><label class="f"><span>Cari nama atau NPSN</span><input id="rc" type="search"></label><label class="cek"><input type="checkbox" id="ra"><span id="rn"></span></label><div id="rl" class="daftar"></div><p class="kecil redup" style="margin:10px 0">Sekolah yang sudah ada tidak dibuat dua kali. Titik lokasi yang sudah Anda isi sendiri tidak diubah.</p><button class="btn utama penuh" id="rs2" disabled>Simpan</button>`, true), q = x => $(x, d.el);
+    const tampil = () => DATA_SD.filter(x => (!kec || x.kecamatan === kec) && (x.nama + " " + x.npsn + " " + x.desa).toLowerCase().includes(cari));
+    const hitungan = () => { const t = tampil(); q("#rn").textContent = `Pilih semua yang tampil (${t.length} SD)`; q("#ra").checked = t.length > 0 && t.every(x => pilih.has(x.npsn)); q("#rs2").disabled = !pilih.size; q("#rs2").textContent = pilih.size ? `Simpan ${pilih.size} SD` : "Simpan"; };
+    const gbr = () => { q("#rl").innerHTML = tampil().map(x => { const a = sudah.get(x.npsn); return `<label class="baris"><input type="checkbox" value="${x.npsn}" ${pilih.has(x.npsn) ? "checked" : ""}><div class="isiB"><b>${esc(x.nama)}</b><span class="kecil redup">${x.npsn}, ${esc(x.desa)}, Kec. ${esc(x.kecamatan)}</span><div class="cips">${a ? `<span class="cip h">Sudah ada${gugusOf(a.gugusId) ? ": " + esc(gugusOf(a.gugusId).nama) : ", belum masuk gugus"}</span>` : ""}${x.lat === null ? `<span class="cip k">Tanpa titik lokasi</span>` : x.cek ? `<span class="cip k">Titik perlu dicek</span>` : ""}</div></div></label>`; }).join("") || `<div class="kosong">Tidak ada yang cocok</div>`; hitungan(); };
+    q("#rl").onchange = e => { if (e.target.checked) pilih.add(e.target.value); else pilih.delete(e.target.value); hitungan(); };
+    q("#ra").onchange = e => { tampil().forEach(x => e.target.checked ? pilih.add(x.npsn) : pilih.delete(x.npsn)); gbr(); };
+    q("#rg").onchange = e => { gid = e.target.value; if (gid) { kec = gugusOf(gid).kecamatan; q("#rk").value = kec; } gbr(); }; q("#rk").onchange = e => { kec = e.target.value; gbr(); }; q("#rc").oninput = e => { cari = e.target.value.trim().toLowerCase(); gbr(); };
+    q("#rs2").onclick = e => kerja(e.currentTarget, async () => {
+      const baru = new Map(S.sekolah.map(s => [s.id, s])), ops = []; let tambah = 0;
+      DATA_SD.filter(x => pilih.has(x.npsn)).forEach(x => {
+        const a = cariSekolah(x), id = a ? a.id : "npsn" + x.npsn, kosong = !a || typeof a.lat !== "number" || typeof a.lng !== "number";
+        const data = a ? { npsn: x.npsn, kecamatan: x.kecamatan, alamat: a.alamat || x.alamat, desa: a.desa || x.desa, gugusId: gid || a.gugusId || "" } : { nama: x.nama, npsn: x.npsn, alamat: x.alamat, desa: x.desa, nss: "", kecamatan: x.kecamatan, gugusId: gid, radius: 100, aktif: true };
+        if (kosong) { data.lat = x.lat; data.lng = x.lng; data.cekLokasi = !!x.cek; } if (!a) tambah++;
+        ops.push({ k: "sekolah", id, data, gabung: !!a }); baru.set(id, { ...(a || {}), id, ...data });
+      });
+      await db.tulis([...ops, ...await opsBinaan([...baru.values()])]); d.tutup(); roti(`${tambah} SD ditambahkan, ${ops.length - tambah} SD diperbarui.`);
+    });
+    gbr();
   };
   const formGugus = (x = {}) => {
     const d = dialog(x.id ? "Ubah gugus" : "Tambah gugus", `<form><label class="f"><span>Nama gugus</span><input name="nama" required placeholder="Gugus I" value="${esc(x.nama)}"></label><label class="f"><span>Kecamatan</span><select name="kecamatan" required><option value="">Pilih kecamatan</option>${KECAMATAN.map(k => `<option ${k === x.kecamatan ? "selected" : ""}>${k}</option>`).join("")}</select></label><div class="aksi"><button class="btn utama">Simpan</button>${x.id ? `<button type="button" class="btn bahaya" id="hp">Hapus</button>` : ""}</div></form>`), f = $("form", d.el);
@@ -924,13 +1142,13 @@ V.sekolah = el => {
     if (x.id) $("#hp", f).onclick = async e => { const t = e.currentTarget; if (S.sekolah.some(s => s.gugusId === x.id)) return roti("Gugus masih punya sekolah. Pindahkan sekolahnya ke gugus lain dulu.", true); if (await yakin(`Hapus ${x.nama}?`, "Data gugus dihapus permanen.", "Hapus")) kerja(t, async () => { await db.tulis([{ k: "gugus", id: x.id, hapus: true }, ...pw.filter(q => (q.gugusIds || []).includes(x.id)).map(q => ({ k: "pengguna", id: q.id, gabung: true, data: { gugusIds: q.gugusIds.filter(i => i !== x.id) } }))]); d.tutup(); }); };
   };
   const form = (s = { radius: 100, aktif: true }) => {
-    const d = dialog(s.id ? "Ubah sekolah" : "Tambah sekolah", `<form><label class="f"><span>Gugus</span><select name="gugusId" required><option value="">Pilih gugus</option>${opsiGugus(s.gugusId)}</select></label><label class="f"><span>Nama SD</span><input name="nama" required placeholder="SDN 1 ..." value="${esc(s.nama)}"></label><div class="dua"><label class="f"><span>NPSN</span><input name="npsn" inputmode="numeric" value="${esc(s.npsn)}"></label><label class="f"><span>Radius absen (meter)</span><input name="radius" type="number" min="20" max="5000" required value="${esc(s.radius)}"></label></div><label class="f"><span>Alamat</span><input name="alamat" value="${esc(s.alamat)}"></label><div class="dua"><label class="f"><span>Desa/kelurahan</span><input name="desa" value="${esc(s.desa)}"></label><label class="f"><span>Nomor Statistik Sekolah</span><input name="nss" inputmode="numeric" placeholder="12 angka" value="${esc(s.nss)}"></label></div><div class="dua"><label class="f"><span>Lintang</span><input name="lat" inputmode="decimal" placeholder="-3.54" value="${esc(s.lat)}"></label><label class="f"><span>Bujur</span><input name="lng" inputmode="decimal" placeholder="118.97" value="${esc(s.lng)}"></label></div><button type="button" class="btn mini" id="lk" style="margin-bottom:14px">Pakai lokasi saya sekarang</button><label class="cek"><input type="checkbox" name="aktif" ${s.aktif ? "checked" : ""}>Sekolah aktif</label><div class="aksi"><button class="btn utama">Simpan</button>${s.id ? `<button type="button" class="btn bahaya" id="hp">Hapus</button>` : ""}</div></form>`);
+    const d = dialog(s.id ? "Ubah sekolah" : "Tambah sekolah", `<form><label class="f"><span>Gugus</span><select name="gugusId" required><option value="">Pilih gugus</option>${opsiGugus(s.gugusId)}</select></label><label class="f"><span>Nama SD</span><input name="nama" required placeholder="SDN 1 ..." value="${esc(s.nama)}"></label><div class="dua"><label class="f"><span>NPSN</span><input name="npsn" inputmode="numeric" value="${esc(s.npsn)}"></label><label class="f"><span>Radius absen (meter)</span><input name="radius" type="number" min="20" max="5000" required value="${esc(s.radius)}"></label></div><label class="f"><span>Alamat</span><input name="alamat" value="${esc(s.alamat)}"></label><div class="dua"><label class="f"><span>Desa/kelurahan</span><input name="desa" value="${esc(s.desa)}"></label><label class="f"><span>Nomor Statistik Sekolah</span><input name="nss" inputmode="numeric" placeholder="12 angka" value="${esc(s.nss)}"></label></div><div class="dua"><label class="f"><span>Lintang</span><input name="lat" inputmode="decimal" placeholder="-3.54" value="${esc(s.lat)}"></label><label class="f"><span>Bujur</span><input name="lng" inputmode="decimal" placeholder="118.97" value="${esc(s.lng)}"></label></div><button type="button" class="btn mini" id="lk" style="margin-bottom:14px">Pakai lokasi saya sekarang</button>${typeof s.lat === "number" && typeof s.lng === "number" ? ` <a class="tautan" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${s.lat},${s.lng}">Lihat titik di peta</a>` : ""}<label class="cek"><input type="checkbox" name="aktif" ${s.aktif ? "checked" : ""}>Sekolah aktif</label><div class="aksi"><button class="btn utama">Simpan</button>${s.id ? `<button type="button" class="btn bahaya" id="hp">Hapus</button>` : ""}</div></form>`);
     const f = $("form", d.el);
     $("#lk", f).onclick = e => kerja(e.currentTarget, async () => { const l = await bacaLokasi(); if (!l) throw Error("Lokasi tidak terbaca. Izinkan akses lokasi di browser."); f.lat.value = l.lat; f.lng.value = l.lng; roti(`Lokasi terisi, akurasi ${l.akurasi} m.`); });
     f.onsubmit = e => { e.preventDefault(); kerja($("button.utama", f), async () => {
       const x = dataForm(f), n = v => v === "" ? null : Number(v.replace(",", ".")), lat = n(x.lat), lng = n(x.lng);
       if (!x.gugusId) throw Error("Pilih gugus."); x.nss = x.nss.replace(/\D/g, ""); if (x.nss && x.nss.length !== 12) throw Error("Nomor Statistik Sekolah harus 12 angka, atau kosongkan."); if (!x.nama) throw Error("Isi nama sekolah."); if (!/\bSD\w*|sekolah dasar/i.test(x.nama)) throw Error("Aplikasi ini khusus SD. Awali nama dengan SD, SDN, atau sejenisnya."); if ((lat === null) !== (lng === null) || (lat !== null && !(Math.abs(lat) <= 90 && Math.abs(lng) <= 180))) throw Error("Isi lintang dan bujur dengan angka yang benar, atau kosongkan keduanya.");
-      const id = s.id || db.idBaru(), data = { nama: x.nama, npsn: x.npsn, alamat: x.alamat, desa: x.desa, nss: x.nss, gugusId: x.gugusId, lat, lng, radius: Number(x.radius), aktif: f.aktif.checked };
+      const id = s.id || db.idBaru(), data = { nama: x.nama, npsn: x.npsn, alamat: x.alamat, desa: x.desa, nss: x.nss, gugusId: x.gugusId, kecamatan: (gugusOf(x.gugusId) || {}).kecamatan || s.kecamatan || "", lat, lng, cekLokasi: !!s.cekLokasi && lat === s.lat && lng === s.lng, radius: Number(x.radius), aktif: f.aktif.checked };
       await db.tulis([{ k: "sekolah", id, data }, ...await opsBinaan([...S.sekolah.filter(q => q.id !== id), { id, ...data }])]); d.tutup(); roti("Sekolah tersimpan.");
     }); };
     if (s.id) $("#hp", f).onclick = async e => { const b = e.currentTarget; if ((await db.list("pengguna", { sekolahId: s.id })).length) return roti("Sekolah masih punya pengguna. Pindahkan atau hapus penggunanya dulu, atau nonaktifkan sekolah.", true); if (await yakin(`Hapus ${s.nama}?`, "Data sekolah dihapus permanen.", "Hapus")) kerja(b, async () => { await db.tulis([{ k: "sekolah", id: s.id, hapus: true }, ...await opsBinaan(S.sekolah.filter(q => q.id !== s.id))]); d.tutup(); }); };
