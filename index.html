@@ -98,6 +98,15 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .kt12{table-layout:fixed;width:1180px;font-size:11px} #ag .kt12 th,#ag .kt12 td{padding:5px 1px;text-align:center;border:1px solid var(--garis);overflow:hidden;font-size:11px} #ag .kt12 th:first-child{width:30px} #ag .kt12 th:nth-child(2){width:122px} #ag .kt12 th:last-child{width:42px} #ag .kt12 .bn{text-align:left;padding-left:6px} #ag .kt12 .mg{color:var(--merah);font-weight:700} #ag .kt12 .x{background:#e3e8ea}
 #ag details{border-top:1px solid var(--garis)} #ag summary{padding:12px 0;font-weight:600;cursor:pointer;min-height:44px} #ag .daftar{max-height:300px;overflow:auto;border:1px solid var(--garis);border-radius:14px;padding:0 12px} #ag label.baris{cursor:pointer}
 #ag .nou{width:58px!important;flex:none;text-align:center;font-weight:700;padding:8px 4px!important} #ag .pnh{padding:6px 10px;min-width:44px;min-height:44px}
+/* foto profil */
+#ag .ava{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;font-weight:700;font-size:14px;line-height:1;color:#fff;letter-spacing:.02em} #ag .ava img{width:100%;height:100%;object-fit:cover;display:block}
+#ag .avabtn{border:0;padding:0;background:none;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;flex:none}
+#ag .pfk{padding:0;overflow:hidden} #ag .pfk .sampul{height:104px;background-color:var(--laut);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 2px,transparent 2px 9px,rgba(255,255,255,.06) 9px 18px,transparent 18px 46px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px 9px,rgba(255,255,255,.06) 9px 18px,transparent 18px 46px)}
+#ag .pfk .isiP{padding:0 20px 20px;margin-top:-58px;text-align:center} #ag .pfk .foto{position:relative;display:inline-block} #ag .pfk .ava{width:116px;height:116px;font-size:38px;border:4px solid #fff;box-shadow:0 8px 24px rgba(11,74,92,.22)}
+#ag .pfk .gantif{position:absolute;right:-2px;bottom:2px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--laut);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0} #ag .pfk .gantif:hover{background:var(--laut2)}
+#ag .pfk h2{font-size:20px;font-weight:800;margin-top:10px;overflow-wrap:anywhere} #ag .pfk .cip{margin:6px 0 10px;background:#e2f0f3;color:var(--laut)}
+#ag .potong{display:block;width:260px;height:260px;margin:0 auto 12px;border-radius:50%;background:var(--dasar);touch-action:none;cursor:grab;max-width:100%}
+#ag input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--laut)}
 /* dialog */
 #ag .tirai{position:absolute;top:0;left:0;right:0;bottom:0;z-index:20;background:rgba(9,40,50,.5);display:flex;align-items:center;justify-content:center;padding:16px}
 #ag .dialog{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:20px}
@@ -503,7 +512,7 @@ function galatLangganan(e) {
 }
 
 /* ============ STATE & KERANGKA ============ */
-const S = { user: null, setelan: null, adaSetelan: true, sekolah: [], gugus: [], view: "", gambar: null, arg: null };
+const S = { user: null, setelan: null, adaSetelan: true, sekolah: [], gugus: [], foto: {}, fotoSek: new Set(), view: "", gambar: null, arg: null };
 let db, subsTetap = [], subsView = [], pewaktu;
 const sekolahOf = id => S.sekolah.find(s => s.id === id);
 const namaSekolah = id => (sekolahOf(id) || {}).nama || "-";
@@ -589,7 +598,7 @@ function mulaiSesi(u) {
   if (!S.setelan) S.setelan = setelanBawaan();
   const m = MENU[u.peran], navigasi = d => d.map(([k, t, i]) => `<button class="nav" data-go="${k}">${ik(i)}<span>${t}</span></button>`).join("");
   AKAR.innerHTML = `<div class="kulit"><aside class="samping"><div class="merek">Absensi Guru<small data-gugus></small></div><nav aria-label="Menu utama">${navigasi(m)}</nav></aside>
-    <div class="kanan"><header class="atas"><div class="t"><h2 id="jd"></h2><p class="kecil redup">${esc(u.nama)}, ${PERAN[u.peran]}</p></div><button class="btn mini" data-keluar aria-label="Keluar">${ik("keluar")}<span>Keluar</span></button></header>
+    <div class="kanan"><header class="atas"><button type="button" class="avabtn" id="avs" aria-label="Buka profil"></button><div class="t"><h2 id="jd"></h2><p class="kecil redup">${esc(u.nama)}, ${PERAN[u.peran]}</p></div><button class="btn mini" data-keluar aria-label="Keluar">${ik("keluar")}<span>Keluar</span></button></header>
     <main class="gulir"><div class="isi">${IS_PREVIEW ? `<div class="pita">Mode Preview: data contoh di memori, belum terhubung ke Firebase.</div>` : ""}<div id="v"></div></div></main>
     <nav class="bawah" aria-label="Menu bawah">${navigasi(m.filter(x => !x[3]))}</nav></div></div>`;
   AKAR.querySelectorAll("[data-go]").forEach(b => b.onclick = () => buka(b.dataset.go));
@@ -617,10 +626,12 @@ function mulaiSesi(u) {
   if (u.peran !== "admin") subsTetap.push(db.dengarDok("pengguna", u.id, d => { // gugus binaan yang diubah admin langsung berlaku
     if (!d || !S.user) return; const lama = JSON.stringify(S.user.binaan || []); S.user = d; ikuti(d); if (JSON.stringify(d.binaan || []) !== lama) buka(S.view); segar();
   }));
+  $("#avs").innerHTML = ava(u); $("#avs").onclick = () => buka(u.peran === "admin" ? "setelan" : "profil");
+  db.get("foto_profil", u.id).then(f => { if (f && S.user && S.user.id === u.id) { S.foto[u.id] = f.foto; segarkanAva(); } }).catch(e => console.warn("Foto profil:", e.code || e));
   buka(m[0][0]);
 }
 async function keluar() {
-  bersihkan(); subsTetap.forEach(f => f()); subsTetap = []; S.user = null; S.sekolah = []; S.gugus = [];
+  bersihkan(); subsTetap.forEach(f => f()); subsTetap = []; S.user = null; S.sekolah = []; S.gugus = []; S.foto = {}; S.fotoSek = new Set();
   AKAR.querySelectorAll(".tirai").forEach(x => x.remove());
   try { await db.keluar(); } catch (e) { console.error(e); }
   layarMasuk();
@@ -631,6 +642,41 @@ function buka(v, arg = null) {
   AKAR.querySelectorAll("[data-go]").forEach(b => { const on = b.dataset.go === v; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   $("#jd").textContent = JUDUL[v]; $(".gulir").scrollTop = 0; $("#v").innerHTML = `<div class="kosong">Memuat data...</div>`;
   V[v]($("#v"));
+}
+
+/* ============ FOTO PROFIL ============ */
+// Disimpan terpisah dari data pengguna supaya daftar dan rekap tetap ringan. Dimuat sekali per sekolah.
+const fotoSah = f => typeof f === "string" && f.length < 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f);
+const WARNA_AVA = ["#0b4a5c", "#7a3b69", "#1f56a8", "#13734a", "#8a4b08", "#a1343c", "#4b4a9c"];
+const inisial = n => { const k = String(n).split(",")[0].replace(/\b(Drs?|Dra|Hj?|Ir|Prof|Ust)\.\s*/gi, "").trim().split(/\s+/).filter(x => /[a-z0-9]/i.test(x)); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toUpperCase(); };
+const ava = u => { const f = S.foto[u.id]; return `<span class="ava" aria-hidden="true" style="background:${WARNA_AVA[[...String(u.id)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % WARNA_AVA.length]}">${fotoSah(f) ? `<img src="${f}" alt="">` : esc(inisial(u.nama))}</span>`; };
+const segarkanAva = () => { const a = $("#avs"); if (a && S.user) a.innerHTML = ava(S.user); if (S.gambar) S.gambar(); };
+async function muatFoto(sid) { // foto profil satu sekolah
+  if (!sid || S.fotoSek.has(sid)) return; S.fotoSek.add(sid); const u = S.user;
+  try { const r = await db.list("foto_profil", { sekolahId: sid }); if (S.user !== u && (!S.user || S.user.id !== u.id)) return; r.forEach(x => { S.foto[x.id] = x.foto; }); if (r.length) segarkanAva(); } catch (e) { S.fotoSek.delete(sid); console.warn("Foto profil:", e.code || e); }
+}
+const blokProfil = (u, isi) => `<div class="sampul"></div><div class="isiP"><div class="foto">${ava(u)}<button type="button" class="gantif" data-gantifoto aria-label="Ganti foto profil">${ik("kamera")}</button></div><h2>${esc(u.nama)}</h2><span class="cip">${PERAN[u.peran]}</span>${isi}</div>`;
+function gantiFoto() {
+  const u = S.user, sentuh = matchMedia("(pointer:coarse)").matches;
+  const d = dialog("Foto profil", `<div id="p1"><div style="text-align:center;margin-bottom:16px" class="pfk"><div class="foto">${ava(u)}</div></div><label class="btn utama penuh" style="margin-bottom:10px">${ik("orang")}Pilih dari galeri<input type="file" accept="image/*" id="fg" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label>${sentuh ? `<label class="btn penuh" style="margin-bottom:10px">${ik("kamera")}Ambil dengan kamera<input type="file" accept="image/*" capture="user" id="fc" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label>` : ""}${fotoSah(S.foto[u.id]) ? `<button type="button" class="btn bahaya penuh" id="fh">Hapus foto profil</button>` : ""}<p class="kecil redup" style="margin-top:12px">${u.peran === "admin" ? "Foto ini hanya terlihat di akun Anda." : u.peran === "pengawas" ? "Foto ini terlihat oleh Anda dan admin." : "Foto ini terlihat oleh kepala sekolah, pengawas, dan admin."}</p></div>
+    <div id="p2" hidden><canvas class="potong" width="384" height="384" aria-label="Geser foto untuk mengatur posisi"></canvas><label class="f"><span>Perbesar</span><input type="range" id="zm" min="1" max="4" step="0.01" value="1"></label><p class="kecil redup" style="margin-bottom:12px">Geser foto untuk mengatur posisinya.</p><div class="aksi"><button type="button" class="btn" id="pl">Pilih foto lain</button><button type="button" class="btn utama" id="sf">Simpan foto</button></div></div>`), q = x => $(x, d.el), c = q("canvas"), x = c.getContext("2d");
+  let im = null, z = 1, px = 0, py = 0, seret = null;
+  const lukis = (ctx, n) => { const k = n / Math.min(im.naturalWidth, im.naturalHeight) * z, w = im.naturalWidth * k, h = im.naturalHeight * k, mx = (w - n) / 2, my = (h - n) / 2; px = Math.max(-mx / n, Math.min(mx / n, px)); py = Math.max(-my / n, Math.min(my / n, py)); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, n, n); ctx.drawImage(im, (n - w) / 2 + px * n, (n - h) / 2 + py * n, w, h); };
+  const pilih = e => {
+    const b = e.target.files[0]; e.target.value = ""; if (!b) return; const url = URL.createObjectURL(b), i = new Image();
+    i.onload = () => { URL.revokeObjectURL(url); if (!i.naturalWidth) return roti("Foto tidak bisa dibaca.", true); im = i; z = 1; px = py = 0; q("#zm").value = 1; q("#p1").hidden = true; q("#p2").hidden = false; lukis(x, c.width); };
+    i.onerror = () => { URL.revokeObjectURL(url); roti("Berkas ini tidak bisa dibaca. Pakai foto JPG atau PNG.", true); }; i.src = url;
+  };
+  q("#fg").onchange = pilih; if (sentuh) q("#fc").onchange = pilih;
+  q("#zm").oninput = e => { z = +e.target.value; lukis(x, c.width); }; q("#pl").onclick = () => { q("#p2").hidden = true; q("#p1").hidden = false; };
+  c.onpointerdown = e => { seret = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); }; c.onpointerup = c.onpointercancel = () => { seret = null; };
+  c.onpointermove = e => { if (!seret) return; const w = c.getBoundingClientRect().width; px += (e.clientX - seret[0]) / w; py += (e.clientY - seret[1]) / w; seret = [e.clientX, e.clientY]; lukis(x, c.width); };
+  q("#sf").onclick = e => kerja(e.currentTarget, async () => {
+    const o = document.createElement("canvas"); o.width = o.height = 224; lukis(o.getContext("2d"), 224); let m = .84, f = o.toDataURL("image/jpeg", m); while (f.length > 24000 && m > .3) { m -= .08; f = o.toDataURL("image/jpeg", m); }
+    if (!fotoSah(f)) throw Error("Foto tidak bisa diproses. Coba foto lain."); if (!IS_PREVIEW && !navigator.onLine) throw Error("Tidak ada koneksi internet. Coba lagi saat sinyal stabil.");
+    await db.tulis([{ k: "foto_profil", id: u.id, data: { penggunaId: u.id, sekolahId: u.sekolahId || "", foto: f, waktu: db.waktu() } }]); S.foto[u.id] = f; d.tutup(); segarkanAva(); roti("Foto profil tersimpan.");
+  });
+  if (q("#fh")) q("#fh").onclick = e => { const t = e.currentTarget; kerja(t, async () => { if (await yakin("Hapus foto profil?", "Foto diganti dengan inisial nama Anda.", "Hapus foto")) { await db.tulis([{ k: "foto_profil", id: u.id, hapus: true }]); delete S.foto[u.id]; d.tutup(); segarkanAva(); roti("Foto profil dihapus."); } }); };
 }
 
 /* ============ LOGIKA KEHADIRAN ============ */
@@ -892,6 +938,7 @@ V.pantauan = el => {
   el.innerHTML = `<div class="kepala"><div><h2 id="ns"></h2><p class="kecil redup" id="gs"></p></div><div class="aksi">${banyak ? `<select id="ps" aria-label="Sekolah"></select>` : ""}<input type="date" id="tg" aria-label="Tanggal" value="${tgl}" max="${hariIni()}"></div></div><div id="hs"></div>`;
   const muat = () => {
     subsView.forEach(f => f()); subsView = []; us = ab = iz = null; if (!sid) return; $("#hs").innerHTML = `<div class="kosong">Memuat data...</div>`;
+    muatFoto(sid);
     sub("pengguna", { sekolahId: sid }, r => { us = pegawai(r).sort(urutPegawai); g(); }); sub("absensi", { sekolahId: sid, tanggal: tgl }, r => { ab = r; g(); }); sub("izin", { sekolahId: sid, tahun: tgl.slice(0, 4) }, r => { iz = r; g(); });
   };
   const g = S.gambar = () => {
@@ -899,7 +946,7 @@ V.pantauan = el => {
     $("#ns").textContent = sid ? namaSekolah(sid) : ""; $("#gs").textContent = sid ? namaGugus(gugusOf((sekolahOf(sid) || {}).gugusId)) : ""; if (!sid) { $("#hs").innerHTML = u.peran === "pengawas" ? TANPA_BINAAN : `<div class="kartu kosong">Belum ada data sekolah</div>`; return; } if (!us || !ab || !iz) return;
     $("#hs").innerHTML = ketLibur(tgl) + kotakStat(hitung(us, tgl, ab, iz), tgl) + `<section class="kartu"><h2>${tglPanjang(tgl)}</h2>${us.map(x => {
       const s = statusHari(x, tgl, ab, iz), ket = { izin: ["b", "Izin"], sakit: ["b", "Sakit"], dinas: ["b", "Dinas"], alpa: ["m", "Tanpa keterangan"], belum: ["", "Belum absen"] }[s.kode];
-      const i = `<div class="isiB"><b>${esc(x.nama)}</b>${s.a ? `<span class="angka redup">Hadir ${jam(s.a.hadir)}, pulang ${jam(s.a.pulang)}</span><div class="cips">${cipAbsen(s.a, tgl)}</div>` : `<span class="redup kecil">${PERAN[x.peran]}</span>`}</div>`;
+      const i = `${ava(x)}<div class="isiB"><b>${esc(x.nama)}</b>${s.a ? `<span class="angka redup">Hadir ${jam(s.a.hadir)}, pulang ${jam(s.a.pulang)}</span><div class="cips">${cipAbsen(s.a, tgl)}</div>` : `<span class="redup kecil">${PERAN[x.peran]}</span>`}</div>`;
       return s.a ? `<button class="baris" data-foto="${esc(s.a.id)}">${i}${ik("kamera")}</button>` : `<div class="baris">${i}${ket ? `<span class="cip ${ket[0]}">${ket[1]}</span>` : ""}</div>`;
     }).join("") || `<div class="kosong">Belum ada pegawai di sekolah ini</div>`}</section>`;
     pasangFoto(el, ab);
@@ -1112,8 +1159,9 @@ let pasangApp = null; addEventListener("beforeinstallprompt", e => { e.preventDe
 const periksaSandi = s => { if (s.length < 8) throw Error("Password minimal 8 karakter."); };
 V.profil = el => {
   const u = S.user;
-  const g = S.gambar = () => { const x = $("#pf"); if (x) x.innerHTML = `<h2>${esc(u.nama)}</h2><p class="redup">${PERAN[u.peran]}${u.sekolahId ? ", " + esc(namaSekolah(u.sekolahId)) : ""}</p><p class="redup">${u.peran === "pengawas" ? "Gugus binaan" : "Gugus"}: ${esc((u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId]).map(gugusOf).filter(Boolean).map(namaGugus).join("; ") || "belum ditentukan")}</p><p class="redup">ID: ${esc(u.id)}</p>`; };
-  el.innerHTML = `<section class="kartu" id="pf"></section><section class="kartu"><h2 style="margin-bottom:12px">Ganti password</h2><form id="gp"><label class="f"><span>Password lama</span><input type="password" name="lama" required autocomplete="current-password"></label><label class="f"><span>Password baru</span><input type="password" name="baru" required autocomplete="new-password"><small>Minimal 8 karakter.</small></label><label class="f"><span>Ulangi password baru</span><input type="password" name="ulang" required autocomplete="new-password"></label><button class="btn utama">Simpan password</button></form></section><button class="btn" id="psg" ${pasangApp ? "" : "hidden"}>Pasang aplikasi di HP</button>`; g();
+  const g = S.gambar = () => { const x = $("#pf"); if (x) x.innerHTML = blokProfil(u, `${u.sekolahId ? `<p style="font-weight:600">${esc(namaSekolah(u.sekolahId))}</p>` : ""}<p class="redup">${u.peran === "pengawas" ? "Gugus binaan" : "Gugus"}: ${esc((u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId]).map(gugusOf).filter(Boolean).map(namaGugus).join("; ") || "belum ditentukan")}</p><p class="redup">ID: ${esc(u.id)}</p>`); };
+  el.innerHTML = `<section class="kartu pfk" id="pf"></section><section class="kartu"><h2 style="margin-bottom:12px">Ganti password</h2><form id="gp"><label class="f"><span>Password lama</span><input type="password" name="lama" required autocomplete="current-password"></label><label class="f"><span>Password baru</span><input type="password" name="baru" required autocomplete="new-password"><small>Minimal 8 karakter.</small></label><label class="f"><span>Ulangi password baru</span><input type="password" name="ulang" required autocomplete="new-password"></label><button class="btn utama">Simpan password</button></form></section><button class="btn" id="psg" ${pasangApp ? "" : "hidden"}>Pasang aplikasi di HP</button>`; g();
+  $("#pf").onclick = e => { if (e.target.closest("[data-gantifoto]")) gantiFoto(); };
   $("#gp").onsubmit = e => { e.preventDefault(); const f = e.target; kerja($("button", f), async () => { const lama = f.lama.value, baru = f.baru.value; periksaSandi(baru); if (baru !== f.ulang.value) throw Error("Ulangan password baru tidak sama."); await db.gantiSandi(u.id, lama, baru); f.reset(); roti("Password diganti."); }); };
   $("#psg").onclick = async () => { if (pasangApp) { await pasangApp.prompt(); pasangApp = null; $("#psg").hidden = true; } };
 };
@@ -1188,7 +1236,7 @@ V.pengguna = el => {
   const g = S.gambar = () => {
     $("#ps").innerHTML = `<option value="">Semua sekolah</option>` + opsiSekolah(S.sekolah, ps); if (!us) return;
     const r = us.filter(u => (!ps || u.sekolahId === ps) && (u.nama + " " + u.id).toLowerCase().includes(cari)); $("#jm2").textContent = `${r.length} pengguna`;
-    $("#hs").innerHTML = r.map(u => `<button class="baris" data-e="${esc(u.id)}"><div class="isiB"><b>${esc(u.nama)}</b><span class="redup kecil">${esc(u.id)}${u.sekolahId ? ", " + esc(namaSekolah(u.sekolahId)) : ""}${u.peran === "pengawas" ? ", binaan: " + esc((u.gugusIds || []).map(gugusOf).filter(Boolean).map(g => g.nama).join(", ") || "belum ditentukan") : ""}</span></div><span class="cip ${u.aktif ? "" : "m"}">${u.aktif ? PERAN[u.peran] : "Nonaktif"}</span></button>`).join("") || `<div class="kosong">Belum ada data</div>`;
+    $("#hs").innerHTML = r.map(u => `<button class="baris" data-e="${esc(u.id)}">${ava(u)}<div class="isiB"><b>${esc(u.nama)}</b><span class="redup kecil">${esc(u.id)}${u.sekolahId ? ", " + esc(namaSekolah(u.sekolahId)) : ""}${u.peran === "pengawas" ? ", binaan: " + esc((u.gugusIds || []).map(gugusOf).filter(Boolean).map(g => g.nama).join(", ") || "belum ditentukan") : ""}</span></div><span class="cip ${u.aktif ? "" : "m"}">${u.aktif ? PERAN[u.peran] : "Nonaktif"}</span></button>`).join("") || `<div class="kosong">Belum ada data</div>`;
     el.querySelectorAll("[data-e]").forEach(b => b.onclick = () => form(us.find(u => u.id === b.dataset.e)));
   };
   const form = u => {
@@ -1201,9 +1249,9 @@ V.pengguna = el => {
       if (b && await db.get("pengguna", id)) throw Error("ID ini sudah dipakai.");
       const gugusIds = peran === "pengawas" ? [...f.querySelectorAll("[name=gb]:checked")].map(c => c.value) : []; if (peran === "pengawas" && !gugusIds.length) throw Error("Pilih minimal satu gugus binaan.");
       const data = { nama, alamat: f.elements.alamat.value.trim(), peran, sekolahId, gugusIds, binaan: binaanDari(gugusIds, S.sekolah), aktif: f.aktif.checked }; if (b) data.dibuat = db.waktu(); else if (sekolahId !== u.sekolahId) data.urutan = null;
-      const ops = [{ k: "pengguna", id, data, gabung: !b }]; if (s) ops.push(await db.opSandi(id, s)); await db.tulis(ops); d.tutup(); roti("Pengguna tersimpan.");
+      const ops = [{ k: "pengguna", id, data, gabung: !b }]; if (s) ops.push(await db.opSandi(id, s)); if (!b && sekolahId !== u.sekolahId && await db.get("foto_profil", id)) ops.push({ k: "foto_profil", id, gabung: true, data: { sekolahId } }); await db.tulis(ops); d.tutup(); roti("Pengguna tersimpan.");
     }); };
-    if (!b) $("#hp", f).onclick = async e => { const t = e.currentTarget; if (await yakin(`Hapus ${u.nama}?`, "Akun dihapus permanen dan namanya hilang dari rekap semua bulan. Untuk guru yang pindah atau pensiun, sebaiknya nonaktifkan saja.", "Hapus permanen")) kerja(t, async () => { await db.tulis([{ k: "pengguna", id: u.id, hapus: true }, { k: "kredensial", id: u.id, hapus: true }]); d.tutup(); }); };
+    if (!b) $("#hp", f).onclick = async e => { const t = e.currentTarget; if (await yakin(`Hapus ${u.nama}?`, "Akun dihapus permanen dan namanya hilang dari rekap semua bulan. Untuk guru yang pindah atau pensiun, sebaiknya nonaktifkan saja.", "Hapus permanen")) kerja(t, async () => { await db.tulis([{ k: "pengguna", id: u.id, hapus: true }, { k: "kredensial", id: u.id, hapus: true }, { k: "foto_profil", id: u.id, hapus: true }]); d.tutup(); }); };
   };
   const impor = () => {
     const d = dialog("Tambah banyak pengguna", `<p class="kecil" style="margin-bottom:12px">Salin baris dari Excel lalu tempel di sini. Urutan kolom: <b>ID, Nama, Peran, Nama sekolah, Password</b>. Peran diisi guru, staf, kepsek, atau pengawas. Untuk pengawas, isi kolom nama sekolah dengan nama gugus binaannya, dipisah koma jika lebih dari satu.</p><label class="f"><span>Data pengguna</span><textarea id="tx" style="min-height:180px" spellcheck="false"></textarea><small>Kolom dipisah tab atau titik koma. Password minimal 8 karakter.</small></label><div id="gi"></div><button class="btn utama penuh" id="ok">Simpan semua</button>`, true);
@@ -1222,7 +1270,7 @@ V.pengguna = el => {
       try { await db.tulis(ops); } finally { t.textContent = "Simpan semua"; } d.tutup(); roti(`${siap.length} pengguna tersimpan.`);
     }); };
   };
-  $("#tb").onclick = () => form(); $("#im").onclick = impor; $("#cr").oninput = e => { cari = e.target.value.toLowerCase(); g(); }; $("#ps").onchange = e => { ps = e.target.value; g(); };
+  $("#tb").onclick = () => form(); $("#im").onclick = impor; $("#cr").oninput = e => { cari = e.target.value.toLowerCase(); g(); }; $("#ps").onchange = e => { ps = e.target.value; g(); muatFoto(ps); };
   g(); sub("pengguna", {}, r => { us = r.sort(urutNama); g(); });
 };
 
@@ -1242,9 +1290,10 @@ V.jadwal = el => {
 };
 V.setelan = el => {
   const lalu = (() => { const d = wita(kini()); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
-  el.innerHTML = `<section class="kartu"><h2 style="margin-bottom:12px">Identitas aplikasi</h2><form id="fi"><label class="f"><span>Judul</span><input name="namaGugus" required value="${esc(S.setelan.namaGugus)}"><small>Tampil di dasbor admin dan judul rekap. Nama tiap gugus diatur di menu Sekolah.</small></label><label class="f"><span>Kabupaten</span><input name="kabupaten" required value="${esc(S.setelan.kabupaten)}"></label><button class="btn utama">Simpan</button></form></section>
+  el.innerHTML = `<section class="kartu pfk" id="pf"></section><section class="kartu"><h2 style="margin-bottom:12px">Identitas aplikasi</h2><form id="fi"><label class="f"><span>Judul</span><input name="namaGugus" required value="${esc(S.setelan.namaGugus)}"><small>Tampil di dasbor admin dan judul rekap. Nama tiap gugus diatur di menu Sekolah.</small></label><label class="f"><span>Kabupaten</span><input name="kabupaten" required value="${esc(S.setelan.kabupaten)}"></label><button class="btn utama">Simpan</button></form></section>
     <section class="kartu"><h2>Hapus foto lama</h2><p class="redup" style="margin:6px 0 12px">Mengosongkan ruang penyimpanan. Jam hadir, jam pulang, tanda tangan, dan rekap tetap tersimpan.</p><form id="fh" class="aksi"><input type="month" name="b" required aria-label="Bulan foto" value="${lalu}" max="${lalu}"><button class="btn bahaya">Hapus foto</button></form></section>
     <section class="kartu"><h2>Akun admin</h2><p class="redup" style="margin:6px 0 12px">${esc(S.user.email)}</p><button class="btn" id="rs">Kirim tautan ganti password ke email</button></section>`;
+  const gp = S.gambar = () => { $("#pf").innerHTML = blokProfil(S.user, `<p class="redup">${esc(S.user.email)}</p>`); }; gp(); $("#pf").onclick = e => { if (e.target.closest("[data-gantifoto]")) gantiFoto(); };
   $("#fi").onsubmit = e => { e.preventDefault(); const f = e.target; kerja($("button", f), async () => { await simpanSetelan(dataForm(f)); roti("Pengaturan tersimpan."); }); };
   $("#fh").onsubmit = async e => { e.preventDefault(); const f = e.target, b = f.b.value, t = $("button", f); if (!/^\d{4}-\d\d$/.test(b) || b > lalu) return roti("Pilih bulan yang sudah lewat.", true); if (await yakin(`Hapus semua foto ${namaBulan(b)}?`, "Foto tidak bisa dikembalikan. Data jam tetap ada.", "Hapus foto")) kerja(t, async () => { const a = await db.list("absensi", { bulan: b }), ops = []; a.forEach(x => ["hadir", "pulang"].forEach(j => { if (x[j]) ops.push({ k: "foto_absensi", id: `${x.id}_${j}`, hapus: true }); })); if (!ops.length) return roti("Tidak ada foto pada bulan itu."); await db.tulis(ops); roti(`${ops.length} foto dihapus.`); }); };
   $("#rs").onclick = e => kerja(e.currentTarget, async () => { await db.resetAdmin(); roti("Tautan dikirim. Periksa email Anda."); });
