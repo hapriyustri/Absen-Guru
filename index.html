@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Absensi Guru Gugus - Kab. Majene</title>
-<meta name="theme-color" content="#0b4a5c">
-<link rel="manifest" id="ag-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Absensi%20Guru%20Gugus%22%2C%22short_name%22%3A%22Absensi%20Guru%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%230b4a5c%22%7D">
+<meta name="theme-color" content="#255267">
+<link rel="manifest" id="ag-manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Absensi%20Guru%20Gugus%22%2C%22short_name%22%3A%22Absensi%20Guru%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23255267%22%7D">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
 <style>
-#ag{--laut:#0b4a5c;--laut2:#0f6b80;--tinta:#12262d;--redup:#566a72;--garis:#dfe8eb;--dasar:#f5f9fa;--hijau:#13734a;--hijau-l:#e2f4ea;--kuning:#8a5300;--kuning-l:#fdf0d5;--merah:#b3261e;--merah-l:#fce8e6;--biru:#1f56a8;--biru-l:#e5eefb;
-position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:var(--tinta);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;overflow:hidden;-webkit-font-smoothing:antialiased}
+#ag{--laut:#255267;--laut2:#3a6b82;--batang:#557989;--latar:#cce3eb;--tinta:#1c3440;--redup:#465c68;--garis:#d3e2e9;--dasar:#eff6fa;--mint:#f1f8f5;--mint-g:#b5d6ca;--mint-i:#c4f0e1;--persik:#fcf6f3;--persik-g:#e6bfae;--persik-i:#fbd5c5;--langit-i:#cfe5f1;--hijau:#12694a;--hijau-l:#daf3e9;--kuning:#874406;--kuning-l:#fde8dc;--merah:#b3261e;--merah-l:#fce4e1;--biru:#23577f;--biru-l:#dcecf6;
+position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:var(--tinta);font:400 15px/1.5 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;overflow:hidden;-webkit-font-smoothing:antialiased}
 #ag *,#ag *::before,#ag *::after{box-sizing:border-box}
 #ag h1,#ag h2,#ag h3,#ag p{margin:0;padding:0;font-family:inherit;color:inherit;border:0}
 #ag button{margin:0;text-transform:none;letter-spacing:normal;box-shadow:none;float:none} #ag label,#ag form,#ag img{margin:0;padding:0;border:0;max-width:none}
-#ag h1{font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
-#ag h2{font-size:17px;font-weight:700;line-height:1.35}
+#ag h1{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+#ag h2{font-size:18px;font-weight:700;line-height:1.35}
 #ag h3{font-size:15px;font-weight:700}
 #ag svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 #ag [hidden]{display:none!important}
@@ -40,41 +40,49 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .dua>*{min-width:0}
 /* kerangka */
 #ag .kulit{height:100%;display:flex}
-#ag .samping{width:248px;flex:none;background:var(--laut);color:#fff;display:flex;flex-direction:column;padding:22px 14px}
-#ag .merek{padding:0 10px 20px;font-weight:800;font-size:17px;line-height:1.3} #ag .merek small{display:block;font-weight:500;font-size:12.5px;color:#bfdce4;margin-top:3px}
-#ag .samping nav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto}
-#ag .nav{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#d6e8ed;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;padding:12px;border-radius:12px;cursor:pointer;text-align:left;min-height:44px}
-#ag .samping .nav:hover{background:rgba(255,255,255,.09)}
-#ag .samping .nav.on{background:#fff;color:var(--laut)}
+#ag .samping{width:236px;flex:none;background:var(--laut);color:#fff;display:flex;flex-direction:column;padding:0 0 16px}
+#ag .profils{display:flex;flex-direction:column;align-items:center;gap:2px;padding:22px 16px 16px;border:0;background:#1f485b;color:#fff;font-family:inherit;cursor:pointer;text-align:center;border-radius:0 0 18px 0} #ag .profils .ava{width:72px;height:72px;font-size:24px;box-shadow:0 0 0 4px #1f485b,0 0 0 6px #a9cddb;margin:6px 0 12px} #ag .profils b{font-size:15px;font-weight:700;line-height:1.3;max-width:100%;overflow-wrap:anywhere} #ag .profils small{font-size:12.5px;color:#c3dde7;line-height:1.35}
+#ag .samping nav{display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto;padding:20px 0 20px 18px}
+#ag .nav{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#e3f0f5;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left;min-height:44px}
+#ag .samping .nav{position:relative;border-radius:99px 0 0 99px;flex:none} #ag .samping .nav:hover{background:rgba(255,255,255,.1)}
+#ag .samping .nav.on{background:var(--latar);color:var(--laut);font-weight:700}
+#ag .samping .nav.on::before,#ag .samping .nav.on::after{content:"";position:absolute;right:0;width:16px;height:16px;pointer-events:none} #ag .samping .nav.on::before{top:-15.5px;border-bottom-right-radius:16px;box-shadow:5px 5px 0 5px var(--latar);clip-path:inset(0)} #ag .samping .nav.on::after{bottom:-15px;border-top-right-radius:16px;box-shadow:5px -5px 0 5px var(--latar);clip-path:inset(0)}
+#ag .keluars{margin:0 18px} #ag .keluars .nav{width:100%} #ag .keluars .nav:hover{background:rgba(255,255,255,.1)}
 #ag .kanan{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
-#ag .atas{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 28px;min-height:64px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--garis)}
+#ag .atas{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 28px;min-height:64px;background:rgba(250,252,254,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#ag .atas h2{font-size:21px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ag .atas .t{flex:1;min-width:0} #ag .atas .t p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ag .gulir{flex:1;overflow:auto;padding:88px 28px 40px;-webkit-overflow-scrolling:touch}
-#ag .isi{max-width:1080px;margin:0 auto}
+#ag .gulir{flex:1;overflow:auto;background:var(--latar);padding:92px 24px 40px;-webkit-overflow-scrolling:touch}
+#ag .isi{max-width:1240px;margin:0 auto}
 #ag .bawah{display:none}
-#ag .pita{background:#fff4d6;color:#6b4300;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:16px}
+#ag .pita{background:var(--persik);color:#7a3a16;border:1px solid var(--persik-g);font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;margin-bottom:16px}
 /* masuk */
-#ag .login{height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px 16px;background-color:#eef6f8;background-image:repeating-linear-gradient(0deg,rgba(11,74,92,.10) 0 2px,transparent 2px 10px,rgba(11,74,92,.05) 10px 22px,transparent 22px 64px),repeating-linear-gradient(90deg,rgba(11,74,92,.10) 0 2px,transparent 2px 10px,rgba(11,74,92,.05) 10px 22px,transparent 22px 64px)}
-#ag .kotak{width:100%;max-width:410px;margin:auto;padding:28px 24px;border-radius:22px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #fff;box-shadow:0 18px 50px rgba(11,74,92,.16)}
+#ag .login{height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(180deg,#c9e1eb 0%,#c9e1eb 38%,#7fa9bd 72%,#3a6b82 100%)}
+#ag .kotak{width:100%;max-width:410px;margin:auto;padding:28px 24px;border-radius:14px;background:rgba(250,252,254,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #fff;box-shadow:0 18px 50px rgba(37,82,103,.16)}
 #ag .galat{background:var(--merah-l);color:var(--merah);padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:500;margin-bottom:14px}
 #ag .demo{margin-top:18px;border-top:1px solid var(--garis);padding-top:14px;font-size:13px}
 #ag .demo .btn{margin:8px 6px 0 0}
 /* kartu */
-#ag .kartu{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:18px;margin-bottom:16px}
+#ag .kartu{background:#fafcfe;border:0;border-radius:8px;padding:18px;margin-bottom:16px}
 #ag .kepala{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;margin-bottom:14px}
 #ag .aksi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #ag .kepala>*{min-width:0;max-width:100%} #ag .aksi input,#ag .aksi select{width:auto;max-width:100%}
-#ag .jamkartu{background:var(--laut);color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}
+#ag .jamkartu{background:var(--laut);color:#fff;border-radius:10px;padding:22px;margin-bottom:16px}
 #ag .jamkartu .besar{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
 #ag .jamkartu .besar small{font-size:17px;letter-spacing:0;font-weight:600;color:#bfdce4;margin-left:8px}
 #ag .jamkartu p{color:#d6e8ed}
 #ag .duaabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-#ag .kotakabs{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px}
+#ag .kotakabs{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:14px}
 #ag .kotakabs b{display:block;font-size:24px;line-height:1.3}
 #ag .kotakabs .btn{margin-top:10px;width:100%;border-color:#fff;color:var(--laut)}
-#ag .stat{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--garis);border-radius:18px;margin-bottom:16px;overflow:hidden}
-#ag .stat>div{padding:14px 16px;border-right:1px solid var(--garis)} #ag .stat>div:last-child{border:0}
-#ag .stat b{display:block;font-size:26px;font-weight:800;line-height:1.2} #ag .stat span{font-size:13px;color:var(--redup)}
+#ag .stat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;background:#fafcfe;border-radius:8px;padding:16px;margin-bottom:16px}
+#ag .stat>div{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;align-items:center;padding:12px;border:1.5px solid var(--mint-g);border-radius:12px;background:var(--mint)}
+#ag .stat i{grid-row:1/3;width:46px;height:46px;border-radius:10px;background:var(--mint-i);border:1px solid var(--mint-g);display:grid;place-items:center;color:var(--tinta)} #ag .stat b{align-self:end;font-size:23px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums} #ag .stat span{align-self:start;font-size:13px;font-weight:600;color:var(--redup);line-height:1.25}
+#ag .stat>.o{background:var(--persik);border-color:var(--persik-g)} #ag .stat>.o i{background:var(--persik-i);border-color:var(--persik-g)} #ag .stat>.l{background:#f2f8fb;border-color:#b5d2e0} #ag .stat>.l i{background:var(--langit-i);border-color:#b5d2e0}
+#ag .grafik{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-bottom:16px} #ag .grafik>.kartu{margin:0;display:flex;flex-direction:column} #ag .grafik .donat{flex:1} #ag .grafik.satu{grid-template-columns:minmax(0,1fr)}
+#ag .donat{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:12px} #ag .donat svg{width:156px;height:156px;stroke-linecap:butt;fill:none} #ag .donat svg text{fill:var(--tinta);stroke:none;font-family:inherit;text-anchor:middle} #ag .donat circle{cursor:default}
+#ag .leg{list-style:none;margin:0;padding:0;flex:1;min-width:170px;max-width:340px} #ag .leg li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px;font-weight:600;margin:0} #ag .leg li::before{display:none} #ag .leg i{width:16px;height:16px;border-radius:4px;flex:none} #ag .leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+#ag .btg{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:12px} #ag .btg>button{border:0;background:none;padding:4px 0;font-family:inherit;font-size:13px;font-weight:600;color:var(--tinta);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-height:28px} #ag .btg>button:hover{text-decoration:underline} #ag .btg>div{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--redup);font-variant-numeric:tabular-nums} #ag .btg i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--batang)} #ag .btg>div:hover i{background:var(--laut)}
 #ag .baris{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;border-top:1px solid var(--garis);background:transparent;text-align:left;font:inherit;color:inherit}
 #ag .baris:first-child{border-top:0} #ag .kartu>h2+.baris{margin-top:8px}
 #ag button.baris{cursor:pointer} #ag button.baris:hover{background:var(--dasar)}
@@ -82,12 +90,12 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .cip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.4;background:#edf2f4;color:#43565e;white-space:nowrap}
 #ag .cip.h{background:var(--hijau-l);color:var(--hijau)} #ag .cip.k{background:var(--kuning-l);color:var(--kuning)} #ag .cip.m{background:var(--merah-l);color:var(--merah)} #ag .cip.b{background:var(--biru-l);color:var(--biru)}
 #ag .cips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-#ag .rel{height:7px;border-radius:9px;background:#e6eff2;overflow:hidden;margin-top:8px} #ag .rel i{display:block;height:100%;background:var(--laut2)}
+#ag .rel{height:8px;border-radius:9px;background:#dfebf1;overflow:hidden;margin-top:8px} #ag .rel i{display:block;height:100%;border-radius:9px;background:var(--batang)}
 #ag .kosong{padding:26px 12px;text-align:center;color:var(--redup)}
-#ag .tbl{overflow:auto;border:1px solid var(--garis);border-radius:14px}
+#ag .tbl{overflow:auto;border:1px solid var(--garis);border-radius:8px;background:#fafcfe}
 #ag table{border-collapse:collapse;width:100%;font-size:13.5px;margin:0}
 #ag th,#ag td{padding:10px 12px;text-align:left;border:0;border-bottom:1px solid var(--garis);white-space:nowrap;vertical-align:middle}
-#ag th{background:var(--dasar);font-weight:700;font-size:12.5px} #ag tr:last-child td{border-bottom:0}
+#ag th{background:#e3eff5;font-weight:700;font-size:12.5px} #ag tr:last-child td{border-bottom:0}
 #ag .n{text-align:right}
 #ag .tautan{border:0;background:none;padding:6px 0;color:var(--laut2);font-family:inherit;font-weight:600;font-size:13.5px;line-height:1.3;cursor:pointer;text-decoration:underline;text-align:left}
 /* kalender */
@@ -104,11 +112,13 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .sw{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px;gap:8px;align-items:center;padding:4px 0;font-size:14px} #ag .sw input{text-align:center;padding:8px 4px} #ag .sw b{text-align:center;font-size:16px} #ag .sw.oto{background:var(--dasar);border-radius:10px;min-height:44px;padding-left:10px} #ag .sw.satu{grid-template-columns:minmax(0,1fr) 152px} #ag .sw.kp{margin-top:14px;padding-top:12px;border-top:1px solid var(--garis);color:var(--redup);font-weight:700;text-align:center} #ag .sw.kp h3{text-align:left;color:var(--tinta)}
 #ag .itm{border:1px solid var(--garis);border-radius:14px;padding:14px;margin-bottom:10px} #ag .kds{display:grid;grid-template-columns:1fr 1fr;gap:6px} #ag .kds label{display:flex;gap:8px;align-items:center;min-height:40px;padding:4px 10px;border:1px solid var(--garis);border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer}
 #ag .kts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} #ag .ktk span{display:block;font-size:12px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #ag .ktk input{text-align:center;padding:8px 4px} #ag .brg{padding-bottom:4px} #ag .brg[open]{padding-bottom:16px} #ag .brg summary b{font-weight:600}
+#ag .langkah{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;background:var(--dasar);border-radius:14px;padding:14px;margin-bottom:16px;font-size:14px} #ag .langkah p:last-child{grid-column:1/-1}
 /* foto profil */
+#ag input[type=search]{border-radius:99px;padding-left:18px}
 #ag .ava{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;font-weight:700;font-size:14px;line-height:1;color:#fff;letter-spacing:.02em} #ag .ava img{width:100%;height:100%;object-fit:cover;display:block}
 #ag .avabtn{border:0;padding:0;background:none;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;flex:none}
-#ag .pfk{padding:0;overflow:hidden} #ag .pfk .sampul{height:104px;background-color:var(--laut);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 2px,transparent 2px 9px,rgba(255,255,255,.06) 9px 18px,transparent 18px 46px),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px 9px,rgba(255,255,255,.06) 9px 18px,transparent 18px 46px)}
-#ag .pfk .isiP{padding:0 20px 20px;margin-top:-58px;text-align:center} #ag .pfk .foto{position:relative;display:inline-block} #ag .pfk .ava{width:116px;height:116px;font-size:38px;border:4px solid #fff;box-shadow:0 8px 24px rgba(11,74,92,.22)}
+#ag .pfk{padding:0;overflow:hidden} #ag .pfk .sampul{height:104px;background:linear-gradient(120deg,#255267,#557989)}
+#ag .pfk .isiP{padding:0 20px 20px;margin-top:-58px;text-align:center} #ag .pfk .foto{position:relative;display:inline-block} #ag .pfk .ava{width:116px;height:116px;font-size:38px;border:4px solid #fff;box-shadow:0 8px 24px rgba(37,82,103,.22)}
 #ag .pfk .gantif{position:absolute;right:-2px;bottom:2px;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--laut);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0} #ag .pfk .gantif:hover{background:var(--laut2)}
 #ag .pfk h2{font-size:20px;font-weight:800;margin-top:10px;overflow-wrap:anywhere} #ag .pfk .cip{margin:6px 0 10px;background:#e2f0f3;color:var(--laut)}
 #ag .potong{display:block;width:260px;height:260px;margin:0 auto 12px;border-radius:50%;background:var(--dasar);touch-action:none;cursor:grab;max-width:100%}
@@ -125,14 +135,17 @@ position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#fff;color
 #ag .fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px} #ag .fotos img{width:100%;border-radius:14px;display:block}
 #ag .fotos .takada{aspect-ratio:3/4;border-radius:14px;background:var(--dasar);display:grid;place-items:center;text-align:center;color:var(--redup);padding:12px;font-size:13px}
 #ag .roti{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;background:var(--tinta);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;font-size:14px;max-width:calc(100% - 32px);width:max-content} #ag .roti.g{background:var(--merah)}
+@media (min-width:1181px){#ag .grafik:not(.satu) .donat svg{width:184px;height:184px} #ag .grafik:not(.satu) .donat{gap:18px 22px}}
+@media (min-width:861px){#ag .atas .avabtn,#ag .atas [data-keluar]{display:none}}
+@media (min-width:861px) and (max-width:1180px){#ag .stat{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){
 #ag .samping{display:none}
-#ag .atas{padding:10px 16px;min-height:60px} #ag .gulir{padding:76px 16px 124px}
-#ag .bawah{display:flex;position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--garis);border-radius:20px;box-shadow:0 10px 30px rgba(11,74,92,.2);padding:6px}
+#ag .atas{padding:10px 16px;min-height:60px} #ag .gulir{padding:76px 14px 124px}
+#ag .bawah{display:flex;position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--garis);border-radius:20px;box-shadow:0 10px 30px rgba(37,82,103,.2);padding:6px}
 #ag .bawah .nav{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:7px 1px;font-size:11px;color:var(--redup);text-align:center;min-height:52px;justify-content:center}
 #ag .bawah .nav.on{background:var(--laut);color:#fff}
 #ag .kb{gap:3px} #ag .kb>div{min-height:46px;padding:3px 3px;border-radius:8px} #ag .kb small{font-size:9.5px}
-#ag .stat{grid-template-columns:repeat(3,1fr)} #ag .stat>div{border-bottom:1px solid var(--garis);padding:12px}
+#ag .stat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px} #ag .stat>div{padding:10px;grid-template-columns:40px minmax(0,1fr);column-gap:10px} #ag .stat i{width:40px;height:40px} #ag .stat>div:last-child:nth-child(odd){grid-column:1/-1} #ag .grafik{grid-template-columns:minmax(0,1fr)} #ag .btg{grid-template-columns:minmax(0,118px) minmax(0,1fr)} #ag .donat{justify-content:center} #ag .atas h2{font-size:18px}
 #ag .roti{bottom:104px}
 #ag .tirai{align-items:flex-end;padding:0} #ag .dialog{border-radius:22px 22px 0 0;max-height:94%;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 #ag .jamkartu .besar{font-size:40px}
@@ -366,6 +379,7 @@ const DATA_SD = [
 const setelanBawaan = () => ({ namaGugus: "Gugus SD", kabupaten: "Kabupaten Majene", toleransi: 10, jadwal: jadwalBawaan(), libur: [], kalender: [], hapusRekap: {} });
 
 const IK = {
+  lambat: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2.500M9 2h6M12 2v3"/>', tanda: '<circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500v.1"/>', tas: '<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',
   kartu: '<path d="M3 5h18v14H3z"/><circle cx="8.500" cy="11" r="2.200"/><path d="M5.500 16c.5-1.500 1.600-2 3-2s2.500.5 3 2M14 10h4M14 14h4"/>',
   rumah: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', riwayat: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', surat: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>', orang: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', pantau: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', kamera: '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>', tabel: '<path d="M3 4h18v16H3zM3 10h18M9 4v16"/>', sekolah: '<path d="M3 21V10l9-6 9 6v11M9 21v-6h6v6M2 21h20"/>', kalender: '<path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/>', atur: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', keluar: '<path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/>', silang: '<path d="M6 6l12 12M18 6L6 18"/>', cek: '<path d="M5 12l5 5 9-10"/>', panah: '<path d="M9 6l6 6-6 6"/>', orangs: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.7-3.600 3-5 7-5s6.300 1.400 7 5M16 5a3.500 3.500 0 0 1 0 6.500M18 15.500c2.200.5 3.500 2 4 4.500"/>'
 };
@@ -612,12 +626,12 @@ function mulaiSesi(u) {
   S.user = u; sudahGalat = false;
   if (!S.setelan) S.setelan = setelanBawaan();
   const m = MENU[u.peran], navigasi = d => d.map(([k, t, i]) => `<button class="nav" data-go="${k}">${ik(i)}<span>${t}</span></button>`).join("");
-  AKAR.innerHTML = `<div class="kulit"><aside class="samping"><div class="merek">Absensi Guru<small data-gugus></small></div><nav aria-label="Menu utama">${navigasi(m)}</nav></aside>
-    <div class="kanan"><header class="atas"><button type="button" class="avabtn" id="avs" aria-label="Buka profil"></button><div class="t"><h2 id="jd"></h2><p class="kecil redup">${esc(u.nama)}, ${PERAN[u.peran]}</p></div><button class="btn mini" data-keluar aria-label="Keluar">${ik("keluar")}<span>Keluar</span></button></header>
+  AKAR.innerHTML = `<div class="kulit"><aside class="samping"><button type="button" class="profils" data-profil aria-label="Buka profil"><span data-ava></span><b>${esc(u.nama)}</b><small>${u.nama === PERAN[u.peran] ? "" : PERAN[u.peran]}</small><small data-gugus></small></button><nav aria-label="Menu utama">${navigasi(m)}</nav><div class="keluars"><button type="button" class="nav" data-keluar>${ik("keluar")}<span>Keluar</span></button></div></aside>
+    <div class="kanan"><header class="atas"><button type="button" class="avabtn" id="avs" aria-label="Buka profil"></button><div class="t"><h2 id="jd"></h2><p class="kecil redup" id="jd2"></p></div><button class="btn mini" data-keluar aria-label="Keluar">${ik("keluar")}<span>Keluar</span></button></header>
     <main class="gulir"><div class="isi">${IS_PREVIEW ? `<div class="pita">Mode Preview: data contoh di memori, belum terhubung ke Firebase.</div>` : ""}<div id="v"></div></div></main>
     <nav class="bawah" aria-label="Menu bawah">${navigasi(m.filter(x => !x[3]))}</nav></div></div>`;
   AKAR.querySelectorAll("[data-go]").forEach(b => b.onclick = () => buka(b.dataset.go));
-  $("[data-keluar]").onclick = async () => { if (await yakin("Keluar dari aplikasi?", "Anda perlu memasukkan ID dan password lagi untuk absen berikutnya.", "Keluar")) keluar(); };
+  AKAR.querySelectorAll("[data-keluar]").forEach(b => b.onclick = async () => { if (await yakin("Keluar dari aplikasi?", "Anda perlu memasukkan ID dan password lagi untuk absen berikutnya.", "Keluar")) keluar(); });
   const segar = () => { const g = $("[data-gugus]"); if (g) g.textContent = `${labelGugus()}, ${S.setelan.kabupaten}`; if (S.gambar) S.gambar(); };
   subsTetap = [
     db.dengarDok("pengaturan", "umum", d => { S.adaSetelan = !!d; S.setelan = { ...setelanBawaan(), ...(d || {}) }; segar(); })
@@ -641,7 +655,7 @@ function mulaiSesi(u) {
   if (u.peran !== "admin") subsTetap.push(db.dengarDok("pengguna", u.id, d => { // gugus binaan yang diubah admin langsung berlaku
     if (!d || !S.user) return; const lama = JSON.stringify(S.user.binaan || []); S.user = d; ikuti(d); if (JSON.stringify(d.binaan || []) !== lama) buka(S.view); segar();
   }));
-  $("#avs").innerHTML = ava(u); $("#avs").onclick = () => buka(u.peran === "admin" ? "setelan" : "profil");
+  $("#avs").innerHTML = $("[data-ava]").innerHTML = ava(u); $("#avs").onclick = $("[data-profil]").onclick = () => buka(u.peran === "admin" ? "setelan" : "profil");
   db.get("foto_profil", u.id).then(f => { if (f && S.user && S.user.id === u.id) { S.foto[u.id] = f.foto; segarkanAva(); } }).catch(e => console.warn("Foto profil:", e.code || e));
   buka(m[0][0]);
 }
@@ -655,17 +669,18 @@ function bersihkan() { subsView.forEach(f => f()); subsView = []; clearInterval(
 function buka(v, arg = null) {
   bersihkan(); S.view = v; S.arg = arg;
   AKAR.querySelectorAll("[data-go]").forEach(b => { const on = b.dataset.go === v; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-  $("#jd").textContent = JUDUL[v]; $(".gulir").scrollTop = 0; $("#v").innerHTML = `<div class="kosong">Memuat data...</div>`;
+  const awal = v === MENU[S.user.peran][0][0]; // halaman pertama menyapa pengguna
+  $("#jd").textContent = awal ? `Halo, ${String(S.user.nama).split(",")[0]}!` : JUDUL[v]; $("#jd2").textContent = awal ? JUDUL[v] : S.user.nama === PERAN[S.user.peran] ? S.user.nama : `${S.user.nama}, ${PERAN[S.user.peran]}`; $(".gulir").scrollTop = 0; $("#v").innerHTML = `<div class="kosong">Memuat data...</div>`;
   V[v]($("#v"));
 }
 
 /* ============ FOTO PROFIL ============ */
 // Disimpan terpisah dari data pengguna supaya daftar dan rekap tetap ringan. Dimuat sekali per sekolah.
 const fotoSah = f => typeof f === "string" && f.length < 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f);
-const WARNA_AVA = ["#0b4a5c", "#7a3b69", "#1f56a8", "#13734a", "#8a4b08", "#a1343c", "#4b4a9c"];
+const WARNA_AVA = ["#255267", "#7a3b69", "#1f56a8", "#13734a", "#8a4b08", "#a1343c", "#4b4a9c"];
 const inisial = n => { const k = String(n).split(",")[0].replace(/\b(Drs?|Dra|Hj?|Ir|Prof|Ust)\.\s*/gi, "").trim().split(/\s+/).filter(x => /[a-z0-9]/i.test(x)); return ((k[0] || "?")[0] + (k.length > 1 ? k[k.length - 1][0] : "")).toUpperCase(); };
 const ava = u => { const f = S.foto[u.id]; return `<span class="ava" aria-hidden="true" style="background:${WARNA_AVA[[...String(u.id)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % WARNA_AVA.length]}">${fotoSah(f) ? `<img src="${f}" alt="">` : esc(inisial(u.nama))}</span>`; };
-const segarkanAva = () => { const a = $("#avs"); if (a && S.user) a.innerHTML = ava(S.user); if (S.gambar) S.gambar(); };
+const segarkanAva = () => { const a = $("#avs"); if (a && S.user) a.innerHTML = $("[data-ava]").innerHTML = ava(S.user); if (S.gambar) S.gambar(); };
 async function muatFoto(sid) { // foto profil satu sekolah
   if (!sid || S.fotoSek.has(sid)) return; S.fotoSek.add(sid); const u = S.user;
   try { const r = await db.list("foto_profil", { sekolahId: sid }); if (S.user !== u && (!S.user || S.user.id !== u.id)) return; r.forEach(x => { S.foto[x.id] = x.foto; }); if (r.length) segarkanAva(); } catch (e) { S.fotoSek.delete(sid); console.warn("Foto profil:", e.code || e); }
@@ -770,7 +785,7 @@ function capFoto(sumber, sw, sh, jenis, lok) {
   const W = 480, H = 640, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   if (sumber) { const k = Math.max(W / sw, H / sh); x.drawImage(sumber, (W - sw * k) / 2, (H - sh * k) / 2, sw * k, sh * k); }
   else { x.fillStyle = "#8fb8c4"; x.fillRect(0, 0, W, H); x.fillStyle = "#d9e8ec"; x.beginPath(); x.arc(240, 220, 85, 0, 7); x.fill(); x.beginPath(); x.ellipse(240, 480, 165, 150, 0, 0, 7); x.fill(); }
-  const t = kini(), u = S.user, s = sekolahOf(u.sekolahId), f = '"Plus Jakarta Sans",system-ui,sans-serif';
+  const t = kini(), u = S.user, s = sekolahOf(u.sekolahId), f = '"Nunito",system-ui,sans-serif';
   x.fillStyle = "rgba(7,34,43,.78)"; x.fillRect(0, H - 152, W, 152); x.fillStyle = jenis === "hadir" ? "#5fd39a" : "#f2b84b"; x.fillRect(0, H - 152, 6, 152);
   x.fillStyle = "#fff"; x.font = `800 38px ${f}`; x.fillText(jamDetik(t), 22, H - 106); const lb = x.measureText(jamDetik(t)).width;
   x.font = `700 17px ${f}`; x.fillText("WITA", 30 + lb, H - 106); x.textAlign = "right"; x.fillText(jenis.toUpperCase(), W - 18, H - 106); x.textAlign = "left";
@@ -887,7 +902,7 @@ V.riwayat = el => {
     subsView.forEach(f => f()); subsView = []; const b = $("#bl").value; if (!/^\d{4}-\d\d$/.test(b)) return; let ab, iz; $("#hs").innerHTML = `<div class="kosong">Memuat data...</div>`;
     const g = S.gambar = () => {
       if (!ab || !iz) return; const r = rekapSatu(S.user, b, ab, iz), hr = r.rinci.filter(x => !["", "libur"].includes(x.kode)).reverse();
-      $("#hs").innerHTML = `<div class="stat"><div><b>${r.hadir}</b><span>Hadir</span></div><div><b>${r.telat}</b><span>Terlambat</span></div><div><b>${r.izin + r.sakit}</b><span>Izin/sakit</span></div><div><b>${r.dinas}</b><span>Dinas</span></div><div><b>${r.alpa}</b><span>Alpa</span></div></div><section class="kartu">${hr.map(x => barisHari(x, true)).join("") || `<div class="kosong">Belum ada data</div>`}</section>`;
+      $("#hs").innerHTML = `${kartuAngka([[r.hadir, "Hadir", "cek"], [r.telat, "Terlambat", "lambat", "o"], [r.izin + r.sakit, "Izin/sakit", "surat", "l"], [r.dinas, "Dinas", "tas", "l"], [r.alpa, "Alpa", "tanda", "o"]])}<section class="kartu">${hr.map(x => barisHari(x, true)).join("") || `<div class="kosong">Belum ada data</div>`}</section>`;
       pasangFoto(el, ab);
     };
     sub("absensi", { penggunaId: S.user.id, bulan: b }, r => { ab = r; g(); }); sub("izin", { penggunaId: S.user.id, tahun: b.slice(0, 4) }, r => { iz = r; g(); });
@@ -945,7 +960,20 @@ function hitung(users, tgl, ab, iz) {
   users.forEach(u => { const s = statusHari(u, tgl, ab, iz); if (s.a) { h.hadir++; if (nilai(s.a).telat) h.telat++; } else if (s.z) h.izin++; else if (["belum", "alpa"].includes(s.kode)) h.belum++; });
   return h;
 }
-const kotakStat = (h, tgl) => `<div class="stat"><div><b>${h.hadir}</b><span>Hadir</span></div><div><b>${h.telat}</b><span>Terlambat</span></div><div><b>${h.izin}</b><span>Izin/sakit/dinas</span></div><div><b>${h.belum}</b><span>${tgl < hariIni() ? "Alpa" : "Belum absen"}</span></div><div><b>${h.total}</b><span>Total pegawai</span></div></div>`;
+const kartuAngka = l => `<div class="stat">${l.map(([n, t, i, w = ""]) => `<div class="${w}"><i>${ik(i)}</i><b>${n}</b><span>${t}</span></div>`).join("")}</div>`;
+const kotakStat = (h, tgl) => kartuAngka([[h.hadir, "Hadir", "cek"], [h.telat, "Terlambat", "lambat", "o"], [h.izin, "Izin/sakit/dinas", "surat", "l"], [h.belum, tgl < hariIni() ? "Alpa" : "Belum absen", "tanda", "o"], [h.total, "Total pegawai", "orangs", "l"]]);
+const persen = (a, b) => b ? Math.round(a / b * 100) : 0;
+function donatHadir(h, tgl) { // komposisi kehadiran satu hari
+  const l = [["Tepat waktu", h.hadir - h.telat, "#1584ad"], ["Terlambat", h.telat, "#d9732e"], ["Izin/sakit/dinas", h.izin, "#5b3a96"], [tgl < hariIni() ? "Alpa" : "Belum absen", h.belum, "#b9cbd5"]], n = l.reduce((a, x) => a + x[1], 0), K = 2 * Math.PI * 58; let mulai = 0;
+  if (!n) return `<section class="kartu"><h2>Komposisi kehadiran</h2><div class="kosong">Tidak ada data kehadiran pada tanggal ini</div></section>`;
+  const celah = l.filter(x => x[1]).length > 1 ? 2 : 0, busur = l.map(([t, v, w]) => { if (!v) return ""; const p = v / n * K, o = `<circle cx="80" cy="80" r="58" stroke="${w}" stroke-width="30" stroke-dasharray="${Math.max(p - celah, .5).toFixed(2)} ${K.toFixed(2)}" stroke-dashoffset="${(-mulai).toFixed(2)}"><title>${t}: ${v} pegawai (${persen(v, n)}%)</title></circle>`; mulai += p; return o; }).join("");
+  return `<section class="kartu"><h2>Komposisi kehadiran</h2><div class="donat"><svg viewBox="0 0 160 160" role="img" aria-label="${persen(h.hadir, n)}% pegawai hadir"><g transform="rotate(-90 80 80)">${busur}</g><text x="80" y="84" font-size="27" font-weight="700">${persen(h.hadir, n)}%</text><text x="80" y="101" font-size="12.500" font-weight="600">hadir</text></svg><ul class="leg">${l.map(([t, v, w]) => `<li><i style="background:${w}"></i>${t}<b>${v}</b></li>`).join("")}</ul></div></section>`;
+}
+function batangSekolah(sek, us, tgl, ab, iz) { // 10 sekolah dengan persentase hadir tertinggi
+  const l = sek.map(s => ({ s, h: hitung(us.filter(x => x.sekolahId === s.id), tgl, ab, iz) })).filter(x => x.h.total).map(x => ({ ...x, p: persen(x.h.hadir, x.h.total) })).sort((a, b) => b.p - a.p || b.h.hadir - a.h.hadir || urutNama(a.s, b.s));
+  if (l.length < 2) return ""; return `<section class="kartu"><h2>${l.length > 10 ? "10 sekolah dengan kehadiran tertinggi" : "Kehadiran per sekolah"}</h2><div class="btg">${l.slice(0, 10).map(({ s, h, p }) => `<button type="button" data-sk="${esc(s.id)}" title="${esc(s.nama)}">${esc(s.nama.replace(/^SD\s*NEGERI\s*/i, "SDN ").replace(/^SDN NO\.?\s*/i, "SDN "))}</button><div title="${esc(s.nama)}: ${h.hadir} dari ${h.total} pegawai hadir"><i style="width:calc((100% - 46px) * ${p / 100})"></i>${p}%</div>`).join("")}</div></section>`;
+}
+const barisGrafik = (a, b) => `<div class="grafik ${b ? "" : "satu"}">${a}${b}</div>`;
 const ketLibur = t => hariKerja(t) ? (acaraOf(t) ? `<div class="pita" style="background:var(--biru-l);color:var(--biru)">Kalender pendidikan: ${esc(acaraOf(t).ket)}</div>` : "") : `<div class="pita">${esc(liburOf(t) ? "Hari libur: " + liburOf(t).ket : "Tanggal ini bukan hari kerja.")}</div>`;
 
 V.pantauan = el => {
@@ -959,7 +987,7 @@ V.pantauan = el => {
   const g = S.gambar = () => {
     if (banyak) { const p = $("#ps"); const sk = sekolahku(); if (sid && S.sekolah.length && !sk.some(s => s.id === sid)) sid = ""; if (!sid && sk.length) { sid = sk[0].id; muat(); } p.innerHTML = opsiSekolah(sk, sid); p.hidden = !sk.length; }
     $("#ns").textContent = sid ? namaSekolah(sid) : ""; $("#gs").textContent = sid ? namaGugus(gugusOf((sekolahOf(sid) || {}).gugusId)) : ""; if (!sid) { $("#hs").innerHTML = pemantau(u) ? TANPA_BINAAN : `<div class="kartu kosong">Belum ada data sekolah</div>`; return; } if (!us || !ab || !iz) return;
-    $("#hs").innerHTML = ketLibur(tgl) + kotakStat(hitung(us, tgl, ab, iz), tgl) + `<section class="kartu"><h2>${tglPanjang(tgl)}</h2>${us.map(x => {
+    $("#hs").innerHTML = ketLibur(tgl) + kotakStat(hitung(us, tgl, ab, iz), tgl) + barisGrafik(donatHadir(hitung(us, tgl, ab, iz), tgl), "") + `<section class="kartu"><h2>${tglPanjang(tgl)}</h2>${us.map(x => {
       const s = statusHari(x, tgl, ab, iz), ket = { izin: ["b", "Izin"], sakit: ["b", "Sakit"], dinas: ["b", "Dinas"], alpa: ["m", "Tanpa keterangan"], belum: ["", "Belum absen"] }[s.kode];
       const i = `${ava(x)}<div class="isiB"><b>${esc(x.nama)}</b>${s.a ? `<span class="angka redup">Hadir ${jam(s.a.hadir)}, pulang ${jam(s.a.pulang)}</span><div class="cips">${cipAbsen(s.a, tgl)}</div>` : `<span class="redup kecil">${PERAN[x.peran]}</span>`}</div>`;
       return s.a ? `<button class="baris" data-foto="${esc(s.a.id)}">${i}${ik("kamera")}</button>` : `<div class="baris">${i}${ket ? `<span class="cip ${ket[0]}">${ket[1]}</span>` : ""}</div>`;
@@ -985,7 +1013,7 @@ V.gugus = el => {
     $("#ng").textContent = gid ? namaKelompok(gid) : admin ? S.setelan.namaGugus : pw ? "Sekolah binaan" : labelGugus(); $("#kg").textContent = `${gid ? new Set(sek.map(s => s.gugusId).filter(gugusOf)).size : gs.length} gugus, ${sek.length} SD, ${S.setelan.kabupaten}`;
     if (!luas && !(S.user.binaan || []).length) { $("#hs").innerHTML = TANPA_BINAAN; return; } if (!us || !ab || !iz) return;
     const dalam = us.filter(x => sek.some(s => s.id === x.sekolahId)), tunggu = !admin && !pw ? [] : iz.filter(z => z.peran === "kepsek" && z.status === "menunggu" && !(admin && pws.some(p => (p.binaan || []).includes(z.sekolahId)))); // admin hanya menangani sekolah yang belum punya pengawas
-    $("#hs").innerHTML = (admin && !S.adaSetelan ? `<div class="pita">Jam kerja belum disimpan. Buka menu Jadwal lalu simpan agar guru bisa absen.</div>` : "") + ketLibur(tgl) + kotakStat(hitung(dalam, tgl, ab, iz), tgl) +
+    $("#hs").innerHTML = (admin && !S.adaSetelan ? `<div class="pita">Jam kerja belum disimpan. Buka menu Jadwal lalu simpan agar guru bisa absen.</div>` : "") + ketLibur(tgl) + kotakStat(hitung(dalam, tgl, ab, iz), tgl) + barisGrafik(donatHadir(hitung(dalam, tgl, ab, iz), tgl), batangSekolah(sek, dalam, tgl, ab, iz)) +
       (tunggu.length ? `<section class="kartu"><h2>Izin kepala sekolah menunggu</h2>${admin ? `<p class="kecil redup">Sekolah ini belum punya pengawas binaan, jadi diputuskan oleh admin.</p>` : ""}${tunggu.map(barisPutusan).join("")}</section>` : "") +
       (kecamatanku().length > 1 && !gid ? `<section class="kartu"><h2 style="margin-bottom:10px">Per kecamatan</h2><div class="tbl"><table><thead><tr><th>Kecamatan</th><th class="n">SD</th><th class="n">Pegawai</th><th class="n">Hadir</th><th class="n">Terlambat</th><th class="n">Izin/dinas</th><th class="n">${tgl < hariIni() ? "Alpa" : "Belum absen"}</th></tr></thead><tbody>${kecamatanku().map(k => { const q = sek.filter(s => kecSekolah(s) === k), id = new Set(q.map(s => s.id)), h = hitung(dalam.filter(x => id.has(x.sekolahId)), tgl, ab, iz); return `<tr><td><button class="tautan" data-kc2="${esc(k)}">${esc(k)}</button></td>${[q.length, h.total, h.hadir, h.telat, h.izin, h.belum].map(n => `<td class="n angka">${n}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div></section>` : "") +
       (kelompok(sek.filter(s => gugusOf(s.gugusId) || us.some(x => x.sekolahId === s.id))).map(k => { const hg = hitung(us.filter(x => k.sek.some(s => s.id === x.sekolahId)), tgl, ab, iz); return `<section class="kartu"><h2>${esc(k.nama)}</h2><p class="kecil redup" style="margin-bottom:6px">${k.sek.length} SD, ${hg.hadir} dari ${hg.total} pegawai hadir</p>${k.sek.map(s => { const h = hitung(us.filter(x => x.sekolahId === s.id), tgl, ab, iz); return `<button class="baris" data-sk="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="kecil redup">${h.hadir} dari ${h.total} hadir, ${h.telat} terlambat, ${h.izin} izin/sakit/dinas, ${h.belum} ${tgl < hariIni() ? "alpa" : "belum absen"}</span><div class="rel"><i style="width:${h.total ? h.hadir / h.total * 100 : 0}%"></i></div></div>${ik("panah")}</button>`; }).join("")}</section>`; }).join("") || `<div class="kartu kosong">Belum ada sekolah yang punya pegawai terdaftar</div>`);
@@ -1271,7 +1299,7 @@ V.asn = el => {
     const j = jumlah(us), t = us.filter(x => { const st = (kp.get(x.id) || {}).status || "?"; return (!saring || st === saring || (saring === "PPPK" && pppk(st))) && x.nama.toLowerCase().includes(cari); }), gol = {}; us.forEach(x => { const k = kp.get(x.id); if (k && k.golongan) gol[k.golongan] = (gol[k.golongan] || 0) + 1; });
     const hari = hariIni(), dekat = (tg, bln) => tg && tg >= hari && bulanAntara(hari, tg) < bln, ingat = us.flatMap(x => { const k = kp.get(x.id) || {}; return [dekat(k.pensiun, 12) ? `${esc(x.nama)}, batas pensiun ${tglPendek(k.pensiun)}` : "", pppk(k.status) && dekat(k.akhirKontrak, 6) ? `${esc(x.nama)}, perjanjian kerja berakhir ${tglPendek(k.akhirKontrak)}` : ""].filter(Boolean); });
     const sek = [...new Set(us.map(x => x.sekolahId).filter(Boolean))]; $("#csv").disabled = $("#ctk").disabled = !us.length;
-    $("#hs").innerHTML = `<div class="stat"><div><b>${j.PNS}</b><span>PNS</span></div><div><b>${j.PPPK}</b><span>PPPK</span></div><div><b>${j["Non-ASN"]}</b><span>Non-ASN</span></div><div><b>${j["?"]}</b><span>Belum diisi</span></div><div><b>${us.length}</b><span>Total pegawai</span></div></div>
+    $("#hs").innerHTML = `${kartuAngka([[j.PNS, "PNS", "kartu"], [j.PPPK, "PPPK", "kartu"], [j["Non-ASN"], "Non-ASN", "orang", "l"], [j["?"], "Belum diisi", "tanda", "o"], [us.length, "Total pegawai", "orangs", "l"]])}
       ${ingat.length ? `<section class="kartu"><h2>Perlu perhatian</h2>${ingat.slice(0, 20).map(i => `<div class="baris"><div class="isiB">${i}</div></div>`).join("")}</section>` : ""}
       <section class="kartu"><h2>Daftar pegawai (${t.length})</h2>${t.map(x => { const k = kp.get(x.id); return `<button class="baris" data-p="${esc(x.id)}">${ava(x)}<div class="isiB"><b>${esc(x.nama)}</b><span class="kecil redup">${esc([k && k.golongan ? "Gol. " + k.golongan : "", (k && k.jabatan) || PERAN[x.peran], !sid || gugusPilih() ? (x.sekolahId ? namaSekolah(x.sekolahId) : "") : ""].filter(Boolean).join(", "))}</span></div>${cipAsn(k)}</button>`; }).join("") || `<div class="kosong">Belum ada data</div>`}</section>
       ${Object.keys(gol).length ? `<section class="kartu"><h2 style="margin-bottom:10px">Menurut golongan</h2><div class="cips">${Object.keys(gol).sort((a, b) => urutGol(a) - urutGol(b)).map(k => `<span class="cip ${PANGKAT[k] ? "h" : "b"}">${PANGKAT[k] ? "PNS" : "PPPK"} ${k}: ${gol[k]}</span>`).join("")}</div></section>` : ""}
@@ -1517,14 +1545,66 @@ V.sekolah = el => {
   g(); sub("pengguna", { peran: "pengawas" }, r => { pw = r.sort(urutNama); g(); });
 };
 
+/* ---- berkas Excel (.xlsx) tanpa pustaka luar ---- */
+const TABEL_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = TABEL_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function buatZip(isi) { // isi: [[nama, teks]], disimpan tanpa kompresi
+  const e = new TextEncoder(), bag = [], pusat = []; let pos = 0;
+  const kepala = (n, f) => { const b = new Uint8Array(n); f(new DataView(b.buffer)); return b; };
+  isi.forEach(([nama, teks]) => {
+    const n = e.encode(nama), d = e.encode(teks), c = crc32(d), umum = (v, o) => { v.setUint16(o, 20, true); v.setUint16(o + 2, 2048, true); v.setUint16(o + 8, 33, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, d.length, true); v.setUint32(o + 18, d.length, true); v.setUint16(o + 22, n.length, true); };
+    const lokal = kepala(30, v => { v.setUint32(0, 0x04034b50, true); umum(v, 4); }), p = pos; bag.push(lokal, n, d); pos += 30 + n.length + d.length;
+    pusat.push(kepala(46, v => { v.setUint32(0, 0x02014b50, true); v.setUint16(4, 20, true); umum(v, 6); v.setUint32(42, p, true); }), n);
+  });
+  const pj = pusat.reduce((a, b) => a + b.length, 0); return new Blob([...bag, ...pusat, kepala(22, v => { v.setUint32(0, 0x06054b50, true); v.setUint16(8, isi.length, true); v.setUint16(10, isi.length, true); v.setUint32(12, pj, true); v.setUint32(16, pos, true); })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+// lembar: { nama, lebar: [..], baris: [[..]], judul: jumlah baris judul, pilihan: [[rentang, rumus, wajib]] }. Semua sel berformat Teks agar NIP tidak berubah.
+function buatXlsx(lembar) {
+  const X = v => esc(String(v ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")), kol = i => String.fromCharCode(65 + i), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", P = "http://schemas.openxmlformats.org/package/2006/relationships";
+  return buatZip([
+    ["[Content_Types].xml", H + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${lembar.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+    ["_rels/.rels", H + `<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", H + `<workbook ${NS} xmlns:r="${R}"><sheets>${lembar.map((l, i) => `<sheet name="${X(l.nama)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels", H + `<Relationships xmlns="${P}">${lembar.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${lembar.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", H + `<styleSheet ${NS}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF255267"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+    ...lembar.map((l, i) => [`xl/worksheets/sheet${i + 1}.xml`, H + `<worksheet ${NS}><sheetViews><sheetView workbookViewId="0"${i ? "" : ' tabSelected="1"'}>${l.judul ? `<pane ySplit="${l.judul}" topLeftCell="A${l.judul + 1}" activePane="bottomLeft" state="frozen"/>` : ""}</sheetView></sheetViews><cols>${l.lebar.map((w, k) => `<col min="${k + 1}" max="${k + 1}" width="${w}" style="2" customWidth="1"/>`).join("")}</cols><sheetData>${l.baris.map((b, y) => `<row r="${y + 1}">${b.map((v, k) => v === "" || v == null ? "" : `<c r="${kol(k)}${y + 1}" t="inlineStr" s="${y < (l.judul || 0) ? 1 : 2}"><is><t xml:space="preserve">${X(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData>${l.pilihan ? `<dataValidations count="${l.pilihan.length}">${l.pilihan.map(([sq, f, w]) => `<dataValidation type="list" allowBlank="1" showErrorMessage="${w ? 1 : 0}" errorTitle="Pilihan" error="Pilih dari daftar." sqref="${sq}"><formula1>${X(f)}</formula1></dataValidation>`).join("")}</dataValidations>` : ""}</worksheet>`])
+  ]);
+}
+function unduhBerkas(blob, nama) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nama.replace(/[^\w .-]/g, ""); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+async function bacaZip(buf) { // kembalikan fungsi pembaca teks per nama berkas
+  const v = new DataView(buf), u = new Uint8Array(buf); let e = u.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw Error("Berkas ini bukan Excel .xlsx.");
+  const m = new Map(); let p = v.getUint32(e + 16, true); for (let n = v.getUint16(e + 10, true); n > 0 && v.getUint32(p, true) === 0x02014b50; n--) { const pn = v.getUint16(p + 28, true); m.set(new TextDecoder().decode(u.subarray(p + 46, p + 46 + pn)), { cara: v.getUint16(p + 10, true), besar: v.getUint32(p + 20, true), pos: v.getUint32(p + 42, true) }); p += 46 + pn + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+  return async nama => {
+    const f = m.get(nama); if (!f) return null; const a = f.pos + 30 + v.getUint16(f.pos + 26, true) + v.getUint16(f.pos + 28, true), d = u.subarray(a, a + f.besar); if (f.cara === 0) return new TextDecoder().decode(d);
+    if (typeof DecompressionStream === "undefined") throw Error("Browser ini belum bisa membaca Excel. Perbarui Chrome, atau salin isinya lalu tempel di kotak."); return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+  };
+}
+async function bacaXlsx(buf, namaLembar) { // baris lembar yang dicari, atau lembar pertama
+  const baca = await bacaZip(buf), xml = async n => { const t = await baca(n); return t ? new DOMParser().parseFromString(t, "application/xml") : null; }, el = (d, n) => d ? [...d.getElementsByTagNameNS("*", n)] : [];
+  const teks = q => el(q, "t").filter(t => t.parentNode.localName !== "rPh").map(t => t.textContent).join(""), wb = await xml("xl/workbook.xml"), sh = el(wb, "sheet"); if (!sh.length) throw Error("Berkas Excel tidak bisa dibaca.");
+  const s = sh.find(x => x.getAttribute("name").trim().toLowerCase() === namaLembar.toLowerCase()) || sh[0], rid = [...s.attributes].find(a => a.localName === "id" && a.name !== "id" && a.name !== "sheetId").value, tj = el(await xml("xl/_rels/workbook.xml.rels"), "Relationship").find(x => x.getAttribute("Id") === rid).getAttribute("Target");
+  const ss = el(await xml("xl/sharedStrings.xml"), "si").map(teks), hasil = [], rusak = [];
+  el(await xml(tj[0] === "/" ? tj.slice(1) : "xl/" + tj), "row").forEach((r, i) => { const y = +r.getAttribute("r") || i + 1, b = []; el(r, "c").forEach((c, k) => {
+    const x = (c.getAttribute("r") || "").replace(/\d+/g, ""), n = x ? [...x].reduce((a, h) => a * 26 + h.charCodeAt(0) - 64, 0) - 1 : k, t = c.getAttribute("t"), w = (el(c, "v")[0] || {}).textContent || ""; if (n > 25) return;
+    let isi = t === "s" ? ss[+w] || "" : t === "inlineStr" ? teks(c) : w; if ((!t || t === "n") && w !== "") { if (Math.abs(+w) >= 1e15) rusak.push(y); isi = Number.isInteger(+w) ? BigInt(Math.round(+w)).toString() : w; } b[n] = isi.replace(/[\t\r\n]+/g, " ").trim(); }); hasil[y - 1] = Array.from(b, z => z || ""); });
+  if (rusak.length) throw Error(`NIP di baris ${[...new Set(rusak)].slice(0, 5).join(", ")} tersimpan sebagai angka, sehingga digit terakhirnya bisa berubah. Ubah format kolom ID menjadi Teks, lalu ketik ulang NIP-nya.`);
+  return Array.from(hasil, z => z || []);
+}
+function bacaCsv(t) {
+  const d = (t.split("\n")[0].match(/;/g) || []).length ? ";" : t.split("\n")[0].includes("\t") ? "\t" : ",", o = [[]]; let s = "", q = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c === '"') { if (t[i + 1] === '"') { s += c; i++; } else q = false; } else s += c; } else if (c === '"') q = true; else if (c === d) { o[o.length - 1].push(s); s = ""; } else if (c === "\n") { o[o.length - 1].push(s); s = ""; o.push([]); } else if (c !== "\r") s += c; }
+  o[o.length - 1].push(s); return o.map(b => b.map(x => x.replace(/^="?|"$/g, "").replace(/[\t\n]+/g, " ").trim()));
+}
+
 const acakSandi = () => { const h = "abcdefghjkmnpqrstuvwxyz23456789", a = crypto.getRandomValues(new Uint32Array(10)); return [...a].map(n => h[n % h.length]).join(""); };
 const periksaId = id => { if (!/^[a-z0-9][a-z0-9._-]{3,29}$/.test(id)) throw Error(`ID "${id}" tidak valid. Pakai 4 sampai 30 huruf, angka, titik, atau strip.`); };
 V.pengguna = el => {
   let us, cari = "", ps = "";
   el.innerHTML = `<div class="kepala"><h2 id="jm2"></h2><div class="aksi"><button class="btn" id="da">Data ASN</button><button class="btn" id="im">Tambah banyak</button><button class="btn utama" id="tb">Tambah pengguna</button></div></div><div class="aksi" style="margin-bottom:14px"><input id="cr" type="search" placeholder="Cari nama atau ID" aria-label="Cari"><select id="ps" aria-label="Sekolah"></select></div><section class="kartu" id="hs"></section>`;
+  const cocok = u => (!ps || u.sekolahId === ps) && (u.nama + " " + u.id).toLowerCase().includes(cari);
   const g = S.gambar = () => {
     $("#ps").innerHTML = `<option value="">Semua sekolah</option>` + opsiSekolah(S.sekolah, ps); if (!us) return;
-    const r = us.filter(u => (!ps || u.sekolahId === ps) && (u.nama + " " + u.id).toLowerCase().includes(cari)); $("#jm2").textContent = `${r.length} pengguna`;
+    const r = us.filter(cocok); $("#jm2").textContent = `${r.length} pengguna`;
     $("#hs").innerHTML = r.map(u => `<button class="baris" data-e="${esc(u.id)}">${ava(u)}<div class="isiB"><b>${esc(u.nama)}</b><span class="redup kecil">${esc(u.id)}${u.sekolahId ? ", " + esc(namaSekolah(u.sekolahId)) : ""}${u.peran === "uptd" ? ", Kec. " + esc(u.kecamatan || "-") : ""}${u.peran === "pengawas" ? ", binaan: " + esc((u.gugusIds || []).map(gugusOf).filter(Boolean).map(g => g.nama).join(", ") || "belum ditentukan") : ""}</span></div><span class="cip ${u.aktif ? "" : "m"}">${u.aktif ? PERAN[u.peran] : "Nonaktif"}</span></button>`).join("") || `<div class="kosong">Belum ada data</div>`;
     el.querySelectorAll("[data-e]").forEach(b => b.onclick = () => form(us.find(u => u.id === b.dataset.e)));
   };
@@ -1542,21 +1622,45 @@ V.pengguna = el => {
     }); };
     if (!b) $("#hp", f).onclick = async e => { const t = e.currentTarget; if (await yakin(`Hapus ${u.nama}?`, "Akun dihapus permanen dan namanya hilang dari rekap semua bulan. Untuk guru yang pindah atau pensiun, sebaiknya nonaktifkan saja.", "Hapus permanen")) kerja(t, async () => { await db.tulis([{ k: "pengguna", id: u.id, hapus: true }, { k: "kredensial", id: u.id, hapus: true }, { k: "foto_profil", id: u.id, hapus: true }, { k: "kepegawaian", id: u.id, hapus: true }]); d.tutup(); }); };
   };
+  const JUDUL_KOLOM = ["ID (NIP/NUPTK)", "Nama lengkap", "Peran", "Sekolah / Gugus / Kecamatan", "Password"], NAMA_PERAN = { guru: "Guru", staf: "Staf", kepsek: "Kepala Sekolah", pengawas: "Pengawas", uptd: "UPTD", dinas: "Dinas" };
+  const unduhTemplate = () => {
+    const sk = S.sekolah.filter(x => x.aktif), n = Math.max(sk.length + 1, 2);
+    unduhBerkas(buatXlsx([
+      { nama: "Pengguna", lebar: [24, 34, 18, 40, 18], judul: 1, baris: [JUDUL_KOLOM], pilihan: [["C2:C1000", '"' + Object.values(NAMA_PERAN).join(",") + '"', 1], ["D2:D1000", `'Daftar Sekolah'!$A$2:$A$${n}`, 0]] },
+      { nama: "Petunjuk", lebar: [26, 34, 18, 40, 20], judul: 1, baris: [["PETUNJUK PENGISIAN"], ["1. Isi data pada lembar Pengguna, satu baris untuk satu orang. Jangan mengubah baris judul."], ["2. ID dipakai untuk masuk ke aplikasi. Isi NIP atau NUPTK. Jika tidak punya, pakai 4 sampai 30 huruf atau angka tanpa spasi."], ["3. Peran dipilih dari daftar di kolom C."], ["4. Kolom D diisi sesuai peran:"], ["", "Guru, Staf, Kepala Sekolah", "", "Nama sekolah, pilih dari daftar"], ["", "Pengawas", "", "Nama gugus dan kecamatannya, pisahkan dengan koma"], ["", "UPTD", "", "Nama kecamatan"], ["", "Dinas", "", "Kosongkan"], ["5. Password minimal 8 karakter. Jika dikosongkan, aplikasi membuatkan password acak."], ["6. Simpan, lalu unggah berkas ini di menu Pengguna, tombol Tambah banyak."], [], ["CONTOH PENGISIAN"], JUDUL_KOLOM, ["198001012005011001", "Nama Guru, S.Pd", "Guru", sk[0] ? sk[0].nama : "SD NEGERI ...", "sandiawal01"], ["operator01", "Nama Staf", "Staf", sk[0] ? sk[0].nama : "SD NEGERI ...", ""], ["197003031995121003", "Nama Pengawas, M.Pd", "Pengawas", S.gugus[0] ? `${S.gugus[0].nama} ${S.gugus[0].kecamatan}` : "Gugus I Banggae", ""], ["uptd.banggae", "UPTD Banggae", "UPTD", "Banggae", ""]] },
+      { nama: "Daftar Sekolah", lebar: [44, 22, 30], judul: 1, baris: [["Nama sekolah", "Kecamatan", "Gugus"], ...sk.map(x => [x.nama, kecSekolah(x), (gugusOf(x.gugusId) || {}).nama || ""])] },
+      { nama: "Daftar Gugus", lebar: [44, 22], judul: 1, baris: [["Tulis untuk Pengawas", "Kecamatan untuk UPTD"], ...Array.from({ length: Math.max(S.gugus.length, KECAMATAN.length) }, (_, k) => [S.gugus[k] ? `${S.gugus[k].nama} ${S.gugus[k].kecamatan}` : "", KECAMATAN[k] || ""])] }
+    ]), "Template pengguna baru.xlsx"); roti(sk.length ? "Template diunduh." : "Template diunduh. Daftar sekolahnya masih kosong karena belum ada sekolah di menu Sekolah.");
+  };
+  const akunBaru = l => {
+    const d = dialog("Password akun baru", `<p>${l.filter(x => x.acak).length} akun memakai password acak. Unduh daftarnya sekarang, karena password tidak bisa dilihat lagi setelah jendela ini ditutup.</p><p class="kecil redup" style="margin:8px 0 14px">Bagikan ke tiap orang secara pribadi, lalu minta mereka menggantinya di menu Profil.</p><button class="btn utama penuh" id="uak">Unduh daftar akun</button>`);
+    $("#uak", d.el).onclick = () => unduhBerkas(buatXlsx([{ nama: "Akun Baru", lebar: [24, 34, 18, 40, 18], judul: 1, baris: [JUDUL_KOLOM, ...l.map(x => [x.id, x.data.nama, NAMA_PERAN[x.data.peran], x.tempat, x.s])] }]), `Daftar akun baru ${hariIni()}.xlsx`);
+  };
+  const barisJudul = l => /^"?id\b/i.test(l.trim()) && /nama/i.test(l);
   const impor = () => {
-    const d = dialog("Tambah banyak pengguna", `<p class="kecil" style="margin-bottom:12px">Salin baris dari Excel lalu tempel di sini. Urutan kolom: <b>ID, Nama, Peran, Nama sekolah, Password</b>. Peran diisi guru, staf, kepsek, pengawas, uptd, atau dinas. Untuk pengawas, isi kolom nama sekolah dengan nama gugus binaannya, dipisah koma jika lebih dari satu. Untuk uptd, isi nama kecamatannya. Untuk dinas, kosongkan.</p><label class="f"><span>Data pengguna</span><textarea id="tx" style="min-height:180px" spellcheck="false"></textarea><small>Kolom dipisah tab atau titik koma. Password minimal 8 karakter.</small></label><div id="gi"></div><button class="btn utama penuh" id="ok">Simpan semua</button>`, true);
+    const d = dialog("Tambah banyak pengguna", `<div class="langkah"><p><b>1.</b> Unduh template lalu isi di Excel.</p><button type="button" class="btn mini" id="tp2">Unduh template</button><p><b>2.</b> Unggah berkas yang sudah diisi.</p><label class="btn mini utama">Pilih berkas Excel<input type="file" id="fx" accept=".xlsx,.csv" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label><p><b>3.</b> Periksa isinya, lalu simpan.</p></div><label class="f"><span>Data pengguna</span><textarea id="tx" style="min-height:180px;white-space:pre;overflow:auto" spellcheck="false" wrap="off"></textarea><small>Bisa juga ditempel langsung dari Excel. Urutan kolom: ID, Nama, Peran, Sekolah/Gugus/Kecamatan, Password. Password yang kosong dibuatkan acak.</small></label><div id="gi"></div><button class="btn utama penuh" id="ok">Simpan semua</button>`, true);
+    $("#tp2", d.el).onclick = unduhTemplate;
+    $("#fx", d.el).onchange = async e => {
+      const b = e.target.files[0]; e.target.value = ""; if (!b) return; $("#gi", d.el).innerHTML = "";
+      try {
+        const buf = await b.arrayBuffer(); let r; if (/\.csv$/i.test(b.name)) { let t; try { t = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (x) { t = new TextDecoder("windows-1252").decode(buf); } r = bacaCsv(t.replace(/^\ufeff/, "")); } else if (/\.xls$/i.test(b.name)) throw Error("Simpan dulu berkasnya sebagai Excel Workbook (.xlsx)."); else r = await bacaXlsx(buf, "Pengguna");
+        const isi = r.map(x => x.slice(0, 5).some(Boolean) ? Array.from({ length: 5 }, (_, k) => x[k] || "").join("\t") : ""); while (isi.length && !isi[isi.length - 1]) isi.pop(); const n = isi.filter((x, k) => x && !barisJudul(x)).length;
+        if (!n) throw Error("Lembar Pengguna masih kosong. Isi dulu lalu simpan berkasnya."); $("#tx", d.el).value = isi.join("\n"); roti(`${n} baris terbaca. Periksa lalu simpan.`);
+      } catch (x) { console.error(x); $("#gi", d.el).innerHTML = `<div class="galat">${esc(x.message || "Berkas tidak bisa dibaca.")}</div>`; }
+    };
     $("#ok", d.el).onclick = e => { const t = e.currentTarget; kerja(t, async () => {
       const gl = [], ada = new Set(us.map(u => u.id)), siap = []; $("#gi", d.el).innerHTML = "";
-      $("#tx", d.el).value.split(/\r?\n/).forEach((l, i) => { if (!l.trim()) return; try {
-        const [id0 = "", nama = "", pr = "", sk = "", s = ""] = l.split(/\t|;/).map(x => x.trim()), id = id0.replace(/\s/g, "").toLowerCase(), peran = pr.toLowerCase() === "kepala sekolah" ? "kepsek" : ["staf administrasi", "staff", "tata usaha", "tu"].includes(pr.toLowerCase()) ? "staf" : pr.toLowerCase(), sek = S.sekolah.find(x => x.nama.toLowerCase() === sk.toLowerCase());
+      $("#tx", d.el).value.split(/\r?\n/).forEach((l, i) => { if (!l.trim() || barisJudul(l)) return; try {
+        const [id0 = "", nama = "", pr = "", sk = "", s0 = ""] = l.split(l.includes("\t") ? "\t" : ";").map(x => x.trim()), id = id0.replace(/\s/g, "").toLowerCase(), peran = pr.toLowerCase() === "kepala sekolah" ? "kepsek" : ["staf administrasi", "staff", "tata usaha", "tu"].includes(pr.toLowerCase()) ? "staf" : pr.toLowerCase() === "uptd kecamatan" ? "uptd" : ["dinas pendidikan", "disdikpora"].includes(pr.toLowerCase()) ? "dinas" : pr.toLowerCase(), s = s0 || acakSandi(), sek = S.sekolah.find(x => x.nama.toLowerCase() === sk.toLowerCase());
         periksaId(id); if (ada.has(id)) throw Error(`ID ${id} sudah dipakai.`); if (!nama) throw Error("Nama kosong."); if (!["guru", "staf", "kepsek", "pengawas", "uptd", "dinas"].includes(peran)) throw Error(`Peran "${pr}" tidak dikenal.`); if (!PEMANTAU.includes(peran) && !sek) throw Error(`Sekolah "${sk}" belum ada di Data Sekolah.`); periksaSandi(s);
         const gugusIds = peran !== "pengawas" ? [] : sk.split(",").map(x => x.trim()).filter(Boolean).map(n => { const c = S.gugus.filter(q => [q.nama, `${q.nama} ${q.kecamatan}`].some(v => v.toLowerCase() === n.toLowerCase())); if (!c.length) throw Error(`Gugus "${n}" belum ada.`); if (c.length > 1) throw Error(`Gugus "${n}" ada di beberapa kecamatan. Tulis dengan kecamatannya, misalnya "${c[0].nama} ${c[0].kecamatan}".`); return c[0].id; });
         if (peran === "pengawas" && !gugusIds.length) throw Error("Gugus binaan pengawas kosong."); const kecamatan = peran === "uptd" ? KECAMATAN.find(k => k.toLowerCase() === sk.toLowerCase().replace(/^kec(amatan|\.)?\s+/, "")) || "" : ""; if (peran === "uptd" && !kecamatan) throw Error(`Kecamatan "${sk}" tidak dikenal.`);
-        ada.add(id); siap.push({ id, s, data: { nama, peran, sekolahId: PEMANTAU.includes(peran) ? "" : sek.id, gugusIds, kecamatan, binaan: binaanDari({ peran, gugusIds, kecamatan }, S.sekolah), aktif: true, dibuat: db.waktu() } });
+        ada.add(id); siap.push({ id, s, acak: !s0, tempat: sk, data: { nama, peran, sekolahId: PEMANTAU.includes(peran) ? "" : sek.id, gugusIds, kecamatan, binaan: binaanDari({ peran, gugusIds, kecamatan }, S.sekolah), aktif: true, dibuat: db.waktu() } });
       } catch (x) { gl.push(`Baris ${i + 1}: ${x.message}`); } });
       if (gl.length) { $("#gi", d.el).innerHTML = `<div class="galat">${gl.slice(0, 8).map(esc).join("<br>")}${gl.length > 8 ? `<br>dan ${gl.length - 8} baris lain` : ""}</div>`; throw Error("Perbaiki baris yang bermasalah. Belum ada data yang disimpan."); }
-      if (!siap.length) throw Error("Tempel data lebih dulu.");
+      if (!siap.length) throw Error("Unggah berkas atau tempel data lebih dulu.");
       const ops = []; for (let i = 0; i < siap.length; i++) { t.textContent = `Menyiapkan ${i + 1} dari ${siap.length}...`; ops.push({ k: "pengguna", id: siap[i].id, data: siap[i].data }, await db.opSandi(siap[i].id, siap[i].s)); }
-      try { await db.tulis(ops); } finally { t.textContent = "Simpan semua"; } d.tutup(); roti(`${siap.length} pengguna tersimpan.`);
+      try { await db.tulis(ops); } finally { t.textContent = "Simpan semua"; } d.tutup(); roti(`${siap.length} pengguna tersimpan.`); if (siap.some(x => x.acak)) akunBaru(siap);
     }); };
   };
   $("#da").onclick = () => buka("asn"); $("#tb").onclick = () => form(); $("#im").onclick = impor; $("#cr").oninput = e => { cari = e.target.value.toLowerCase(); g(); }; $("#ps").onchange = e => { ps = e.target.value; g(); muatFoto(ps); };
@@ -1591,8 +1695,8 @@ V.setelan = el => {
 /* ============ PWA ============ */
 function siapkanPwa() {
   try {
-    const ikon = n => { const c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"), k = n / 100; x.fillStyle = "#0b4a5c"; x.fillRect(0, 0, n, n); x.strokeStyle = "#fff"; x.lineWidth = 7 * k; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.arc(50 * k, 50 * k, 27 * k, 0, 7); x.moveTo(38 * k, 51 * k); x.lineTo(47 * k, 60 * k); x.lineTo(63 * k, 41 * k); x.stroke(); return c.toDataURL("image/png"); };
-    const url = location.href.split("#")[0], m = { name: "Absensi Guru Gugus", short_name: "Absensi Guru", id: url, start_url: url, scope: new URL("./", url).href, display: "standalone", background_color: "#ffffff", theme_color: "#0b4a5c", icons: [192, 512].map(n => ({ src: ikon(n), sizes: `${n}x${n}`, type: "image/png", purpose: "any" })) };
+    const ikon = n => { const c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"), k = n / 100; x.fillStyle = "#255267"; x.fillRect(0, 0, n, n); x.strokeStyle = "#fff"; x.lineWidth = 7 * k; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.arc(50 * k, 50 * k, 27 * k, 0, 7); x.moveTo(38 * k, 51 * k); x.lineTo(47 * k, 60 * k); x.lineTo(63 * k, 41 * k); x.stroke(); return c.toDataURL("image/png"); };
+    const url = location.href.split("#")[0], m = { name: "Absensi Guru Gugus", short_name: "Absensi Guru", id: url, start_url: url, scope: new URL("./", url).href, display: "standalone", background_color: "#ffffff", theme_color: "#255267", icons: [192, 512].map(n => ({ src: ikon(n), sizes: `${n}x${n}`, type: "image/png", purpose: "any" })) };
     if (!url.startsWith("http")) return;
     let l = document.querySelector("#ag-manifest"); if (!l) { l = document.createElement("link"); l.rel = "manifest"; } l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m)); document.head.appendChild(l);
     const ap = document.createElement("link"); ap.rel = "apple-touch-icon"; ap.href = m.icons[0].src; document.head.appendChild(ap);
