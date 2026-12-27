@@ -185,14 +185,15 @@ const menit = s => { const [a, b] = s.split(":"); return +a * 60 + +b; };
 const menitMs = ms => { const d = wita(ms); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
 const titik = s => String(s || "").replace(":", ".");
 const jarakM = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - a.lng) * r / 2) ** 2; return Math.round(12742000 * Math.asin(Math.sqrt(x))); };
-const PERAN = { guru: "Guru", staf: "Staf Administrasi", kepsek: "Kepala Sekolah", pengawas: "Pengawas", admin: "Admin Gugus" };
+const PERAN = { guru: "Guru", staf: "Staf Administrasi", kepsek: "Kepala Sekolah", pengawas: "Pengawas", uptd: "UPTD Kecamatan", dinas: "Dinas Pendidikan", admin: "Admin Gugus" };
+const PEMANTAU = ["pengawas", "uptd", "dinas"], pemantau = u => PEMANTAU.includes(u.peran), seKabupaten = u => u.peran === "admin" || u.peran === "dinas";
 const urutNama = (a, b) => String(a.nama).localeCompare(String(b.nama), "id");
 // Kepala sekolah selalu nomor 1, lalu urutan yang diatur, lalu guru dan staf yang belum diatur menurut nama
 const posisi = u => u.peran === "kepsek" ? -1 : typeof u.urutan === "number" ? u.urutan : 1e6 + (u.peran === "staf" ? 1 : 0);
 const urutPegawai = (a, b) => posisi(a) - posisi(b) || urutNama(a, b);
 const jadwalBawaan = () => Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map(h => [String(h), { aktif: h < 7, masuk: "07:15", pulang: "14:00" }]));
 const KECAMATAN = ["Banggae", "Banggae Timur", "Malunda", "Pamboang", "Sendana", "Tammerodo Sendana", "Tubo Sendana", "Ulumanda"];
-// SD di Kab. Majene dari referensi.data.kemendikdasmen.go.id. Hanya masuk Firestore bila admin memilih dan menyimpannya.
+// SD negeri di Kab. Majene dari referensi.data.kemendikdasmen.go.id. Hanya masuk Firestore bila admin memilih dan menyimpannya.
 const TGL_DATA_SD = "2026-12-24";
 const DATA_SD = [
   ["40601166","SD NEGERI 5 PANGALI ALI","Pangali Ali","Pangali-Ali",0,-3.5465,118.9621,0],
@@ -359,12 +360,8 @@ const DATA_SD = [
   ["40605162","SD NEGERI No. 36 BELIA","Pamboang","BANUA ADOLANG",3,-3.4624,118.891,0],
   ["69760558","SD NEGERI 66 SIBUNOANG","Sibunoang","BUTTU BARUGA",1,-3.4945,118.9488,0],
   ["69760559","SD NEGERI 39 BATUSUSUN","Batususun","Bambangan",2,-2.9891,118.9038,0],
-  ["69962418","SD ISLAM DARUL HIKMAH","PONIANG","TALLO BANUA",4,-3.2928,118.8586,0],
   ["69972940","SD NEGERI 51 BUSSU","BUSSU","MANYAMBA",5,-3.207,118.8922,0],
-  ["69972942","SDN NO. 52 PARABAYA","PARABAYA","Onang",6,-3.1533,118.8148,0],
-  ["69989074","SD ISLAM TERPADU TAHFIDZUL QUR AN","RT 01 Lembang dhua","LEMBANG",1,-3.5457,118.9808,0],
-  ["70028612","SDIT AT TAUHID MAJENE","LINGK. TALUMUNG","LEMBANG",1,-3.5364,118.9871,0],
-  ["70061719","SD MUHAMMADIYAH 1 MAJENE","Jl.KH. Muh. Shaleh, Labuang Utara, Kec. Banggae Timur, Kabupaten Majene","LABUANG UTARA",1,-3.541715,118.974109,0]
+  ["69972942","SDN NO. 52 PARABAYA","PARABAYA","Onang",6,-3.1533,118.8148,0]
 ].map(([npsn, nama, alamat, desa, k, lat, lng, cek]) => ({ npsn, nama, alamat, desa, kecamatan: KECAMATAN[k], lat, lng, cek }));
 const setelanBawaan = () => ({ namaGugus: "Gugus SD", kabupaten: "Kabupaten Majene", toleransi: 10, jadwal: jadwalBawaan(), libur: [], kalender: [], hapusRekap: {} });
 
@@ -385,9 +382,11 @@ function buatDbPreview() {
     pengguna: {
       guru01: { nama: "Guru Contoh", peran: "guru", sekolahId: "s1", aktif: true, dibuat: awal },
       kepsek01: { nama: "Kepsek Contoh", peran: "kepsek", sekolahId: "s1", aktif: true, dibuat: awal },
-      pengawas01: { nama: "Pengawas Contoh", peran: "pengawas", sekolahId: "", gugusIds: ["g1"], binaan: ["s1"], aktif: true, dibuat: awal }
+      pengawas01: { nama: "Pengawas Contoh", peran: "pengawas", sekolahId: "", gugusIds: ["g1"], binaan: ["s1"], aktif: true, dibuat: awal },
+      uptd01: { nama: "UPTD Contoh", peran: "uptd", sekolahId: "", kecamatan: "Banggae", binaan: ["s1"], aktif: true, dibuat: awal },
+      dinas01: { nama: "Dinas Contoh", peran: "dinas", sekolahId: "", aktif: true, dibuat: awal }
     },
-    kredensial: { guru01: { sandi: "demo1234" }, kepsek01: { sandi: "demo1234" }, pengawas01: { sandi: "demo1234" } },
+    kredensial: { guru01: { sandi: "demo1234" }, kepsek01: { sandi: "demo1234" }, pengawas01: { sandi: "demo1234" }, uptd01: { sandi: "demo1234" }, dinas01: { sandi: "demo1234" } },
     absensi: {}, foto_absensi: {},
     izin: { z1: { penggunaId: "guru01", nama: "Guru Contoh", sekolahId: "s1", peran: "guru", jenis: "Dinas", mulai: tglDari(Date.now() + 864e5), selesai: tglDari(Date.now() + 864e5), tahun: tglDari(Date.now() + 864e5).slice(0, 4), alasan: "Rapat KKG gugus", status: "menunggu", dibuat: Date.now() } }
   };
@@ -526,17 +525,24 @@ const namaSekolah = id => (sekolahOf(id) || {}).nama || "-";
 const sub = (...a) => subsView.push(db.dengar(...a));
 const gugusOf = id => S.gugus.find(g => g.id === id);
 const namaGugus = g => g ? `${g.nama}, Kec. ${g.kecamatan}` : "Belum masuk gugus";
-const binaanDari = (gugusIds, sekolah) => sekolah.filter(s => s.gugusId && (gugusIds || []).includes(s.gugusId)).map(s => s.id).sort();
-// Admin melihat semua sekolah, pengawas hanya sekolah binaannya
-const sekolahku = () => S.user.peran === "pengawas" ? S.sekolah.filter(s => (S.user.binaan || []).includes(s.id)) : S.sekolah;
+const kecSekolah = (s, gugus = S.gugus) => (gugus.find(g => g.id === s.gugusId) || {}).kecamatan || s.kecamatan || "";
+// Daftar sekolah yang boleh dilihat: pengawas dari gugus binaannya, UPTD dari kecamatannya
+const binaanDari = (p, sekolah, gugus = S.gugus) => (p.peran === "pengawas" ? sekolah.filter(s => s.gugusId && (p.gugusIds || []).includes(s.gugusId)) : p.peran === "uptd" ? sekolah.filter(s => p.kecamatan && kecSekolah(s, gugus) === p.kecamatan) : []).map(s => s.id).sort();
+// Pilihan kelompok pada Rekap dan Data ASN: "g:<id gugus>" atau "k:<kecamatan>"
+const kelompokId = v => /^[gk]:/.test(v), sekolahKelompok = v => sekolahku().filter(s => v[0] === "g" ? s.gugusId === v.slice(2) : kecSekolah(s) === v.slice(2)).map(s => s.id), namaKelompok = v => v[0] === "g" ? namaGugus(gugusOf(v.slice(2))) : "Kecamatan " + v.slice(2);
+const kecamatanku = () => [...new Set(sekolahku().map(s => kecSekolah(s)).filter(Boolean))].sort();
+const opsiKecamatan = v => { const k = kecamatanku(); return k.length > 1 ? `<optgroup label="Per kecamatan">${k.map(n => `<option value="k:${esc(n)}" ${v === "k:" + n ? "selected" : ""}>Kec. ${esc(n)}</option>`).join("")}</optgroup>` : ""; };
+const labelSemua = () => S.user.peran === "pengawas" ? "Semua sekolah binaan" : "Semua sekolah";
+// Admin dan Dinas melihat semua sekolah, pengawas dan UPTD hanya sekolah dalam wilayahnya
+const sekolahku = () => ["pengawas", "uptd"].includes(S.user.peran) ? S.sekolah.filter(s => (S.user.binaan || []).includes(s.id)) : S.sekolah;
 const kelompok = daftar => {
   const lepas = daftar.filter(s => !gugusOf(s.gugusId));
   return [...S.gugus.map(g => ({ g, nama: namaGugus(g), sek: daftar.filter(s => s.gugusId === g.id) })), ...[...new Set(lepas.map(s => s.kecamatan || ""))].sort().map(k => ({ g: null, nama: `Belum masuk gugus${k ? ", Kec. " + k : ""}`, sek: lepas.filter(s => (s.kecamatan || "") === k) }))].filter(k => k.sek.length);
 };
 const opsiSekolah = (daftar, pilih) => kelompok(daftar).map(k => `<optgroup label="${esc(k.nama)}">${k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === pilih ? "selected" : ""}>${esc(s.nama)}</option>`).join("")}</optgroup>`).join("");
 const opsiGugus = (pilih, daftar) => (daftar || S.gugus).map(g => `<option value="${esc(g.id)}" ${g.id === pilih ? "selected" : ""}>${esc(namaGugus(g))}</option>`).join("");
-const labelGugus = () => { const u = S.user, ids = u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId], n = ids.map(gugusOf).filter(Boolean).map(g => g.nama); return n.length ? n.join(", ") : S.setelan.namaGugus; };
-const TANPA_BINAAN = `<div class="kartu kosong">Anda belum punya sekolah binaan. Minta admin menentukan gugus binaan di menu Pengguna.</div>`;
+const labelGugus = () => { const u = S.user; if (u.peran === "uptd") return `UPTD Kec. ${u.kecamatan || "-"}`; if (u.peran === "dinas") return "Dinas Pendidikan"; const ids = u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId], n = ids.map(gugusOf).filter(Boolean).map(g => g.nama); return n.length ? n.join(", ") : S.setelan.namaGugus; };
+const TANPA_BINAAN = `<div class="kartu kosong">Belum ada sekolah yang bisa dipantau. Minta admin memeriksa akun Anda di menu Pengguna dan memasukkan sekolahnya di menu Sekolah.</div>`;
 // Tanpa daftar sekolah: satu kueri untuk semua. Dengan daftar: satu kueri per sekolah binaan, lalu digabung.
 const subSekolah = (k, w, ids, cb) => { if (!ids) return sub(k, w, cb); const m = {}; ids.forEach(id => sub(k, { ...w, sekolahId: id }, r => { m[id] = r; if (Object.keys(m).length === ids.length) cb(Object.values(m).flat()); })); };
 const listSekolah = async (k, w, ids) => ids ? (await Promise.all(ids.map(id => db.list(k, { ...w, sekolahId: id })))).flat() : db.list(k, w);
@@ -545,6 +551,8 @@ const MENU = {
   guru: [["beranda", "Beranda", "rumah"], ["riwayat", "Riwayat", "riwayat"], ["izin", "Izin", "surat"], ["kalender", "Kalender", "kalender"], ["profil", "Profil", "orang"]],
   get staf() { return this.guru; },
   kepsek: [["pantauan", "Pantauan", "pantau"], ["beranda", "Absen Saya", "kamera"], ["persetujuan", "Izin", "surat"], ["rekap", "Rekap", "tabel"], ["asn", "Data ASN", "kartu", 1], ["kalender", "Kalender", "kalender"], ["profil", "Profil", "orang"]],
+  uptd: [["gugus", "Pantauan", "pantau"], ["pantauan", "Sekolah", "sekolah"], ["rekap", "Rekap", "tabel"], ["asn", "Data ASN", "kartu"], ["kalender", "Kalender", "kalender"], ["profil", "Profil", "orang"]],
+  get dinas() { return this.uptd; },
   pengawas: [["gugus", "Gugus", "pantau"], ["pantauan", "Sekolah", "sekolah"], ["izinKepsek", "Izin", "surat"], ["rekap", "Rekap", "tabel"], ["asn", "Data ASN", "kartu", 1], ["kalender", "Kalender", "kalender"], ["profil", "Profil", "orang"]],
   admin: [["gugus", "Dasbor", "pantau"], ["sekolah", "Sekolah", "sekolah"], ["pengguna", "Pengguna", "orangs"], ["asn", "Data ASN", "kartu", 1], ["jadwal", "Jadwal", "riwayat"], ["kalender", "Kalender", "kalender", 1], ["rekap", "Rekap", "tabel"], ["setelan", "Setelan", "atur"]]
 };
@@ -584,7 +592,7 @@ function layarMasuk(galat) {
       <label class="f"><span>Password</span><input name="sandi" type="password" autocomplete="current-password"></label>
       <label class="cek"><input type="checkbox" id="lihat">Tampilkan password</label><button class="btn utama penuh">Masuk</button></form>
     ${IS_PREVIEW ? `<div class="demo"><b>Mode Preview.</b> Data hanya contoh dan hilang saat halaman dimuat ulang. Masuk cepat (password demo1234):<br>
-      <button class="btn mini" data-demo="guru01">Guru</button><button class="btn mini" data-demo="kepsek01">Kepsek</button><button class="btn mini" data-demo="pengawas01">Pengawas</button><button class="btn mini" data-demo="admin@demo.id">Admin</button></div>` : ""}
+      <button class="btn mini" data-demo="guru01">Guru</button><button class="btn mini" data-demo="kepsek01">Kepsek</button><button class="btn mini" data-demo="pengawas01">Pengawas</button><button class="btn mini" data-demo="uptd01">UPTD</button><button class="btn mini" data-demo="dinas01">Dinas</button><button class="btn mini" data-demo="admin@demo.id">Admin</button></div>` : ""}
   </div></div>`;
   const f = $("#fm"), kolomId = f.elements.id;
   $("#lihat").onchange = e => { f.sandi.type = e.target.checked ? "text" : "password"; };
@@ -615,9 +623,9 @@ function mulaiSesi(u) {
     db.dengarDok("pengaturan", "umum", d => { S.adaSetelan = !!d; S.setelan = { ...setelanBawaan(), ...(d || {}) }; segar(); })
   ];
   const urutGugus = (a, b) => String(a.kecamatan).localeCompare(String(b.kecamatan), "id") || String(a.nama).localeCompare(String(b.nama), "id", { numeric: true });
-  // Admin membaca semua sekolah. Peran lain hanya membaca sekolah dan gugusnya sendiri agar hemat kuota Firestore.
+  // Admin dan Dinas membaca semua sekolah. Peran lain hanya membaca sekolah dan gugusnya sendiri agar hemat kuota Firestore.
   let ikuti = () => {};
-  if (u.peran === "admin") subsTetap.push(db.dengar("gugus", {}, r => { S.gugus = r.sort(urutGugus); segar(); }), db.dengar("sekolah", {}, r => { S.sekolah = r.sort(urutNama); segar(); }));
+  if (seKabupaten(u)) subsTetap.push(db.dengar("gugus", {}, r => { S.gugus = r.sort(urutGugus); segar(); }), db.dengar("sekolah", {}, r => { S.sekolah = r.sort(urutNama); segar(); }));
   else {
     const lepas = { sekolah: {}, gugus: {} }, isi = { sekolah: {}, gugus: {} };
     const atur = (k, ids) => {
@@ -627,7 +635,7 @@ function mulaiSesi(u) {
       if (buang) susun(k);
     };
     const susun = k => { S[k] = Object.values(isi[k]).sort(k === "gugus" ? urutGugus : urutNama); if (k === "sekolah") atur("gugus", [...(S.user ? S.user.gugusIds || [] : []), ...S.sekolah.map(s => s.gugusId)]); segar(); };
-    ikuti = d => { atur("sekolah", d.peran === "pengawas" ? d.binaan || [] : [d.sekolahId]); atur("gugus", [...(d.gugusIds || []), ...S.sekolah.map(s => s.gugusId)]); };
+    ikuti = d => { atur("sekolah", pemantau(d) ? d.binaan || [] : [d.sekolahId]); atur("gugus", [...(d.gugusIds || []), ...S.sekolah.map(s => s.gugusId)]); };
     subsTetap.push(() => ["sekolah", "gugus"].forEach(k => Object.values(lepas[k]).forEach(f => f()))); ikuti(u);
   }
   if (u.peran !== "admin") subsTetap.push(db.dengarDok("pengguna", u.id, d => { // gugus binaan yang diubah admin langsung berlaku
@@ -665,7 +673,7 @@ async function muatFoto(sid) { // foto profil satu sekolah
 const blokProfil = (u, isi) => `<div class="sampul"></div><div class="isiP"><div class="foto">${ava(u)}<button type="button" class="gantif" data-gantifoto aria-label="Ganti foto profil">${ik("kamera")}</button></div><h2>${esc(u.nama)}</h2><span class="cip">${PERAN[u.peran]}</span>${isi}</div>`;
 function gantiFoto() {
   const u = S.user, sentuh = matchMedia("(pointer:coarse)").matches;
-  const d = dialog("Foto profil", `<div id="p1"><div style="text-align:center;margin-bottom:16px" class="pfk"><div class="foto">${ava(u)}</div></div><label class="btn utama penuh" style="margin-bottom:10px">${ik("orang")}Pilih dari galeri<input type="file" accept="image/*" id="fg" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label>${sentuh ? `<label class="btn penuh" style="margin-bottom:10px">${ik("kamera")}Ambil dengan kamera<input type="file" accept="image/*" capture="user" id="fc" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label>` : ""}${fotoSah(S.foto[u.id]) ? `<button type="button" class="btn bahaya penuh" id="fh">Hapus foto profil</button>` : ""}<p class="kecil redup" style="margin-top:12px">${u.peran === "admin" ? "Foto ini hanya terlihat di akun Anda." : u.peran === "pengawas" ? "Foto ini terlihat oleh Anda dan admin." : "Foto ini terlihat oleh kepala sekolah, pengawas, dan admin."}</p></div>
+  const d = dialog("Foto profil", `<div id="p1"><div style="text-align:center;margin-bottom:16px" class="pfk"><div class="foto">${ava(u)}</div></div><label class="btn utama penuh" style="margin-bottom:10px">${ik("orang")}Pilih dari galeri<input type="file" accept="image/*" id="fg" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label>${sentuh ? `<label class="btn penuh" style="margin-bottom:10px">${ik("kamera")}Ambil dengan kamera<input type="file" accept="image/*" capture="user" id="fc" style="position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0"></label>` : ""}${fotoSah(S.foto[u.id]) ? `<button type="button" class="btn bahaya penuh" id="fh">Hapus foto profil</button>` : ""}<p class="kecil redup" style="margin-top:12px">${u.peran === "admin" ? "Foto ini hanya terlihat di akun Anda." : pemantau(u) ? "Foto ini terlihat oleh Anda dan admin." : "Foto ini terlihat oleh kepala sekolah, pengawas, dan admin."}</p></div>
     <div id="p2" hidden><canvas class="potong" width="384" height="384" aria-label="Geser foto untuk mengatur posisi"></canvas><label class="f"><span>Perbesar</span><input type="range" id="zm" min="1" max="4" step="0.01" value="1"></label><p class="kecil redup" style="margin-bottom:12px">Geser foto untuk mengatur posisinya.</p><div class="aksi"><button type="button" class="btn" id="pl">Pilih foto lain</button><button type="button" class="btn utama" id="sf">Simpan foto</button></div></div>`), q = x => $(x, d.el), c = q("canvas"), x = c.getContext("2d");
   let im = null, z = 1, px = 0, py = 0, seret = null;
   const lukis = (ctx, n) => { const k = n / Math.min(im.naturalWidth, im.naturalHeight) * z, w = im.naturalWidth * k, h = im.naturalHeight * k, mx = (w - n) / 2, my = (h - n) / 2; px = Math.max(-mx / n, Math.min(mx / n, px)); py = Math.max(-my / n, Math.min(my / n, py)); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, n, n); ctx.drawImage(im, (n - w) / 2 + px * n, (n - h) / 2 + py * n, w, h); };
@@ -931,7 +939,7 @@ V.izinKepsek = el => {
   subSekolah("izin", {}, ids, x => { r = x.filter(z => z.peran === "kepsek").sort(urutBaru); g(); });
 };
 
-const pegawai = r => r.filter(u => u.aktif && u.peran !== "pengawas");
+const pegawai = r => r.filter(u => u.aktif && !pemantau(u));
 function hitung(users, tgl, ab, iz) {
   const h = { hadir: 0, telat: 0, izin: 0, belum: 0, total: users.length };
   users.forEach(u => { const s = statusHari(u, tgl, ab, iz); if (s.a) { h.hadir++; if (nilai(s.a).telat) h.telat++; } else if (s.z) h.izin++; else if (["belum", "alpa"].includes(s.kode)) h.belum++; });
@@ -950,7 +958,7 @@ V.pantauan = el => {
   };
   const g = S.gambar = () => {
     if (banyak) { const p = $("#ps"); const sk = sekolahku(); if (sid && S.sekolah.length && !sk.some(s => s.id === sid)) sid = ""; if (!sid && sk.length) { sid = sk[0].id; muat(); } p.innerHTML = opsiSekolah(sk, sid); p.hidden = !sk.length; }
-    $("#ns").textContent = sid ? namaSekolah(sid) : ""; $("#gs").textContent = sid ? namaGugus(gugusOf((sekolahOf(sid) || {}).gugusId)) : ""; if (!sid) { $("#hs").innerHTML = u.peran === "pengawas" ? TANPA_BINAAN : `<div class="kartu kosong">Belum ada data sekolah</div>`; return; } if (!us || !ab || !iz) return;
+    $("#ns").textContent = sid ? namaSekolah(sid) : ""; $("#gs").textContent = sid ? namaGugus(gugusOf((sekolahOf(sid) || {}).gugusId)) : ""; if (!sid) { $("#hs").innerHTML = pemantau(u) ? TANPA_BINAAN : `<div class="kartu kosong">Belum ada data sekolah</div>`; return; } if (!us || !ab || !iz) return;
     $("#hs").innerHTML = ketLibur(tgl) + kotakStat(hitung(us, tgl, ab, iz), tgl) + `<section class="kartu"><h2>${tglPanjang(tgl)}</h2>${us.map(x => {
       const s = statusHari(x, tgl, ab, iz), ket = { izin: ["b", "Izin"], sakit: ["b", "Sakit"], dinas: ["b", "Dinas"], alpa: ["m", "Tanpa keterangan"], belum: ["", "Belum absen"] }[s.kode];
       const i = `${ava(x)}<div class="isiB"><b>${esc(x.nama)}</b>${s.a ? `<span class="angka redup">Hadir ${jam(s.a.hadir)}, pulang ${jam(s.a.pulang)}</span><div class="cips">${cipAbsen(s.a, tgl)}</div>` : `<span class="redup kecil">${PERAN[x.peran]}</span>`}</div>`;
@@ -964,23 +972,24 @@ V.pantauan = el => {
 };
 
 V.gugus = el => {
-  let us, ab, iz, pws = [], tgl = hariIni(), gid = ""; const admin = S.user.peran === "admin";
+  let us, ab, iz, pws = [], tgl = hariIni(), gid = ""; const admin = S.user.peran === "admin", luas = seKabupaten(S.user), pw = S.user.peran === "pengawas";
   el.innerHTML = `<div class="kepala"><div><h2 id="ng"></h2><p class="kecil redup" id="kg"></p></div><div class="aksi"><select id="pg" aria-label="Gugus"></select><input type="date" id="tg" aria-label="Tanggal" value="${tgl}" max="${tgl}"></div></div><div id="hs"><div class="kosong">Memuat data...</div></div>`;
   const muat = () => {
-    subsView.forEach(f => f()); subsView = []; us = ab = iz = null; const ids = admin ? null : S.user.binaan || []; if (ids && !ids.length) return;
+    subsView.forEach(f => f()); subsView = []; us = ab = iz = null; const ids = luas ? null : S.user.binaan || []; if (ids && !ids.length) return;
     subSekolah("pengguna", {}, ids, r => { us = pegawai(r); pws = r.filter(x => x.aktif && x.peran === "pengawas"); g(); }); subSekolah("absensi", { tanggal: tgl }, ids, r => { ab = r; g(); }); subSekolah("izin", { tahun: tgl.slice(0, 4) }, ids, r => { iz = r; g(); });
   };
   const g = S.gambar = () => {
-    const gs = admin ? S.gugus : S.gugus.filter(x => (S.user.gugusIds || []).includes(x.id)); if (gid && !gs.some(x => x.id === gid)) gid = "";
-    $("#pg").hidden = gs.length < 2; $("#pg").innerHTML = `<option value="">Semua gugus${admin ? "" : " binaan"}</option>` + opsiGugus(gid, gs);
-    const sek = sekolahku().filter(s => s.aktif && (!gid || s.gugusId === gid));
-    $("#ng").textContent = gid ? gugusOf(gid).nama : admin ? S.setelan.namaGugus : "Sekolah binaan"; $("#kg").textContent = `${gid ? 1 : gs.length} gugus, ${sek.length} SD, ${S.setelan.kabupaten}`;
-    if (!admin && !(S.user.binaan || []).length) { $("#hs").innerHTML = TANPA_BINAAN; return; } if (!us || !ab || !iz) return;
-    const dalam = us.filter(x => sek.some(s => s.id === x.sekolahId)), tunggu = iz.filter(z => z.peran === "kepsek" && z.status === "menunggu" && !(admin && pws.some(p => (p.binaan || []).includes(z.sekolahId)))); // admin hanya menangani sekolah yang belum punya pengawas
+    const gs = pw ? S.gugus.filter(x => (S.user.gugusIds || []).includes(x.id)) : S.gugus; if (gid && !(gid[0] === "k" ? kecamatanku().includes(gid.slice(2)) : gs.some(x => "g:" + x.id === gid))) gid = "";
+    const ok = opsiKecamatan(gid); $("#pg").hidden = gs.length < 2 && !ok; $("#pg").innerHTML = `<option value="">${pw ? "Semua gugus binaan" : "Semua sekolah"}</option>${ok}` + (gs.length ? `<optgroup label="Per gugus">${gs.map(x => `<option value="g:${esc(x.id)}" ${"g:" + x.id === gid ? "selected" : ""}>${esc(namaGugus(x))}</option>`).join("")}</optgroup>` : "");
+    const pilih = gid ? new Set(sekolahKelompok(gid)) : null, sek = sekolahku().filter(s => s.aktif && (!pilih || pilih.has(s.id)));
+    $("#ng").textContent = gid ? namaKelompok(gid) : admin ? S.setelan.namaGugus : pw ? "Sekolah binaan" : labelGugus(); $("#kg").textContent = `${gid ? new Set(sek.map(s => s.gugusId).filter(gugusOf)).size : gs.length} gugus, ${sek.length} SD, ${S.setelan.kabupaten}`;
+    if (!luas && !(S.user.binaan || []).length) { $("#hs").innerHTML = TANPA_BINAAN; return; } if (!us || !ab || !iz) return;
+    const dalam = us.filter(x => sek.some(s => s.id === x.sekolahId)), tunggu = !admin && !pw ? [] : iz.filter(z => z.peran === "kepsek" && z.status === "menunggu" && !(admin && pws.some(p => (p.binaan || []).includes(z.sekolahId)))); // admin hanya menangani sekolah yang belum punya pengawas
     $("#hs").innerHTML = (admin && !S.adaSetelan ? `<div class="pita">Jam kerja belum disimpan. Buka menu Jadwal lalu simpan agar guru bisa absen.</div>` : "") + ketLibur(tgl) + kotakStat(hitung(dalam, tgl, ab, iz), tgl) +
       (tunggu.length ? `<section class="kartu"><h2>Izin kepala sekolah menunggu</h2>${admin ? `<p class="kecil redup">Sekolah ini belum punya pengawas binaan, jadi diputuskan oleh admin.</p>` : ""}${tunggu.map(barisPutusan).join("")}</section>` : "") +
-      (kelompok(sek.filter(s => gugusOf(s.gugusId) || us.some(x => x.sekolahId === s.id))).map(k => { const hg = hitung(us.filter(x => k.sek.some(s => s.id === x.sekolahId)), tgl, ab, iz); return `<section class="kartu"><h2>${esc(k.nama)}</h2><p class="kecil redup" style="margin-bottom:6px">${k.sek.length} SD, ${hg.hadir} dari ${hg.total} pegawai hadir</p>${k.sek.map(s => { const h = hitung(us.filter(x => x.sekolahId === s.id), tgl, ab, iz); return `<button class="baris" data-sk="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="kecil redup">${h.hadir} dari ${h.total} hadir, ${h.telat} terlambat, ${h.izin} izin/sakit/dinas, ${h.belum} ${tgl < hariIni() ? "alpa" : "belum absen"}</span><div class="rel"><i style="width:${h.total ? h.hadir / h.total * 100 : 0}%"></i></div></div>${ik("panah")}</button>`; }).join("")}</section>`; }).join("") || `<div class="kartu kosong">Belum ada data sekolah</div>`);
-    pasangPutusan(el); el.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => buka("pantauan", { sid: b.dataset.sk, tgl }));
+      (kecamatanku().length > 1 && !gid ? `<section class="kartu"><h2 style="margin-bottom:10px">Per kecamatan</h2><div class="tbl"><table><thead><tr><th>Kecamatan</th><th class="n">SD</th><th class="n">Pegawai</th><th class="n">Hadir</th><th class="n">Terlambat</th><th class="n">Izin/dinas</th><th class="n">${tgl < hariIni() ? "Alpa" : "Belum absen"}</th></tr></thead><tbody>${kecamatanku().map(k => { const q = sek.filter(s => kecSekolah(s) === k), id = new Set(q.map(s => s.id)), h = hitung(dalam.filter(x => id.has(x.sekolahId)), tgl, ab, iz); return `<tr><td><button class="tautan" data-kc2="${esc(k)}">${esc(k)}</button></td>${[q.length, h.total, h.hadir, h.telat, h.izin, h.belum].map(n => `<td class="n angka">${n}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div></section>` : "") +
+      (kelompok(sek.filter(s => gugusOf(s.gugusId) || us.some(x => x.sekolahId === s.id))).map(k => { const hg = hitung(us.filter(x => k.sek.some(s => s.id === x.sekolahId)), tgl, ab, iz); return `<section class="kartu"><h2>${esc(k.nama)}</h2><p class="kecil redup" style="margin-bottom:6px">${k.sek.length} SD, ${hg.hadir} dari ${hg.total} pegawai hadir</p>${k.sek.map(s => { const h = hitung(us.filter(x => x.sekolahId === s.id), tgl, ab, iz); return `<button class="baris" data-sk="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="kecil redup">${h.hadir} dari ${h.total} hadir, ${h.telat} terlambat, ${h.izin} izin/sakit/dinas, ${h.belum} ${tgl < hariIni() ? "alpa" : "belum absen"}</span><div class="rel"><i style="width:${h.total ? h.hadir / h.total * 100 : 0}%"></i></div></div>${ik("panah")}</button>`; }).join("")}</section>`; }).join("") || `<div class="kartu kosong">Belum ada sekolah yang punya pegawai terdaftar</div>`);
+    pasangPutusan(el); el.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => buka("pantauan", { sid: b.dataset.sk, tgl })); el.querySelectorAll("[data-kc2]").forEach(b => b.onclick = () => { gid = "k:" + b.dataset.kc2; g(); $(".gulir").scrollTop = 0; });
   };
   $("#tg").onchange = e => { if (e.target.value) { tgl = e.target.value; muat(); } }; $("#pg").onchange = e => { gid = e.target.value; g(); }; g(); muat();
 };
@@ -989,16 +998,16 @@ V.gugus = el => {
 const KOLOM = [["hari", "Hari kerja"], ["hadir", "Hadir"], ["telat", "Terlambat"], ["menitTelat", "Menit terlambat"], ["cepat", "Pulang cepat"], ["tanpaPulang", "Tidak absen pulang"], ["izin", "Izin"], ["sakit", "Sakit"], ["dinas", "Dinas"], ["alpa", "Alpa"]];
 V.rekap = el => {
   const u = S.user, banyak = u.peran !== "kepsek", admin = u.peran === "admin"; let bulan = hariIni().slice(0, 7), sid = banyak ? "" : u.sekolahId, us, ab, iz, pws = [], lap = [], sar = [], kpCache = null, data = [], ke = 0; // sid: "" semua, "g:<id>" satu gugus, atau id sekolah
-  el.innerHTML = `<div class="kepala"><h2 id="jr"></h2><div class="aksi">${banyak ? `<select id="ps" aria-label="Sekolah"></select>` : ""}<input type="month" id="bl" aria-label="Bulan" value="${bulan}" max="${bulan}">${u.peran !== "pengawas" ? `<button class="btn mini" id="aur">Atur urutan</button>` : ""}<button class="btn mini" id="csv" disabled>Unduh Excel (CSV)</button><button class="btn mini" id="ctk" disabled>Cetak ringkasan</button>${admin ? `<button class="btn mini bahaya" id="hrk">Hapus rekap</button>` : ""}</div></div><section class="kartu" id="lp"></section><div id="hs"></div>`;
-  const gugusPilih = () => sid.startsWith("g:") ? sid.slice(2) : "";
-  const lingkup = () => gugusPilih() ? sekolahku().filter(s => s.gugusId === gugusPilih()).map(s => s.id) : sid ? [sid] : admin ? null : u.binaan || [];
-  const namaLingkup = () => gugusPilih() ? namaGugus(gugusOf(gugusPilih())) : sid ? namaSekolah(sid) : admin ? S.setelan.namaGugus : "sekolah binaan " + labelGugus();
+  el.innerHTML = `<div class="kepala"><h2 id="jr"></h2><div class="aksi">${banyak ? `<select id="ps" aria-label="Sekolah"></select>` : ""}<input type="month" id="bl" aria-label="Bulan" value="${bulan}" max="${bulan}">${!pemantau(u) ? `<button class="btn mini" id="aur">Atur urutan</button>` : ""}<button class="btn mini" id="csv" disabled>Unduh Excel (CSV)</button><button class="btn mini" id="ctk" disabled>Cetak ringkasan</button>${admin ? `<button class="btn mini bahaya" id="hrk">Hapus rekap</button>` : ""}</div></div><section class="kartu" id="lp"></section><div id="hs"></div>`;
+  const gugusPilih = () => kelompokId(sid) ? sid : "";
+  const lingkup = () => gugusPilih() ? sekolahKelompok(sid) : sid ? [sid] : seKabupaten(u) ? null : u.binaan || [];
+  const namaLingkup = () => gugusPilih() ? namaKelompok(sid) : sid ? namaSekolah(sid) : seKabupaten(u) ? S.setelan.namaGugus : u.peran === "uptd" ? `SD Kecamatan ${u.kecamatan}` : "sekolah binaan " + labelGugus();
   const muat = async () => {
     const n = ++ke, ids = lingkup(); us = null; kpCache = null; $("#lp").innerHTML = ""; $("#hs").innerHTML = `<div class="kosong">Memuat data...</div>`; $("#csv").disabled = $("#ctk").disabled = true;
     try { const r = await Promise.all([listSekolah("pengguna", {}, ids), listSekolah("absensi", { bulan }, ids), listSekolah("izin", { tahun: bulan.slice(0, 4) }, ids), db.list("pengguna", { peran: "pengawas" }).catch(() => []), listSekolah("laporan_bulanan", { bulan }, ids).catch(() => []), listSekolah("sarana", {}, ids).catch(() => [])]); if (n !== ke || S.view !== "rekap") return; [us, ab, iz, pws, lap, sar] = r; g(); } catch (e) { if (n === ke && $("#hs")) $("#hs").innerHTML = `<div class="galat">${esc(pesanGalat(e))}</div>`; }
   };
   const g = S.gambar = () => {
-    if (banyak) $("#ps").innerHTML = `<option value="">Semua ${admin ? "sekolah" : "sekolah binaan"}</option>` + kelompok(sekolahku()).map(k => (k.g ? `<option value="g:${esc(k.g.id)}" ${sid === "g:" + k.g.id ? "selected" : ""}>${esc(namaGugus(k.g))}</option>` : "") + k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === sid ? "selected" : ""}>&nbsp;&nbsp;&nbsp;${esc(s.nama)}</option>`).join("")).join("");
+    if (banyak) $("#ps").innerHTML = `<option value="">${labelSemua()}</option>` + opsiKecamatan(sid) + kelompok(sekolahku()).map(k => (k.g ? `<option value="g:${esc(k.g.id)}" ${sid === "g:" + k.g.id ? "selected" : ""}>${esc(namaGugus(k.g))}</option>` : "") + k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === sid ? "selected" : ""}>&nbsp;&nbsp;&nbsp;${esc(s.nama)}</option>`).join("")).join("");
     $("#jr").textContent = namaBulan(bulan); if (!us) return;
     const hr = (S.setelan.hapusRekap || {})[bulan] || {}, ids = lingkup(), pernah = hr["*"] || (ids || S.sekolah.map(s => s.id)).some(i => hr[i]);
     data = pegawai(us).map(x => ({ u: x, r: rekapSatu(x, bulan, ab, iz) })).sort((a, b) => namaSekolah(a.u.sekolahId).localeCompare(namaSekolah(b.u.sekolahId)) || urutPegawai(a.u, b.u));
@@ -1029,10 +1038,10 @@ V.rekap = el => {
     const baris = (j, ket, lain = "") => `<div class="baris lapb"><div class="isiB"><b>${JENIS_LAP[j]}</b><span class="kecil redup">${ket}</span></div><div class="aksi">${lain}<button class="btn mini" data-lihat="${j}" ${adaIsi[j]() ? "" : "disabled"}>Lihat</button><button class="btn mini utama" data-cetak="${j}" ${j === "hadir" ? 'id="cdh"' : ""} ${adaIsi[j]() ? "" : "disabled"}>Cetak</button></div></div>`;
     $("#lp").innerHTML = `<div class="kepala" style="margin-bottom:6px"><div><h2>Laporan siap cetak</h2><p class="kecil redup">${esc(namaLingkup())}, ${namaBulan(bulan)}</p></div><button class="btn mini utama" data-cetak="semua" ${adaIsi.semua() ? "" : "disabled"}>Cetak semua</button></div>
       ${baris("hadir", `Format PEG 17.a, ${data.length} pegawai`)}
-      ${baris("siswa", satu() ? (isiLap ? "Keadaan siswa sudah diisi" : "Keadaan siswa belum diisi, cetakannya masih kosong") : `${isiLap} dari ${total} sekolah sudah mengisi keadaan siswa`, u.peran !== "pengawas" ? `<button class="btn mini" id="isl">${satu() && isiLap ? "Ubah data" : "Isi data"}</button>` : "")}
+      ${baris("siswa", satu() ? (isiLap ? "Keadaan siswa sudah diisi" : "Keadaan siswa belum diisi, cetakannya masih kosong") : `${isiLap} dari ${total} sekolah sudah mengisi keadaan siswa`, !pemantau(u) ? `<button class="btn mini" id="isl">${satu() && isiLap ? "Ubah data" : "Isi data"}</button>` : "")}
       ${baris("ptk", `${data.length - tendik()} kepala sekolah dan guru`)}
       ${baris("tendik", tendik() ? `${tendik()} staf administrasi` : "Belum ada staf administrasi")}
-      ${["ruang", "barang"].map(j => { const n = sekSar(j).filter(i => (isiSar(i) || {})[j]).length; return baris(j, satu() ? (n ? "Sudah diisi" : "Belum diisi, cetakannya masih kosong") : `${n} dari ${total} sekolah sudah mengisi`, u.peran !== "pengawas" ? `<button class="btn mini" data-isar="${j}">${satu() && n ? "Ubah data" : "Isi data"}</button>` : ""); }).join("")}`;
+      ${["ruang", "barang"].map(j => { const n = sekSar(j).filter(i => (isiSar(i) || {})[j]).length; return baris(j, satu() ? (n ? "Sudah diisi" : "Belum diisi, cetakannya masih kosong") : `${n} dari ${total} sekolah sudah mengisi`, !pemantau(u) ? `<button class="btn mini" data-isar="${j}">${satu() && n ? "Ubah data" : "Isi data"}</button>` : ""); }).join("")}`;
     $("#lp").querySelectorAll("[data-isar]").forEach(b => b.onclick = () => { if (!satu()) return roti("Pilih satu sekolah lebih dulu.", true); const i = sid; (b.dataset.isar === "ruang" ? formRuang : formBarang)(sekolahOf(i) || { id: i, nama: "-" }, isiSar(i), x => { sar = [...sar.filter(q => q.sekolahId !== i), x]; if (S.view === "rekap" && us) kartuLaporan(); }); });
     $("#lp").querySelectorAll("[data-cetak]").forEach(b => b.onclick = () => cetakLap(b.dataset.cetak)); $("#lp").querySelectorAll("[data-lihat]").forEach(b => b.onclick = () => lihatLap(b.dataset.lihat));
     if ($("#isl")) $("#isl").onclick = e => { if (!satu()) return roti("Pilih satu sekolah lebih dulu.", true); const b = bulan, i = sid; kerja(e.currentTarget, async () => { await formSiswa(sekolahOf(i) || { id: i, nama: "-" }, b, lap.find(l => l.sekolahId === i), x => { lap = [...lap.filter(l => l.sekolahId !== i), x]; if (S.view === "rekap" && bulan === b && us) kartuLaporan(); }); }); };
@@ -1248,17 +1257,17 @@ function formAsn(u, k, selesai) {
 V.asn = el => {
   const u = S.user, admin = u.peran === "admin", banyak = u.peran !== "kepsek"; let sid = banyak ? "" : u.sekolahId, saring = "", cari = "", us = null, kp = new Map(), ke = 0;
   el.innerHTML = `<div class="kepala"><div><h2 id="ns"></h2><p class="kecil redup">Pegawai ASN terdiri dari PNS dan PPPK.</p></div><div class="aksi"><button class="btn mini" id="csv" disabled>Unduh Excel (CSV)</button><button class="btn mini utama" id="ctk" disabled>Cetak data PTK</button></div></div><div class="aksi" style="margin-bottom:14px">${banyak ? `<select id="ps" aria-label="Sekolah"></select>` : ""}<select id="st" aria-label="Status"><option value="">Semua status</option><option>PNS</option><option>PPPK</option><option value="PPPK-PW">PPPK Paruh Waktu</option><option>Non-ASN</option><option value="?">Belum diisi</option></select><input id="cr" type="search" placeholder="Cari nama" aria-label="Cari nama"></div><div id="hs"></div>`;
-  const gugusPilih = () => sid.startsWith("g:") ? sid.slice(2) : "", lingkup = () => gugusPilih() ? sekolahku().filter(s => s.gugusId === gugusPilih()).map(s => s.id) : sid ? [sid] : admin ? null : u.binaan || [];
-  const namaLingkup = () => gugusPilih() ? namaGugus(gugusOf(gugusPilih())) : sid ? namaSekolah(sid) : admin ? S.setelan.kabupaten : "Sekolah binaan";
+  const gugusPilih = () => kelompokId(sid) ? sid : "", lingkup = () => gugusPilih() ? sekolahKelompok(sid) : sid ? [sid] : seKabupaten(u) ? null : u.binaan || [];
+  const namaLingkup = () => gugusPilih() ? namaKelompok(sid) : sid ? namaSekolah(sid) : seKabupaten(u) ? S.setelan.kabupaten : u.peran === "uptd" ? `SD Kecamatan ${u.kecamatan}` : "Sekolah binaan";
   const muat = async () => {
     const n = ++ke, ids = lingkup(); us = null; $("#hs").innerHTML = `<div class="kosong">Memuat data...</div>`; $("#csv").disabled = $("#ctk").disabled = true;
-    try { const [a, b] = await Promise.all([listSekolah("pengguna", {}, ids), listSekolah("kepegawaian", {}, ids)]); if (n !== ke || S.view !== "asn") return; us = a.filter(x => x.aktif && (x.peran !== "pengawas" || !ids)).sort((p, q) => namaSekolah(p.sekolahId).localeCompare(namaSekolah(q.sekolahId)) || urutPegawai(p, q)); kp = new Map(b.map(x => [x.id, x])); g(); if (sid && !gugusPilih()) muatFoto(sid); }
+    try { const [a, b] = await Promise.all([listSekolah("pengguna", {}, ids), listSekolah("kepegawaian", {}, ids)]); if (n !== ke || S.view !== "asn") return; us = a.filter(x => x.aktif && (!pemantau(x) || (!ids && x.peran === "pengawas"))).sort((p, q) => namaSekolah(p.sekolahId).localeCompare(namaSekolah(q.sekolahId)) || urutPegawai(p, q)); kp = new Map(b.map(x => [x.id, x])); g(); if (sid && !gugusPilih()) muatFoto(sid); }
     catch (e) { if (n === ke && $("#hs")) $("#hs").innerHTML = `<div class="galat">${esc(pesanGalat(e))}</div>`; }
   };
   const jumlah = l => { const j = { PNS: 0, PPPK: 0, "Non-ASN": 0, "?": 0 }; l.forEach(x => { const st = (kp.get(x.id) || {}).status || "?"; j[pppk(st) ? "PPPK" : st]++; }); return j; };
   const g = S.gambar = () => {
-    if (banyak) $("#ps").innerHTML = `<option value="">Semua ${admin ? "sekolah" : "sekolah binaan"}</option>` + kelompok(sekolahku()).map(k => (k.g ? `<option value="g:${esc(k.g.id)}" ${sid === "g:" + k.g.id ? "selected" : ""}>${esc(k.nama)}</option>` : "") + k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === sid ? "selected" : ""}>&nbsp;&nbsp;&nbsp;${esc(s.nama)}</option>`).join("")).join("");
-    $("#ns").textContent = namaLingkup(); if (!us) return; if (u.peran === "pengawas" && !(u.binaan || []).length) { $("#hs").innerHTML = TANPA_BINAAN; return; }
+    if (banyak) $("#ps").innerHTML = `<option value="">${labelSemua()}</option>` + opsiKecamatan(sid) + kelompok(sekolahku()).map(k => (k.g ? `<option value="g:${esc(k.g.id)}" ${sid === "g:" + k.g.id ? "selected" : ""}>${esc(k.nama)}</option>` : "") + k.sek.map(s => `<option value="${esc(s.id)}" ${s.id === sid ? "selected" : ""}>&nbsp;&nbsp;&nbsp;${esc(s.nama)}</option>`).join("")).join("");
+    $("#ns").textContent = namaLingkup(); if (!us) return; if (!seKabupaten(u) && banyak && !(u.binaan || []).length) { $("#hs").innerHTML = TANPA_BINAAN; return; }
     const j = jumlah(us), t = us.filter(x => { const st = (kp.get(x.id) || {}).status || "?"; return (!saring || st === saring || (saring === "PPPK" && pppk(st))) && x.nama.toLowerCase().includes(cari); }), gol = {}; us.forEach(x => { const k = kp.get(x.id); if (k && k.golongan) gol[k.golongan] = (gol[k.golongan] || 0) + 1; });
     const hari = hariIni(), dekat = (tg, bln) => tg && tg >= hari && bulanAntara(hari, tg) < bln, ingat = us.flatMap(x => { const k = kp.get(x.id) || {}; return [dekat(k.pensiun, 12) ? `${esc(x.nama)}, batas pensiun ${tglPendek(k.pensiun)}` : "", pppk(k.status) && dekat(k.akhirKontrak, 6) ? `${esc(x.nama)}, perjanjian kerja berakhir ${tglPendek(k.akhirKontrak)}` : ""].filter(Boolean); });
     const sek = [...new Set(us.map(x => x.sekolahId).filter(Boolean))]; $("#csv").disabled = $("#ctk").disabled = !us.length;
@@ -1267,7 +1276,7 @@ V.asn = el => {
       <section class="kartu"><h2>Daftar pegawai (${t.length})</h2>${t.map(x => { const k = kp.get(x.id); return `<button class="baris" data-p="${esc(x.id)}">${ava(x)}<div class="isiB"><b>${esc(x.nama)}</b><span class="kecil redup">${esc([k && k.golongan ? "Gol. " + k.golongan : "", (k && k.jabatan) || PERAN[x.peran], !sid || gugusPilih() ? (x.sekolahId ? namaSekolah(x.sekolahId) : "") : ""].filter(Boolean).join(", "))}</span></div>${cipAsn(k)}</button>`; }).join("") || `<div class="kosong">Belum ada data</div>`}</section>
       ${Object.keys(gol).length ? `<section class="kartu"><h2 style="margin-bottom:10px">Menurut golongan</h2><div class="cips">${Object.keys(gol).sort((a, b) => urutGol(a) - urutGol(b)).map(k => `<span class="cip ${PANGKAT[k] ? "h" : "b"}">${PANGKAT[k] ? "PNS" : "PPPK"} ${k}: ${gol[k]}</span>`).join("")}</div></section>` : ""}
       ${sek.length > 1 ? `<section class="kartu"><h2 style="margin-bottom:10px">Per sekolah</h2><div class="tbl"><table><thead><tr><th>Sekolah</th><th class="n">PNS</th><th class="n">PPPK</th><th class="n">Non-ASN</th><th class="n">Belum diisi</th><th class="n">Total</th></tr></thead><tbody>${sek.map(i => { const l = us.filter(x => x.sekolahId === i), q = jumlah(l); return `<tr><td>${esc(namaSekolah(i))}</td>${[q.PNS, q.PPPK, q["Non-ASN"], q["?"], l.length].map(n => `<td class="n angka">${n}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div></section>` : ""}`;
-    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const x = us.find(q => q.id === b.dataset.p); detailAsn(x, kp.get(x.id), u.peran === "pengawas" ? null : k => { kp.set(x.id, k); if (S.view === "asn") g(); }); });
+    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const x = us.find(q => q.id === b.dataset.p); detailAsn(x, kp.get(x.id), pemantau(u) ? null : k => { kp.set(x.id, k); if (S.view === "asn") g(); }); });
   };
   $("#st").onchange = e => { saring = e.target.value; g(); }; $("#cr").oninput = e => { cari = e.target.value.toLowerCase(); g(); }; if (banyak) $("#ps").onchange = e => { sid = e.target.value; muat(); };
   $("#csv").onclick = () => unduhCsv(`Data pegawai ${namaLingkup()}`, [["No", "ID", "Nama", "Peran", "Sekolah", "Status", ...KOLOM_ASN.map(k => k[1])], ...us.map((x, i) => { const k = kp.get(x.id); return [i + 1, { id: x.id }, x.nama, PERAN[x.peran], x.sekolahId ? namaSekolah(x.sekolahId) : "", k ? labelAsn(k.status) : "", ...KOLOM_ASN.map(([n]) => !k ? "" : n === "nip" && k.nip ? { id: k.nip } : nilaiAsn(k, n))]; })]);
@@ -1433,17 +1442,17 @@ let pasangApp = null; addEventListener("beforeinstallprompt", e => { e.preventDe
 const periksaSandi = s => { if (s.length < 8) throw Error("Password minimal 8 karakter."); };
 V.profil = el => {
   const u = S.user;
-  const g = S.gambar = () => { const x = $("#pf"); if (x) x.innerHTML = blokProfil(u, `${u.sekolahId ? `<p style="font-weight:600">${esc(namaSekolah(u.sekolahId))}</p>` : ""}<p class="redup">${u.peran === "pengawas" ? "Gugus binaan" : "Gugus"}: ${esc((u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId]).map(gugusOf).filter(Boolean).map(namaGugus).join("; ") || "belum ditentukan")}</p><p class="redup">ID: ${esc(u.id)}</p>`); };
-  el.innerHTML = `<section class="kartu pfk" id="pf"></section><section class="kartu"><div class="kepala"><h2>Data kepegawaian</h2><div class="aksi">${u.peran === "kepsek" || u.peran === "pengawas" ? `<button class="btn mini" id="asl">${u.peran === "kepsek" ? "Data ASN sekolah" : "Data ASN binaan"}</button>` : ""}<button class="btn mini utama" id="ask" disabled>Lengkapi data</button></div></div><div id="as"><p class="redup">Memuat data...</p></div></section><section class="kartu"><h2 style="margin-bottom:12px">Ganti password</h2><form id="gp"><label class="f"><span>Password lama</span><input type="password" name="lama" required autocomplete="current-password"></label><label class="f"><span>Password baru</span><input type="password" name="baru" required autocomplete="new-password"><small>Minimal 8 karakter.</small></label><label class="f"><span>Ulangi password baru</span><input type="password" name="ulang" required autocomplete="new-password"></label><button class="btn utama">Simpan password</button></form></section><button class="btn" id="psg" ${pasangApp ? "" : "hidden"}>Pasang aplikasi di HP</button>`; g();
+  const g = S.gambar = () => { const x = $("#pf"); if (x) x.innerHTML = blokProfil(u, `${u.sekolahId ? `<p style="font-weight:600">${esc(namaSekolah(u.sekolahId))}</p>` : ""}${u.peran === "uptd" || u.peran === "dinas" ? `<p class="redup">Wilayah: ${esc(u.peran === "uptd" ? "Kecamatan " + (u.kecamatan || "-") : S.setelan.kabupaten)}</p><p class="redup">Akun ini hanya untuk memantau.</p>` : `<p class="redup">${u.peran === "pengawas" ? "Gugus binaan" : "Gugus"}: ${esc((u.peran === "pengawas" ? u.gugusIds || [] : [(sekolahOf(u.sekolahId) || {}).gugusId]).map(gugusOf).filter(Boolean).map(namaGugus).join("; ") || "belum ditentukan")}</p>`}<p class="redup">ID: ${esc(u.id)}</p>`); };
+  el.innerHTML = `<section class="kartu pfk" id="pf"></section>${u.peran === "uptd" || u.peran === "dinas" ? "" : `<section class="kartu"><div class="kepala"><h2>Data kepegawaian</h2><div class="aksi">${u.peran === "kepsek" || u.peran === "pengawas" ? `<button class="btn mini" id="asl">${u.peran === "kepsek" ? "Data ASN sekolah" : "Data ASN binaan"}</button>` : ""}<button class="btn mini utama" id="ask" disabled>Lengkapi data</button></div></div><div id="as"><p class="redup">Memuat data...</p></div></section>`}<section class="kartu"><h2 style="margin-bottom:12px">Ganti password</h2><form id="gp"><label class="f"><span>Password lama</span><input type="password" name="lama" required autocomplete="current-password"></label><label class="f"><span>Password baru</span><input type="password" name="baru" required autocomplete="new-password"><small>Minimal 8 karakter.</small></label><label class="f"><span>Ulangi password baru</span><input type="password" name="ulang" required autocomplete="new-password"></label><button class="btn utama">Simpan password</button></form></section><button class="btn" id="psg" ${pasangApp ? "" : "hidden"}>Pasang aplikasi di HP</button>`; g();
   $("#pf").onclick = e => { if (e.target.closest("[data-gantifoto]")) gantiFoto(); };
   const tampilAsn = k => { const a = $("#as"), b = $("#ask"); if (!a || S.view !== "profil") return; a.innerHTML = k ? `<div class="cips" style="margin-bottom:8px">${cipAsn(k)}${k.golongan ? `<span class="cip">Gol. ${esc(k.golongan)}${PANGKAT[k.golongan] ? ", " + PANGKAT[k.golongan] : ""}</span>` : ""}</div><p class="redup">${esc([k.jabatan, k.tugas].filter(Boolean).join(", ") || "Jabatan belum diisi")}</p>` : `<p class="redup">Belum diisi. Lengkapi status (PNS, PPPK, atau Non-ASN), golongan, dan data SK Anda.</p>`; b.disabled = false; b.textContent = k ? "Lihat dan ubah" : "Lengkapi data"; b.onclick = () => k ? detailAsn(S.user, k, tampilAsn) : formAsn(S.user, null, tampilAsn); };
-  db.get("kepegawaian", u.id).then(tampilAsn).catch(e => { if ($("#as")) $("#as").innerHTML = `<p class="redup">${esc(pesanGalat(e))}</p>`; }); if ($("#asl")) $("#asl").onclick = () => buka("asn");
+  if ($("#as")) db.get("kepegawaian", u.id).then(tampilAsn).catch(e => { if ($("#as")) $("#as").innerHTML = `<p class="redup">${esc(pesanGalat(e))}</p>`; }); if ($("#asl")) $("#asl").onclick = () => buka("asn");
   $("#gp").onsubmit = e => { e.preventDefault(); const f = e.target; kerja($("button", f), async () => { const lama = f.lama.value, baru = f.baru.value; periksaSandi(baru); if (baru !== f.ulang.value) throw Error("Ulangan password baru tidak sama."); await db.gantiSandi(u.id, lama, baru); f.reset(); roti("Password diganti."); }); };
   $("#psg").onclick = async () => { if (pasangApp) { await pasangApp.prompt(); pasangApp = null; $("#psg").hidden = true; } };
 };
 
 /* ---- admin ---- */
-const opsBinaan = async sekolahBaru => (await db.list("pengguna", { peran: "pengawas" })).map(p => ({ p, b: binaanDari(p.gugusIds, sekolahBaru) })).filter(x => JSON.stringify(x.b) !== JSON.stringify(x.p.binaan || [])).map(x => ({ k: "pengguna", id: x.p.id, gabung: true, data: { binaan: x.b } }));
+const opsBinaan = async (sekolahBaru, gugusBaru = S.gugus) => (await Promise.all(["pengawas", "uptd"].map(peran => db.list("pengguna", { peran })))).flat().map(p => ({ p, b: binaanDari(p, sekolahBaru, gugusBaru) })).filter(x => JSON.stringify(x.b) !== JSON.stringify(x.p.binaan || [])).map(x => ({ k: "pengguna", id: x.p.id, gabung: true, data: { binaan: x.b } }));
 // Cocokkan sekolah yang sudah diinput admin: lewat NPSN, atau lewat nama bila NPSN-nya kosong
 const namaBaku = n => String(n).toUpperCase().replace(/\bSD\s*NEGERI\b|\bSD\s*N\b|\bSDN(?=\d)/g, "SDN ").replace(/\bNO(MOR)?\b\.?|\bINP(RES)?\b\.?/g, " ").replace(/[^A-Z0-9]+/g, " ").trim();
 const cariSekolah = x => S.sekolah.find(s => s.npsn === x.npsn) || S.sekolah.find(s => !s.npsn && namaBaku(s.nama) === namaBaku(x.nama) && (!s.kecamatan || s.kecamatan === x.kecamatan) && (!gugusOf(s.gugusId) || gugusOf(s.gugusId).kecamatan === x.kecamatan));
@@ -1451,14 +1460,24 @@ V.sekolah = el => {
   let pw = []; const terbuka = new Set();
   const baris = s => `<button class="baris" data-e="${esc(s.id)}"><div class="isiB"><b>${esc(s.nama)}</b><span class="redup kecil">NPSN ${esc(s.npsn || "-")}, ${esc(s.alamat || "-")}</span><div class="cips">${s.aktif ? "" : `<span class="cip m">Nonaktif</span>`}${typeof s.lat === "number" && typeof s.lng === "number" ? `<span class="cip h">Radius ${esc(s.radius)} m</span>${s.cekLokasi ? `<span class="cip k">Titik perlu dicek</span>` : ""}` : `<span class="cip k">Titik lokasi belum diatur</span>`}</div></div>${ik("panah")}</button>`;
   const g = S.gambar = () => {
-    const lepas = S.sekolah.filter(s => !gugusOf(s.gugusId));
+    const lepas = S.sekolah.filter(s => !gugusOf(s.gugusId)), belum = DATA_SD.filter(x => !cariSekolah(x));
     el.innerHTML = `<div class="kepala"><div><h2>${S.gugus.length} gugus, ${S.sekolah.length} SD</h2><p class="kecil redup">${esc(S.setelan.kabupaten)}, khusus jenjang SD</p></div><div class="aksi"><button class="btn" id="tg2">Tambah gugus</button><button class="btn utama" id="tb">Tambah sekolah</button></div></div>
-      <section class="kartu"><div class="kepala" style="margin-bottom:6px"><h2>Data SD Kab. Majene</h2><button class="btn mini utama" id="ref">Pilih dari data referensi</button></div><p class="kecil redup">${DATA_SD.length} SD beserta alamat dan titik koordinat dari Data Referensi Kemendikdasmen, diambil ${tglPendek(TGL_DATA_SD)}.</p></section>
+      <section class="kartu"><div class="kepala" style="margin-bottom:6px"><h2>Data SD negeri Kab. Majene</h2><div class="aksi">${belum.length ? `<button class="btn mini utama" id="mks">Masukkan semua SD negeri</button>` : ""}<button class="btn mini ${belum.length ? "" : "utama"}" id="ref">Pilih dari data referensi</button></div></div><p class="kecil redup">${DATA_SD.length} SD negeri beserta alamat dan titik koordinat dari Data Referensi Kemendikdasmen, diambil ${tglPendek(TGL_DATA_SD)}. ${belum.length ? `${belum.length} sekolah belum dimasukkan ke aplikasi.` : "Semua sudah masuk ke aplikasi."}</p></section>
       ${lepas.length ? `<section class="kartu"><h2>Belum masuk gugus (${lepas.length})</h2><p class="kecil redup" style="margin:4px 0 8px">Masukkan ke gugus lewat tombol Pilih dari data referensi, atau buka sekolahnya satu per satu.</p>${kelompok(lepas).map(k => `<details data-kc="${esc(k.nama)}" ${terbuka.has(k.nama) ? "open" : ""}><summary>${esc(k.nama.replace("Belum masuk gugus, ", ""))} <span class="redup">${k.sek.length} SD</span></summary>${k.sek.map(baris).join("")}</details>`).join("")}</section>` : ""}
       ${S.gugus.map(x => { const sk = S.sekolah.filter(s => s.gugusId === x.id), p = pw.filter(q => q.aktif && (q.gugusIds || []).includes(x.id)).map(q => q.nama); return `<section class="kartu"><div class="kepala" style="flex-wrap:nowrap;align-items:flex-start"><div><h2>${esc(namaGugus(x))}</h2><p class="kecil redup">${sk.length} SD. Pengawas: ${esc(p.join(", ") || "belum ditentukan")}</p></div><button class="btn mini" data-gg="${esc(x.id)}">Ubah</button></div>${sk.map(baris).join("") || `<div class="kosong">Belum ada sekolah di gugus ini</div>`}</section>`; }).join("") || `<div class="kartu kosong">Belum ada gugus. Tambahkan gugus lebih dulu, lalu masukkan sekolahnya.</div>`}`;
-    $("#ref").onclick = pilihReferensi; el.querySelectorAll("[data-kc]").forEach(d => d.ontoggle = () => d.open ? terbuka.add(d.dataset.kc) : terbuka.delete(d.dataset.kc));
+    $("#ref").onclick = pilihReferensi; if ($("#mks")) $("#mks").onclick = async e => { const t = e.currentTarget; if (await yakin("Masukkan semua SD negeri?", `${belum.length} SD negeri di Kab. Majene ditambahkan. Sekolah yang sudah ada tidak dibuat dua kali, dan gugusnya bisa diatur setelahnya.`, "Masukkan semua")) kerja(t, () => masukkanSd(DATA_SD, "")); }; el.querySelectorAll("[data-kc]").forEach(d => d.ontoggle = () => d.open ? terbuka.add(d.dataset.kc) : terbuka.delete(d.dataset.kc));
     $("#tb").onclick = () => S.gugus.length ? form() : roti("Tambahkan gugus lebih dulu.", true); $("#tg2").onclick = () => formGugus();
     el.querySelectorAll("[data-e]").forEach(b => b.onclick = () => form(sekolahOf(b.dataset.e))); el.querySelectorAll("[data-gg]").forEach(b => b.onclick = () => formGugus(gugusOf(b.dataset.gg)));
+  };
+  const masukkanSd = async (daftar, gid) => {
+    const baru = new Map(S.sekolah.map(s => [s.id, s])), ops = []; let tambah = 0;
+    daftar.forEach(x => {
+      const a = cariSekolah(x), id = a ? a.id : "npsn" + x.npsn, kosong = !a || typeof a.lat !== "number" || typeof a.lng !== "number";
+      const data = a ? { npsn: x.npsn, kecamatan: x.kecamatan, alamat: a.alamat || x.alamat, desa: a.desa || x.desa, gugusId: gid || a.gugusId || "" } : { nama: x.nama, npsn: x.npsn, alamat: x.alamat, desa: x.desa, nss: "", kecamatan: x.kecamatan, gugusId: gid, radius: 100, aktif: true };
+      if (kosong) { data.lat = x.lat; data.lng = x.lng; data.cekLokasi = !!x.cek; } if (!a) tambah++;
+      ops.push({ k: "sekolah", id, data, gabung: !!a }); baru.set(id, { ...(a || {}), id, ...data });
+    });
+    await db.tulis([...ops, ...await opsBinaan([...baru.values()])]); roti(`${tambah} SD ditambahkan, ${ops.length - tambah} SD diperbarui.`);
   };
   const pilihReferensi = () => {
     let gid = "", kec = "", cari = ""; const pilih = new Set(), sudah = new Map(DATA_SD.map(x => [x.npsn, cariSekolah(x)]));
@@ -1470,14 +1489,7 @@ V.sekolah = el => {
     q("#ra").onchange = e => { tampil().forEach(x => e.target.checked ? pilih.add(x.npsn) : pilih.delete(x.npsn)); gbr(); };
     q("#rg").onchange = e => { gid = e.target.value; if (gid) { kec = gugusOf(gid).kecamatan; q("#rk").value = kec; } gbr(); }; q("#rk").onchange = e => { kec = e.target.value; gbr(); }; q("#rc").oninput = e => { cari = e.target.value.trim().toLowerCase(); gbr(); };
     q("#rs2").onclick = e => kerja(e.currentTarget, async () => {
-      const baru = new Map(S.sekolah.map(s => [s.id, s])), ops = []; let tambah = 0;
-      DATA_SD.filter(x => pilih.has(x.npsn)).forEach(x => {
-        const a = cariSekolah(x), id = a ? a.id : "npsn" + x.npsn, kosong = !a || typeof a.lat !== "number" || typeof a.lng !== "number";
-        const data = a ? { npsn: x.npsn, kecamatan: x.kecamatan, alamat: a.alamat || x.alamat, desa: a.desa || x.desa, gugusId: gid || a.gugusId || "" } : { nama: x.nama, npsn: x.npsn, alamat: x.alamat, desa: x.desa, nss: "", kecamatan: x.kecamatan, gugusId: gid, radius: 100, aktif: true };
-        if (kosong) { data.lat = x.lat; data.lng = x.lng; data.cekLokasi = !!x.cek; } if (!a) tambah++;
-        ops.push({ k: "sekolah", id, data, gabung: !!a }); baru.set(id, { ...(a || {}), id, ...data });
-      });
-      await db.tulis([...ops, ...await opsBinaan([...baru.values()])]); d.tutup(); roti(`${tambah} SD ditambahkan, ${ops.length - tambah} SD diperbarui.`);
+      await masukkanSd(DATA_SD.filter(x => pilih.has(x.npsn)), gid); d.tutup();
     });
     gbr();
   };
@@ -1486,7 +1498,7 @@ V.sekolah = el => {
     f.kecamatan.onchange = () => { const a = S.gugus.find(q => q.id !== x.id && q.kecamatan === f.kecamatan.value && q.uptdNama); if (a && !f.uptdNama.value) { f.uptdNama.value = a.uptdNama; f.uptdNip.value = a.uptdNip || ""; } };
     f.onsubmit = e => { e.preventDefault(); kerja($("button.utama", f), async () => {
       const v = dataForm(f); v.uptdNip = v.uptdNip.replace(/\D/g, ""); if (v.uptdNip && v.uptdNip.length !== 18) throw Error("NIP kepala UPTD harus 18 angka, atau kosongkan."); if (!v.nama || !v.kecamatan) throw Error("Isi nama gugus dan kecamatan."); if (S.gugus.some(q => q.id !== x.id && q.kecamatan === v.kecamatan && q.nama.toLowerCase() === v.nama.toLowerCase())) throw Error("Gugus ini sudah ada di kecamatan itu.");
-      await db.tulis([{ k: "gugus", id: x.id || db.idBaru(), data: v }, ...S.gugus.filter(q => q.id !== x.id && q.kecamatan === v.kecamatan && ((q.uptdNama || "") !== v.uptdNama || (q.uptdNip || "") !== v.uptdNip)).map(q => ({ k: "gugus", id: q.id, gabung: true, data: { uptdNama: v.uptdNama, uptdNip: v.uptdNip } }))]); d.tutup(); roti("Gugus tersimpan.");
+      await db.tulis([{ k: "gugus", id: x.id || db.idBaru(), data: v }, ...S.gugus.filter(q => q.id !== x.id && q.kecamatan === v.kecamatan && ((q.uptdNama || "") !== v.uptdNama || (q.uptdNip || "") !== v.uptdNip)).map(q => ({ k: "gugus", id: q.id, gabung: true, data: { uptdNama: v.uptdNama, uptdNip: v.uptdNip } })), ...(x.id && x.kecamatan !== v.kecamatan ? await opsBinaan(S.sekolah, S.gugus.map(q => q.id === x.id ? { id: x.id, ...v } : q)) : [])]); d.tutup(); roti("Gugus tersimpan.");
     }); };
     if (x.id) $("#hp", f).onclick = async e => { const t = e.currentTarget; if (S.sekolah.some(s => s.gugusId === x.id)) return roti("Gugus masih punya sekolah. Pindahkan sekolahnya ke gugus lain dulu.", true); if (await yakin(`Hapus ${x.nama}?`, "Data gugus dihapus permanen.", "Hapus")) kerja(t, async () => { await db.tulis([{ k: "gugus", id: x.id, hapus: true }, ...pw.filter(q => (q.gugusIds || []).includes(x.id)).map(q => ({ k: "pengguna", id: q.id, gabung: true, data: { gugusIds: q.gugusIds.filter(i => i !== x.id) } }))]); d.tutup(); }); };
   };
@@ -1513,33 +1525,33 @@ V.pengguna = el => {
   const g = S.gambar = () => {
     $("#ps").innerHTML = `<option value="">Semua sekolah</option>` + opsiSekolah(S.sekolah, ps); if (!us) return;
     const r = us.filter(u => (!ps || u.sekolahId === ps) && (u.nama + " " + u.id).toLowerCase().includes(cari)); $("#jm2").textContent = `${r.length} pengguna`;
-    $("#hs").innerHTML = r.map(u => `<button class="baris" data-e="${esc(u.id)}">${ava(u)}<div class="isiB"><b>${esc(u.nama)}</b><span class="redup kecil">${esc(u.id)}${u.sekolahId ? ", " + esc(namaSekolah(u.sekolahId)) : ""}${u.peran === "pengawas" ? ", binaan: " + esc((u.gugusIds || []).map(gugusOf).filter(Boolean).map(g => g.nama).join(", ") || "belum ditentukan") : ""}</span></div><span class="cip ${u.aktif ? "" : "m"}">${u.aktif ? PERAN[u.peran] : "Nonaktif"}</span></button>`).join("") || `<div class="kosong">Belum ada data</div>`;
+    $("#hs").innerHTML = r.map(u => `<button class="baris" data-e="${esc(u.id)}">${ava(u)}<div class="isiB"><b>${esc(u.nama)}</b><span class="redup kecil">${esc(u.id)}${u.sekolahId ? ", " + esc(namaSekolah(u.sekolahId)) : ""}${u.peran === "uptd" ? ", Kec. " + esc(u.kecamatan || "-") : ""}${u.peran === "pengawas" ? ", binaan: " + esc((u.gugusIds || []).map(gugusOf).filter(Boolean).map(g => g.nama).join(", ") || "belum ditentukan") : ""}</span></div><span class="cip ${u.aktif ? "" : "m"}">${u.aktif ? PERAN[u.peran] : "Nonaktif"}</span></button>`).join("") || `<div class="kosong">Belum ada data</div>`;
     el.querySelectorAll("[data-e]").forEach(b => b.onclick = () => form(us.find(u => u.id === b.dataset.e)));
   };
   const form = u => {
     const b = !u, x = u || { peran: "guru", aktif: true };
-    const d = dialog(b ? "Tambah pengguna" : "Ubah pengguna", `<form autocomplete="off"><label class="f"><span>ID (NIP/NUPTK)</span><input name="id" required ${b ? "" : "disabled"} value="${esc(x.id)}" autocapitalize="none"><small>${b ? "Dipakai untuk masuk dan tidak bisa diubah nanti." : "ID tidak bisa diubah."}</small></label><label class="f"><span>Nama lengkap</span><input name="nama" required value="${esc(x.nama)}"></label><label class="f"><span>Alamat singkat</span><input name="alamat" maxlength="40" value="${esc(x.alamat)}"><small>Tampil di kolom KET/ALAMAT pada daftar hadir. Boleh kosong.</small></label><div class="dua"><label class="f"><span>Peran</span><select name="peran">${["guru", "staf", "kepsek", "pengawas"].map(p => `<option value="${p}" ${x.peran === p ? "selected" : ""}>${PERAN[p]}</option>`).join("")}</select></label><label class="f" id="fs"><span>Sekolah</span><select name="sekolahId"><option value="">Pilih sekolah</option>${opsiSekolah(S.sekolah, x.sekolahId)}</select></label></div><div id="fg" style="margin-bottom:14px"><p class="kecil" style="font-weight:600;margin-bottom:8px">Gugus binaan (boleh lebih dari satu)</p>${S.gugus.map(q => `<label class="cek" style="margin-bottom:6px"><input type="checkbox" name="gb" value="${esc(q.id)}" ${(x.gugusIds || []).includes(q.id) ? "checked" : ""}>${esc(namaGugus(q))}</label>`).join("") || `<p class="kecil redup">Belum ada gugus. Tambahkan di menu Sekolah.</p>`}</div><label class="f"><span>${b ? "Password awal" : "Password baru"}</span><input name="sandi" autocomplete="off" value="${b ? acakSandi() : ""}"><small>${b ? "Catat dan berikan kepada pengguna. Setelah disimpan, password tidak bisa dilihat lagi." : "Kosongkan jika tidak diganti."}</small></label><label class="cek"><input type="checkbox" name="aktif" ${x.aktif ? "checked" : ""}>Akun aktif</label><div class="aksi"><button class="btn utama">Simpan</button>${b ? "" : `<button type="button" class="btn bahaya" id="hp">Hapus</button>`}</div></form>`);
-    const f = $("form", d.el), at = () => { const w = f.peran.value === "pengawas"; $("#fs", f).hidden = w; $("#fg", f).hidden = !w; }; f.peran.onchange = at; at();
+    const d = dialog(b ? "Tambah pengguna" : "Ubah pengguna", `<form autocomplete="off"><label class="f"><span>ID (NIP/NUPTK)</span><input name="id" required ${b ? "" : "disabled"} value="${esc(x.id)}" autocapitalize="none"><small>${b ? "Dipakai untuk masuk dan tidak bisa diubah nanti. Untuk Dinas atau UPTD boleh berupa nama, misalnya uptd.banggae." : "ID tidak bisa diubah."}</small></label><label class="f"><span>Nama lengkap</span><input name="nama" required value="${esc(x.nama)}"></label><label class="f"><span>Alamat singkat</span><input name="alamat" maxlength="40" value="${esc(x.alamat)}"><small>Tampil di kolom KET/ALAMAT pada daftar hadir. Boleh kosong.</small></label><div class="dua"><label class="f"><span>Peran</span><select name="peran">${["guru", "staf", "kepsek", "pengawas", "uptd", "dinas"].map(p => `<option value="${p}" ${x.peran === p ? "selected" : ""}>${PERAN[p]}</option>`).join("")}</select></label><label class="f" id="fs"><span>Sekolah</span><select name="sekolahId"><option value="">Pilih sekolah</option>${opsiSekolah(S.sekolah, x.sekolahId)}</select></label></div><label class="f" id="fk"><span>Kecamatan yang dipantau</span><select name="kecamatan"><option value="">Pilih kecamatan</option>${KECAMATAN.map(k => `<option ${k === x.kecamatan ? "selected" : ""}>${k}</option>`).join("")}</select></label><p class="kecil redup" id="fd" style="margin-bottom:14px">Akun Dinas Pendidikan memantau semua sekolah di kabupaten dan tidak bisa mengubah data.</p><div id="fg" style="margin-bottom:14px"><p class="kecil" style="font-weight:600;margin-bottom:8px">Gugus binaan (boleh lebih dari satu)</p>${S.gugus.map(q => `<label class="cek" style="margin-bottom:6px"><input type="checkbox" name="gb" value="${esc(q.id)}" ${(x.gugusIds || []).includes(q.id) ? "checked" : ""}>${esc(namaGugus(q))}</label>`).join("") || `<p class="kecil redup">Belum ada gugus. Tambahkan di menu Sekolah.</p>`}</div><label class="f"><span>${b ? "Password awal" : "Password baru"}</span><input name="sandi" autocomplete="off" value="${b ? acakSandi() : ""}"><small>${b ? "Catat dan berikan kepada pengguna. Setelah disimpan, password tidak bisa dilihat lagi." : "Kosongkan jika tidak diganti."}</small></label><label class="cek"><input type="checkbox" name="aktif" ${x.aktif ? "checked" : ""}>Akun aktif</label><div class="aksi"><button class="btn utama">Simpan</button>${b ? "" : `<button type="button" class="btn bahaya" id="hp">Hapus</button>`}</div></form>`);
+    const f = $("form", d.el), at = () => { const w = f.peran.value; $("#fs", f).hidden = PEMANTAU.includes(w); $("#fg", f).hidden = w !== "pengawas"; $("#fk", f).hidden = w !== "uptd"; $("#fd", f).hidden = w !== "dinas"; }; f.peran.onchange = at; at();
     f.onsubmit = e => { e.preventDefault(); kerja($("button.utama", f), async () => {
-      const id = b ? f.id.value.replace(/\s/g, "").toLowerCase() : u.id, nama = f.nama.value.trim(), peran = f.peran.value, sekolahId = peran === "pengawas" ? "" : f.sekolahId.value, s = f.sandi.value.trim();
-      periksaId(id); if (!nama) throw Error("Isi nama lengkap."); if (peran !== "pengawas" && !sekolahId) throw Error("Pilih sekolah."); if (b || s) periksaSandi(s);
+      const id = b ? f.id.value.replace(/\s/g, "").toLowerCase() : u.id, nama = f.nama.value.trim(), peran = f.peran.value, sekolahId = PEMANTAU.includes(peran) ? "" : f.sekolahId.value, s = f.sandi.value.trim();
+      periksaId(id); if (!nama) throw Error("Isi nama lengkap."); if (!PEMANTAU.includes(peran) && !sekolahId) throw Error("Pilih sekolah."); if (b || s) periksaSandi(s);
       if (b && await db.get("pengguna", id)) throw Error("ID ini sudah dipakai.");
-      const gugusIds = peran === "pengawas" ? [...f.querySelectorAll("[name=gb]:checked")].map(c => c.value) : []; if (peran === "pengawas" && !gugusIds.length) throw Error("Pilih minimal satu gugus binaan.");
-      const data = { nama, alamat: f.elements.alamat.value.trim(), peran, sekolahId, gugusIds, binaan: binaanDari(gugusIds, S.sekolah), aktif: f.aktif.checked }; if (b) data.dibuat = db.waktu(); else if (sekolahId !== u.sekolahId) data.urutan = null;
+      const gugusIds = peran === "pengawas" ? [...f.querySelectorAll("[name=gb]:checked")].map(c => c.value) : []; if (peran === "pengawas" && !gugusIds.length) throw Error("Pilih minimal satu gugus binaan."); const kecamatan = peran === "uptd" ? f.kecamatan.value : ""; if (peran === "uptd" && !kecamatan) throw Error("Pilih kecamatan yang dipantau.");
+      const data = { nama, alamat: f.elements.alamat.value.trim(), peran, sekolahId, gugusIds, kecamatan, binaan: binaanDari({ peran, gugusIds, kecamatan }, S.sekolah), aktif: f.aktif.checked }; if (b) data.dibuat = db.waktu(); else if (sekolahId !== u.sekolahId) data.urutan = null;
       const ops = [{ k: "pengguna", id, data, gabung: !b }]; if (s) ops.push(await db.opSandi(id, s)); if (!b && sekolahId !== u.sekolahId) for (const k of ["foto_profil", "kepegawaian"]) if (await db.get(k, id)) ops.push({ k, id, gabung: true, data: { sekolahId } }); await db.tulis(ops); d.tutup(); roti("Pengguna tersimpan.");
     }); };
     if (!b) $("#hp", f).onclick = async e => { const t = e.currentTarget; if (await yakin(`Hapus ${u.nama}?`, "Akun dihapus permanen dan namanya hilang dari rekap semua bulan. Untuk guru yang pindah atau pensiun, sebaiknya nonaktifkan saja.", "Hapus permanen")) kerja(t, async () => { await db.tulis([{ k: "pengguna", id: u.id, hapus: true }, { k: "kredensial", id: u.id, hapus: true }, { k: "foto_profil", id: u.id, hapus: true }, { k: "kepegawaian", id: u.id, hapus: true }]); d.tutup(); }); };
   };
   const impor = () => {
-    const d = dialog("Tambah banyak pengguna", `<p class="kecil" style="margin-bottom:12px">Salin baris dari Excel lalu tempel di sini. Urutan kolom: <b>ID, Nama, Peran, Nama sekolah, Password</b>. Peran diisi guru, staf, kepsek, atau pengawas. Untuk pengawas, isi kolom nama sekolah dengan nama gugus binaannya, dipisah koma jika lebih dari satu.</p><label class="f"><span>Data pengguna</span><textarea id="tx" style="min-height:180px" spellcheck="false"></textarea><small>Kolom dipisah tab atau titik koma. Password minimal 8 karakter.</small></label><div id="gi"></div><button class="btn utama penuh" id="ok">Simpan semua</button>`, true);
+    const d = dialog("Tambah banyak pengguna", `<p class="kecil" style="margin-bottom:12px">Salin baris dari Excel lalu tempel di sini. Urutan kolom: <b>ID, Nama, Peran, Nama sekolah, Password</b>. Peran diisi guru, staf, kepsek, pengawas, uptd, atau dinas. Untuk pengawas, isi kolom nama sekolah dengan nama gugus binaannya, dipisah koma jika lebih dari satu. Untuk uptd, isi nama kecamatannya. Untuk dinas, kosongkan.</p><label class="f"><span>Data pengguna</span><textarea id="tx" style="min-height:180px" spellcheck="false"></textarea><small>Kolom dipisah tab atau titik koma. Password minimal 8 karakter.</small></label><div id="gi"></div><button class="btn utama penuh" id="ok">Simpan semua</button>`, true);
     $("#ok", d.el).onclick = e => { const t = e.currentTarget; kerja(t, async () => {
       const gl = [], ada = new Set(us.map(u => u.id)), siap = []; $("#gi", d.el).innerHTML = "";
       $("#tx", d.el).value.split(/\r?\n/).forEach((l, i) => { if (!l.trim()) return; try {
         const [id0 = "", nama = "", pr = "", sk = "", s = ""] = l.split(/\t|;/).map(x => x.trim()), id = id0.replace(/\s/g, "").toLowerCase(), peran = pr.toLowerCase() === "kepala sekolah" ? "kepsek" : ["staf administrasi", "staff", "tata usaha", "tu"].includes(pr.toLowerCase()) ? "staf" : pr.toLowerCase(), sek = S.sekolah.find(x => x.nama.toLowerCase() === sk.toLowerCase());
-        periksaId(id); if (ada.has(id)) throw Error(`ID ${id} sudah dipakai.`); if (!nama) throw Error("Nama kosong."); if (!["guru", "staf", "kepsek", "pengawas"].includes(peran)) throw Error(`Peran "${pr}" tidak dikenal.`); if (peran !== "pengawas" && !sek) throw Error(`Sekolah "${sk}" belum ada di Data Sekolah.`); periksaSandi(s);
+        periksaId(id); if (ada.has(id)) throw Error(`ID ${id} sudah dipakai.`); if (!nama) throw Error("Nama kosong."); if (!["guru", "staf", "kepsek", "pengawas", "uptd", "dinas"].includes(peran)) throw Error(`Peran "${pr}" tidak dikenal.`); if (!PEMANTAU.includes(peran) && !sek) throw Error(`Sekolah "${sk}" belum ada di Data Sekolah.`); periksaSandi(s);
         const gugusIds = peran !== "pengawas" ? [] : sk.split(",").map(x => x.trim()).filter(Boolean).map(n => { const c = S.gugus.filter(q => [q.nama, `${q.nama} ${q.kecamatan}`].some(v => v.toLowerCase() === n.toLowerCase())); if (!c.length) throw Error(`Gugus "${n}" belum ada.`); if (c.length > 1) throw Error(`Gugus "${n}" ada di beberapa kecamatan. Tulis dengan kecamatannya, misalnya "${c[0].nama} ${c[0].kecamatan}".`); return c[0].id; });
-        if (peran === "pengawas" && !gugusIds.length) throw Error("Gugus binaan pengawas kosong.");
-        ada.add(id); siap.push({ id, s, data: { nama, peran, sekolahId: peran === "pengawas" ? "" : sek.id, gugusIds, binaan: binaanDari(gugusIds, S.sekolah), aktif: true, dibuat: db.waktu() } });
+        if (peran === "pengawas" && !gugusIds.length) throw Error("Gugus binaan pengawas kosong."); const kecamatan = peran === "uptd" ? KECAMATAN.find(k => k.toLowerCase() === sk.toLowerCase().replace(/^kec(amatan|\.)?\s+/, "")) || "" : ""; if (peran === "uptd" && !kecamatan) throw Error(`Kecamatan "${sk}" tidak dikenal.`);
+        ada.add(id); siap.push({ id, s, data: { nama, peran, sekolahId: PEMANTAU.includes(peran) ? "" : sek.id, gugusIds, kecamatan, binaan: binaanDari({ peran, gugusIds, kecamatan }, S.sekolah), aktif: true, dibuat: db.waktu() } });
       } catch (x) { gl.push(`Baris ${i + 1}: ${x.message}`); } });
       if (gl.length) { $("#gi", d.el).innerHTML = `<div class="galat">${gl.slice(0, 8).map(esc).join("<br>")}${gl.length > 8 ? `<br>dan ${gl.length - 8} baris lain` : ""}</div>`; throw Error("Perbaiki baris yang bermasalah. Belum ada data yang disimpan."); }
       if (!siap.length) throw Error("Tempel data lebih dulu.");
